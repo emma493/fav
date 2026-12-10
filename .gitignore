@@ -1,6 +1,9 @@
 # Project secrets & memory — never commit to GitHub
 memory.md
 vault.md
+.env
+.env.local
+.env.*.local
 
 # OS
 .DS_Store
