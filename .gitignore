@@ -1,0 +1,8 @@
+# Project secrets & memory — never commit to GitHub
+memory.md
+vault.md
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
