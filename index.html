@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>FavMoney | Earn Bitcoin &amp; Crypto Online – Surveys, Offers &amp; Faucet</title>
+    <title>Favmoney — Make Money Online with Games, Offers & Apps</title>
     <base href="/">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="FavMoney is a free rewards platform to earn Bitcoin and cryptocurrency online. Complete surveys, offers, PTC ads, shortlinks, and claim our faucet every 5 minutes. Instant payouts to FaucetPay and your wallet. No deposit required.">
+    <meta name="description" content="Make money online with Favmoney: play games, complete offers, try apps and cash out via PayPal, crypto and more. Free to join.">
     <meta name="keywords" content="FavMoney, favmoney, fav mony, favmone, favmony, fav mo ney, earn money online, make money online, earn bitcoin, earn crypto, bitcoin faucet, crypto faucet, paid surveys, paid to click, PTC, shortlinks, faucetpay, free bitcoin, get paid online, online earning, make money from home, passive income, reward site, GPT site">
     <meta name="robots" content="index, follow">
     <meta name="author" content="FavMoney">
@@ -17,8 +17,8 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://favmoney.site/">
-    <meta property="og:title" content="FavMoney | Earn Bitcoin &amp; Crypto Online – Surveys, Offers &amp; Faucet">
-    <meta property="og:description" content="FavMoney is a free rewards platform to earn Bitcoin and cryptocurrency online. Complete surveys, offers, PTC ads, shortlinks, and claim our faucet every 5 minutes.">
+    <meta property="og:title" content="Favmoney — Make Money Online with Games, Offers & Apps">
+    <meta property="og:description" content="Make money online with Favmoney: play games, complete offers, try apps and cash out via PayPal, crypto and more. Free to join.">
     <meta property="og:site_name" content="FavMoney">
     <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://favmoney.site/og-image.svg">
@@ -26,8 +26,8 @@
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@FavMoney">
-    <meta name="twitter:title" content="FavMoney | Earn Bitcoin &amp; Crypto Online – Surveys, Offers &amp; Faucet">
-    <meta name="twitter:description" content="FavMoney is a free rewards platform to earn Bitcoin and cryptocurrency online.">
+    <meta name="twitter:title" content="Favmoney — Make Money Online with Games, Offers & Apps">
+    <meta name="twitter:description" content="Make money online with Favmoney: play games, complete offers, try apps and cash out via PayPal, crypto and more. Free to join.">
     <meta name="twitter:image" content="https://favmoney.site/og-image.svg">
 
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
@@ -35,7 +35,52 @@
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/v4-shims.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/combine/npm/jquery@3.4.1,npm/popper.js@1.16.0,npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
     <script src="static/js/countdown-timer.min.js" defer></script>
+<script>
+  // Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCvaRnd7HCnSh-2b1c1qmhyvaChyN4ZO7o",
+    authDomain: "favmoney-site.firebaseapp.com",
+    projectId: "favmoney-site",
+    storageBucket: "favmoney-site.firebasestorage.app",
+    messagingSenderId: "608239688489",
+    appId: "1:608239688489:web:a99f2f05992b87b72cf538",
+    measurementId: "G-2N8XSQQBYB"
+  };
+
+  // Initialize Firebase
+  const app = firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+
+  // Make available globally
+  window.favAuth = auth;
+  window.favDb = db;
+
+  // Auth state listener
+  firebase.auth().onAuthStateChanged((user) => {
+    if (user) {
+      console.log('User signed in:', user.email);
+      const navAuth = document.querySelector('.navbar-nav.ml-auto');
+      if (navAuth) {
+        navAuth.innerHTML = `
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link btn btn-warning btn-signup text-white" href="#" onclick="signOutUser(); return false;"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
+        `;
+      }
+    } else {
+      console.log('No user signed in');
+    }
+  });
+
+  window.signOutUser = async () => {
+    await auth.signOut();
+    window.location.reload();
+  };
+</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -309,34 +354,6 @@ html:root footer .navbar-brand.copyright { font-size: 12px; }
 #registrationModal .alert-success{background:rgba(53,208,186,.12);border:1px solid rgba(53,208,186,.35);color:#8fe9d8;}
 #slogi22Mo2dal .alert-warning,
 #registrationModal .alert-warning{background:rgba(247,166,0,.12);border:1px solid rgba(247,166,0,.35);color:#ffd98a;}
-
-/* ---- 2FA modal ---- */
-#tfaModal .modal-content{background:#0f141c;border:1px solid rgba(255,255,255,.1);border-radius:16px;color:#e8ecf2;}
-#tfaModal .modal-header{border-bottom:1px solid rgba(255,255,255,.07);}
-#tfaModal .modal-title{color:#fff;font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;font-size:1.05rem;}
-#tfaModal .modal-title i{color:#35D0BA;margin-right:8px;}
-#tfaModal .close{color:#93A0B2;opacity:1;text-shadow:none;}
-#tfaModal .close:hover{color:#fff;}
-#tfaModal .form-group{position:relative;margin-bottom:14px;}
-#tfaModal .cx-tfa-input{
-  width:100%;font-family:'JetBrains Mono',monospace;font-size:1.5rem;letter-spacing:.4em;
-  text-align:center;padding:12px!important;
-  background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.12)!important;
-  color:#fff!important;border-radius:10px;
-}
-#tfaModal .cx-tfa-input:focus{border-color:#35D0BA!important;box-shadow:none;}
-#tfaModal .cx-tfa-input::placeholder{color:#4a5563;}
-#tfaModal .btn-primary{background:linear-gradient(100deg,#3fe0c6,#35D0BA);border:0;color:#0B0E13;font-weight:700;border-radius:11px;padding:12px;}
-#tfaModal .btn-primary:hover{filter:brightness(1.06);}
-#tfaModal .alert-info{background:rgba(120,150,255,.1);border:1px solid rgba(120,150,255,.28);color:#b9c6ff;border-radius:10px;}
-#tfaModal .alert-danger{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.35);color:#ff9ba0;border-radius:10px;}
-#tfaModal .alert-info b{color:#fff;}
-#tfaModal .alert::before,#tfaModal .alert::after{content:none!important;display:none!important;}
-#tfaModal .alert{padding:12px 14px;margin-bottom:14px;font-size:.88rem;text-align:center;}
-#tfaModal .alert i{display:none;}
-.cx-tfa-foot{margin-top:14px;text-align:center;font-size:.78rem;color:#93A0B2;}
-.cx-tfa-foot a{color:#35D0BA;}
-.cx-tfa-foot .sep{margin:0 5px;opacity:.4;}
 #slogi22Mo2dal .g-recaptcha,
 #registrationModal .g-recaptcha,
 #slogi22Mo2dal .cx-cap,
@@ -678,68 +695,64 @@ html,body{max-width:100%;}
 
     <script>
     function login2Ajax() {
-        $("#login2Status").html('<div class="alert alert-info" role="alert">Checking credentials...<a href="/">Reload page &gt;&gt;</a></div>');
-        var token = $('#l3efs2xzt6bb1m').val();
-        var username = $('#rn7d508x1k').val();
+        $("#login2Status").html('<div class="alert alert-info" role="alert">Signing in...</div>');
+        var email = $('#rn7d508x1k').val().trim();
         var password = $('#w2d9gjszyddkg2w').val();
-        var remember = $('#remember').val();
-        if(username == '') {
-            $("#login2Status").html('<div class="alert alert-danger" role="alert">Please complete your username!</div>');
+        if(email == '') {
+            $("#login2Status").html('<div class="alert alert-danger" role="alert">Please enter your email address!</div>');
         } else if(password == '') {
-            $("#login2Status").html('<div class="alert alert-danger" role="alert">Please complete your password!</div>');
-        } else if(token == '') {
-            $("#login2Status").html('<div class="alert alert-danger" role="alert">Session expired, please refresh this page and try again! Usually help clean cookies!</div>');
+            $("#login2Status").html('<div class="alert alert-danger" role="alert">Please enter your password!</div>');
         } else {
-            $("#login2Status").html('<div class="alert alert-warning" role="alert">Demo mode: backend not connected. In production, point the AJAX URL to your own system/ajax.php endpoint.</div>').fadeIn('slow');
+            firebase.auth().signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    $("#login2Status").html('<div class="alert alert-success" role="alert">Signed in successfully! Redirecting...</div>');
+                    setTimeout(() => {
+                        $('#slogi22Mo2dal').modal('hide');
+                        window.location.href = 'dashboard.html';
+                    }, 800);
+                })
+                .catch((error) => {
+                    $("#login2Status").html('<div class="alert alert-danger" role="alert">' + error.message + '</div>').fadeIn('slow');
+                });
         }
-    }
-
-    function tfaVerify() {
-        var code = $('#tfaCode').val();
-        if(!code || code.length < 6){
-            $("#tfaStatus").html('<div class="alert alert-danger" role="alert">Please enter the 6-digit code.</div>');
-            return;
-        }
-        $("#tfaStatus").html('<div class="alert alert-info" role="alert"><i class="fa fa-cog fa-spin fa-fw"></i> Please wait...</div>');
-        setTimeout(function(){
-            $("#tfaStatus").html('<div class="alert alert-success" role="alert">Demo mode: 2FA verified (no backend connected).</div>');
-        }, 800);
-    }
-
-    function tfaResend() {
-        $("#tfaStatus").html('<div class="alert alert-info" role="alert"><i class="fa fa-cog fa-spin fa-fw"></i> Please wait...</div>');
-        setTimeout(function(){
-            $("#tfaStatus").html('<div class="alert alert-success" role="alert">Demo mode: code re-sent (no backend connected).</div>');
-        }, 800);
     }
 
     function registerAjax() {
-        $("#registrationStatus").html('<div class="alert alert-info" role="alert">Please wait...</div>');
-        var token = $('#chx81hkml2l').val();
-        var username = $('#v1redin8dazxs').val();
-        var password = $('#xi4ucfsntsv6t').val();
+        $("#registrationStatus").html('<div class="alert alert-info" role="alert">Creating account...</div>');
         var email = $('#kpbw6u95t7j').val();
-        var bitcoin = $('#mafyqwjptkjfd').val();
-        var gender = $('#regGender').val();
-        var country = $('#regCountry').val();
+        var password = $('#xi4ucfsntsv6t').val();
+        var confirmPassword = $('#confirmPassword').val();
         var tos = $('#tos').is(":checked");
 
         if(tos == false) {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please read and agree our Terms &amp; Conditions before registration!</div>');
-        } else if(username == '') {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please complete your username!</div>');
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please read and agree to the Terms of Service before registering!</div>');
         } else if(email == '' || !validateEmail(email)) {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please enter a valid e-mail address!</div>');
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please enter a valid email address!</div>');
         } else if(password == '' || password.length < 8) {
             $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Your password must contain at least 8 characters, 1 lowercase letter, 1 capital letter and 1 number!</div>');
-        } else if(gender == 0) {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please select your gender!</div>');
-        } else if(country == 0) {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please select your country!</div>');
-        } else if(token == '') {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Session expired, please refresh this page and try again! Usually help clean cookies!</div>');
+        } else if(confirmPassword == '') {
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please confirm your password!</div>');
+        } else if(password !== confirmPassword) {
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Passwords do not match!</div>');
         } else {
-            $("#registrationStatus").html('<div class="alert alert-warning" role="alert">Demo mode: backend not connected. In production, point the AJAX URL to your own system/ajax.php endpoint.</div>').fadeIn('slow');
+            firebase.auth().createUserWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    return firebase.firestore().collection('users').doc(userCredential.user.uid).set({
+                        email: email,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        balance: 0,
+                        provider: 'email'
+                    }).then(() => {
+                        $("#registrationStatus").html('<div class="alert alert-success" role="alert">Account created! Redirecting...</div>');
+                        setTimeout(() => {
+                            $('#registrationModal').modal('hide');
+                            window.location.href = 'dashboard.html';
+                        }, 800);
+                    });
+                })
+                .catch((error) => {
+                    $("#registrationStatus").html('<div class="alert alert-danger" role="alert">' + error.message + '</div>').fadeIn('slow');
+                });
         }
     }
 
@@ -765,32 +778,6 @@ html,body{max-width:100%;}
     }
     </script>
 
-    <!-- ===== 2FA modal ===== -->
-    <div id="tfaModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="tfaModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-login animated" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="tfaModalLabel"><i class="fa fa-shield"></i> Verification</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                </div>
-                <div class="modal-body">
-                    <form onsubmit="tfaVerify(); return false">
-                        <div id="tfaStatus"></div>
-                        <div class="form-group">
-                            <input type="text" class="form-control cx-tfa-input" id="tfaCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="one-time-code" required="required" aria-label="6-digit verification code">
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-block btn-lg"><i class="fa fa-check"></i> Verify</button>
-                        <div class="cx-tfa-foot">
-                            Didn't get the e-mail? <a href="javascript:void(0)" onclick="tfaResend();">Send again</a>
-                            <span class="sep">&middot;</span>
-                            Check your spam folder.
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div id="slogi22Mo2dal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-login animated" role="document">
             <div class="modal-content">
@@ -801,10 +788,9 @@ html,body{max-width:100%;}
                 <div class="modal-body">
                     <form onsubmit="login2Ajax(); return false">
                         <div id="login2Status"></div>
-                        <input type="hidden" id="l3efs2xzt6bb1m" value="demo-token-000000000000000000000000000000000000000000000000" />
                         <div class="form-group">
                             <i class="fa fa-user"></i>
-                            <input type="text" class="form-control" id="rn7d508x1k" placeholder="Username / Email" required="required" aria-label="Username or Email">
+                            <input type="text" class="form-control" id="rn7d508x1k" placeholder="Email Address" required="required" aria-label="Email Address">
                         </div>
                         <div class="form-group">
                             <i class="fa fa-lock"></i>
@@ -836,47 +822,21 @@ html,body{max-width:100%;}
                 <div class="modal-body">
                     <form onsubmit="registerAjax(); return false">
                         <div id="registrationStatus"></div>
-                        <input type="hidden" id="chx81hkml2l" value="demo-token-000000000000000000000000000000000000000000000000" />
                         <div class="form-group">
-                            <i class="fa fa-user"></i>
-                            <input type="text" class="form-control" id="v1redin8dazxs" placeholder="Username" required="required" aria-label="Username">
+                            <i class="fa fa-envelope"></i>
+                            <input type="email" class="form-control" id="kpbw6u95t7j" placeholder="Email Address" required="required" aria-label="Email Address">
                         </div>
                         <div class="row">
-                            <div class="col-lg-6 col-sm-12">
-                                <div class="form-group">
-                                    <i class="fa fa-envelope"></i>
-                                    <input type="email" class="form-control" id="kpbw6u95t7j" placeholder="Email Address" required="required" aria-label="Email Address">
-                                </div>
-                            </div>
                             <div class="col-lg-6 col-sm-12">
                                 <div class="form-group">
                                     <i class="fa fa-lock"></i>
                                     <input type="password" class="form-control" id="xi4ucfsntsv6t" placeholder="Password" required="required" aria-label="Password">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row" style="display:none">
                             <div class="col-lg-6 col-sm-12">
                                 <div class="form-group">
-                                    <i class="fa fa-venus-mars"></i>
-                                    <select class="form-control custom-select form-control-sm" id="regGender" aria-label="Gender">
-                                        <option value="1">Gender</option>
-                                        <option value="2">Male</option>
-                                        <option value="0">Female</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-sm-12" style="display:none">
-                                <div class="form-group mb-0">
-                                    <i class="fa fa-globe"></i>
-                                    <select class="form-control custom-select form-control-sm" id="regCountry" aria-label="Country">
-                                      <option value="0">Country</option>
-                                      <option value="1">United States</option>
-                                      <option value="2">United Kingdom</option>
-                                      <option value="3">Norway</option>
-                                      <option value="4">Greece</option>
-                                      <option value="5">Afghanistan</option>
-                                    </select>
+                                    <i class="fa fa-lock"></i>
+                                    <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required="required" aria-label="Confirm Password">
                                 </div>
                             </div>
                         </div>
@@ -1130,20 +1090,24 @@ html,body{max-width:100%;}
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics-compat.js"></script>
 <script>
-  // Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyCvaRnd7HCnSh-2b1c1qmhyvaChyN4ZO7o",
-    authDomain: "favmoney-site.firebaseapp.com",
-    projectId: "favmoney-site",
-    storageBucket: "favmoney-site.firebasestorage.app",
-    messagingSenderId: "608239688489",
-    appId: "1:608239688489:web:a99f2f05992b87b72cf538",
-    measurementId: "G-2N8XSQQBYB"
-  };
+  // Firebase configuration loaded from Cloudflare Worker at /api/config
+  const WORKER_CONFIG_URL = "https://favmoney-worker.<your-subdomain>.workers.dev/api/config";
 
-  // Initialize Firebase
-  const app = firebase.initializeApp(firebaseConfig);
-  const analytics = firebase.analytics(app);
+  async function initFirebase() {
+    let firebaseConfig = {};
+    try {
+      const res = await fetch(WORKER_CONFIG_URL);
+      firebaseConfig = await res.json();
+    } catch (e) {
+      console.warn("Failed to load Firebase config from Worker", e);
+    }
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const analytics = firebase.analytics(app);
+    window.firebaseApp = app;
+  }
+
+  initFirebase();
 </script>
 
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVWVH8H8"></script>
