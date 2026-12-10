@@ -74,6 +74,11 @@
     } else {
       console.log('No user signed in');
     }
+
+    // Auto-redirect logged-in users to dashboard
+    if (user && window.location.pathname.endsWith('index.html')) {
+      window.location.href = 'dashboard.html';
+    }
   });
 
   window.signOutUser = async () => {
