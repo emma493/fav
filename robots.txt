@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emma493.github.io/fav/sitemap.xml
