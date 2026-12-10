@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>FavMoney - Earn crypto every 5 minutes!</title>
+    <base href="/">
+    <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Earn bitcoin every 5 minutes!" />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/v4-shims.min.css" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <script src="https://cdn.jsdelivr.net/combine/npm/jquery@3.4.1,npm/popper.js@1.16.0,npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"></script>
+    <script src="static/js/countdown-timer.min.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style id="cx-chrome">
+/* ===== FavMoney brand chrome (navbar + sidebar) – dark style ===== */
+:root{--cx-ink:#0B0E13;--cx-ink-2:#11161f;--cx-gold:#F7A600;--cx-gold-2:#FFC24D;--cx-mint:#35D0BA;--cx-txt:#E8ECF2;--cx-mut:#93A0B2;--cx-bd:rgba(255,255,255,.09);}
+
+/* ---------- NAVBAR ---------- */
+.navbar.fixed-top{
+  background:var(--cx-ink) !important;
+  border-bottom:1px solid rgba(247,166,0,.28) !important;
+  box-shadow:0 6px 26px rgba(0,0,0,.45);
+  padding-top:.5rem;padding-bottom:.5rem;
+}
+.navbar.fixed-top .navbar-brand{
+  font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;letter-spacing:-.01em;
+  color:#fff !important;display:inline-flex;align-items:center;gap:10px;
+}
+.navbar.fixed-top .navbar-brand img{height:34px;width:auto;}
+.navbar.fixed-top .nav-link{
+  color:#c7cfdb !important;font-family:'Inter',sans-serif;font-weight:500;
+  border-radius:9px;padding:.5rem .8rem;margin:0 2px;transition:background .15s,color .15s;
+}
+.navbar.fixed-top .nav-link:hover,.navbar.fixed-top .nav-item.show .nav-link{
+  background:rgba(255,255,255,.07);color:#fff !important;
+}
+.navbar.fixed-top .badge-light{background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold));color:#1A1200;font-weight:600;}
+.navbar.fixed-top .badge-info{background:rgba(53,208,186,.18);color:#8fe9d8;font-weight:600;}
+.navbar.fixed-top .badge-success{background:rgba(53,208,186,.9);color:#0b241d;}
+
+/* dropdowny */
+.navbar.fixed-top .dropdown-menu{
+  background:var(--cx-ink-2);border:1px solid var(--cx-bd);border-radius:13px;
+  box-shadow:0 16px 44px rgba(0,0,0,.55);padding:6px;margin-top:8px;
+}
+.navbar.fixed-top .dropdown-menu::before{
+  content:"";position:absolute;left:0;right:0;top:-12px;height:12px;
+}
+.navbar.fixed-top .dropdown-item{
+  color:#c7cfdb;border-radius:9px;padding:.55rem .7rem;font-family:'Inter',sans-serif;font-weight:500;
+}
+.navbar.fixed-top .dropdown-item:hover,.navbar.fixed-top .dropdown-item:focus{
+  background:rgba(247,166,0,.14);color:#fff;
+}
+.navbar.fixed-top .dropdown-item i{color:var(--cx-gold-2);}
+.navbar.fixed-top .dropdown-divider{border-color:var(--cx-bd);}
+
+/* login / signup buttons */
+.navbar.fixed-top .btn-info{background:#1a9e83 !important;border:none !important;color:#fff !important;border-radius:10px;font-weight:600;}
+.navbar.fixed-top .btn-info:hover{background:#20b897 !important;}
+.navbar.fixed-top .btn-warning.btn-signup{background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold)) !important;border:none !important;color:#1A1200 !important;border-radius:10px;font-weight:700;box-shadow:0 8px 22px -8px rgba(247,166,0,.6);}
+
+/* mobile burger */
+.navbar.fixed-top .navbar-toggler{border-color:rgba(255,255,255,.18);}
+
+/* ---------- SIDEBAR ---------- */
+#sidebar-block.box-style,#sidebar-block{
+  background:var(--cx-ink) !important;border:1px solid var(--cx-bd) !important;
+  border-radius:16px;color:#c7cfdb;overflow:hidden;
+}
+.box-shadow{box-shadow:0 12px 32px -14px rgba(0,0,0,.55) !important;}
+#sidebar-block .user{
+  background:linear-gradient(165deg,rgba(247,166,0,.08),rgba(255,255,255,.015));
+  border-bottom:1px solid var(--cx-bd);padding:14px 14px 14px 10px;
+}
+#sidebar-block .user .info span > font,#sidebar-block .user .info .text-success{color:var(--cx-mint) !important;font-family:'Space Grotesk','Inter',sans-serif;font-weight:600;}
+#sidebar-block .logout a{color:var(--cx-mut);}
+#sidebar-block .logout a:hover{color:#fff;}
+#sidebar-block .inner{padding:14px 16px;}
+#sidebar-block .block .data{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+#sidebar-block .block .data:last-child{border-bottom:0;}
+#sidebar-block .block .data b{color:#fff;}
+#sidebar-block .block .data .text-primary{color:#7ba9ff !important;}
+#sidebar-block .block .data .text-warning{color:var(--cx-gold-2) !important;}
+#sidebar-block .block .data .text-success{color:var(--cx-mint) !important;}
+#sidebar-block .block .data .text-info{color:#8fd3ff !important;}
+#sidebar-block .btn-success{background:#1a9e83 !important;border:none !important;color:#fff !important;border-radius:10px;font-weight:600;}
+#sidebar-block .btn-success:hover{background:#20b897 !important;}
+#sidebar-block .btn-warning{background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold)) !important;border:none !important;color:#1A1200 !important;border-radius:10px;font-weight:600;}
+#sidebar-block .btn-warning small{color:#4a3300;}
+#sidebar-block .user *,#sidebar-block .logout,#sidebar-block .logout a,#sidebar-block .block,#sidebar-block .block *{text-shadow:none !important;}
+#sidebar-block .user .info > a.notification{border-radius:10px !important;border:1px solid var(--cx-bd);}
+#sidebar-block .logout a{font-size:.85rem;}
+#sidebar-block .logout a,#sidebar-block .logout a i{color:var(--cx-mut) !important;}
+#sidebar-block .logout a:hover,#sidebar-block .logout a:hover i{color:#fff !important;}
+#sidebar-footer{
+  background:var(--cx-ink-2) !important;border:1px solid var(--cx-bd) !important;
+  border-radius:12px;padding:9px 12px !important;margin-top:10px;
+  color:var(--cx-mut) !important;font-size:.82rem;text-align:center;box-shadow:none !important;
+}
+#sidebar-footer b{color:#c7cfdb !important;font-family:'Inter',sans-serif;}
+
+#sidebar-block .user .info{display:flex !important;align-items:center;gap:12px;flex-wrap:nowrap;}
+#sidebar-block .user .info > a.notification{flex:0 0 auto !important;width:44px;height:44px;position:relative !important;margin:0 !important;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center;}
+#sidebar-block .user .info > span{flex:1 1 auto;min-width:0;line-height:1.3;}
+#sidebar-block .user .info > span > font,#sidebar-block .user .info > span > .text-success{display:block;font-size:1.05rem;margin-bottom:1px;}
+#sidebar-block .user .info > span > br{display:none;}
+#sidebar-block .user .logout{display:block;white-space:nowrap;font-size:.8rem;}
+#sidebar-block .user .logout a{white-space:nowrap;}
+
+#sidebar-footer b,#sidebar-footer #serverTime{display:block;margin-top:2px;color:#c7cfdb !important;}
+html, body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden !important;
+    position: relative;
+}
+@supports (overflow-x: clip) {
+    html, body { overflow-x: clip !important; }
+}
+html:root { margin-top: 35px !important; }
+html:root > body { margin-top: 35px !important; }
+html:root > body.bg-dark { background-color: #000000 !important; }
+html:root footer .navbar-brand.copyright { font-size: 12px; }
+
+@media (max-width: 768px) {
+    .container, .banner-container, center, .cx-wrap {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+    }
+    ins[style], iframe, .coinzilla, [class^="bmadblock"] {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* ===== AUTH MODALS (login + signup) – FavMoney dark brand ===== */
+#slogi22Mo2dal .modal-content,
+#registrationModal .modal-content{
+  background:#0f141c;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:18px;
+  color:#e8ecf2;
+  box-shadow:0 40px 90px -30px #000;
+  font-family:'Inter',system-ui,sans-serif;
+  overflow:hidden;
+}
+
+#slogi22Mo2dal .modal-header,
+#registrationModal .modal-header{
+  background:linear-gradient(165deg,rgba(255,255,255,.03),transparent);
+  border-bottom:1px solid rgba(255,255,255,.09);
+  padding:16px 20px;
+  align-items:center;
+}
+#slogi22Mo2dal .modal-title,
+#registrationModal .modal-title{
+  font-family:'Space Grotesk','Inter',sans-serif;
+  font-weight:700;color:#fff;font-size:1.15rem;letter-spacing:-.01em;margin:0;
+  display:flex;align-items:center;gap:10px;
+}
+#slogi22Mo2dal .modal-title::before,
+#registrationModal .modal-title::before{
+  font-family:"Font Awesome 5 Free";font-weight:900;font-size:.85rem;
+  width:32px;height:32px;border-radius:9px;display:inline-grid;place-items:center;
+  border:1px solid rgba(255,255,255,.09);
+}
+#slogi22Mo2dal .modal-title::before{content:"\f2f6";color:#35D0BA;background:rgba(53,208,186,.12);}
+#registrationModal .modal-title::before{content:"\f234";color:#FFC24D;background:rgba(247,166,0,.12);}
+
+#slogi22Mo2dal .modal-header .close,
+#registrationModal .modal-header .close{
+  color:#93A0B2;text-shadow:none;opacity:1;font-weight:400;font-size:1.5rem;padding:0 4px;margin:0;
+}
+#slogi22Mo2dal .modal-header .close:hover,
+#registrationModal .modal-header .close:hover{color:#fff;}
+
+#slogi22Mo2dal .modal-body,
+#registrationModal .modal-body{padding:20px;}
+
+#slogi22Mo2dal .form-group,
+#registrationModal .form-group{position:relative;margin-bottom:13px;}
+#slogi22Mo2dal .form-group > i,
+#registrationModal .form-group > i{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:#6d7889;font-size:.9rem;z-index:3;pointer-events:none;
+}
+#slogi22Mo2dal .form-control,
+#registrationModal .form-control,
+#slogi22Mo2dal .custom-select,
+#registrationModal .custom-select{
+  height:auto;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:11px;
+  color:#fff;
+  padding:12px 14px 12px 40px;
+  font-size:.94rem;
+  box-shadow:none;
+  transition:border-color .15s,background .15s;
+}
+#slogi22Mo2dal .form-control:focus,
+#registrationModal .form-control:focus,
+#slogi22Mo2dal .custom-select:focus,
+#registrationModal .custom-select:focus{
+  background:rgba(255,255,255,.07);
+  border-color:#35D0BA;
+  color:#fff;
+  box-shadow:none;
+}
+#registrationModal .form-control:focus{border-color:#F7A600;}
+#slogi22Mo2dal .form-control::placeholder,
+#registrationModal .form-control::placeholder{color:#6d7889;}
+#slogi22Mo2dal input:-webkit-autofill,
+#registrationModal input:-webkit-autofill{
+  -webkit-text-fill-color:#fff;
+  -webkit-box-shadow:0 0 0 1000px #151c27 inset;
+  caret-color:#fff;
+}
+#slogi22Mo2dal .form-group:focus-within > i{color:#35D0BA;}
+#registrationModal .form-group:focus-within > i{color:#FFC24D;}
+
+#slogi22Mo2dal .custom-control-label,
+#registrationModal .custom-control-label{color:#93A0B2;font-size:.86rem;padding-top:1px;}
+#slogi22Mo2dal .custom-control-label a,
+#registrationModal .custom-control-label a{color:#FFC24D;text-decoration:none;}
+#slogi22Mo2dal .custom-control-label::before,
+#registrationModal .custom-control-label::before{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:5px;
+}
+#slogi22Mo2dal .custom-control-input:checked ~ .custom-control-label::before{
+  background:#35D0BA;border-color:#35D0BA;
+}
+#registrationModal .custom-control-input:checked ~ .custom-control-label::before{
+  background:#F7A600;border-color:#F7A600;
+}
+#slogi22Mo2dal .custom-control-input:focus ~ .custom-control-label::before,
+#registrationModal .custom-control-input:focus ~ .custom-control-label::before{box-shadow:none;}
+
+#slogi22Mo2dal .btn-primary,
+#registrationModal .btn-primary{
+  border:0;border-radius:12px;padding:13px;font-size:.98rem;
+  font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;color:#0B0E13;
+  transition:filter .15s,transform .15s;
+}
+#slogi22Mo2dal .btn-primary{
+  background:linear-gradient(100deg,#3fe0c6,#35D0BA);
+  box-shadow:0 12px 26px -12px rgba(53,208,186,.6);
+}
+#registrationModal .btn-primary{
+  color:#1A1200;
+  background:linear-gradient(100deg,#FFC24D,#F7A600);
+  box-shadow:0 12px 26px -12px rgba(247,166,0,.6);
+}
+#slogi22Mo2dal .btn-primary:hover,
+#registrationModal .btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px);}
+#slogi22Mo2dal .btn-primary:focus,
+#registrationModal .btn-primary:focus{box-shadow:none;}
+
+#slogi22Mo2dal .modal-footer,
+#registrationModal .modal-footer{
+  background:rgba(255,255,255,.02);
+  border-top:1px solid rgba(255,255,255,.09);
+  justify-content:center;padding:13px 20px;
+}
+#slogi22Mo2dal .modal-footer a,
+#registrationModal .modal-footer a{
+  color:#93A0B2;font-size:.86rem;text-decoration:none;
+  border-bottom:1px dotted rgba(255,255,255,.25);
+}
+#slogi22Mo2dal .modal-footer a:hover{color:#35D0BA;border-color:#35D0BA;}
+#registrationModal .modal-footer a:hover{color:#FFC24D;border-color:#FFC24D;}
+
+#slogi22Mo2dal .alert,
+#registrationModal .alert{border-radius:10px;font-size:.86rem;padding:10px 13px;}
+#slogi22Mo2dal .alert-info,
+#registrationModal .alert-info{background:rgba(120,150,255,.1);border:1px solid rgba(120,150,255,.28);color:#b9c6ff;}
+#slogi22Mo2dal .alert-danger,
+#registrationModal .alert-danger{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.35);color:#ff9ba0;}
+#slogi22Mo2dal .alert-success,
+#registrationModal .alert-success{background:rgba(53,208,186,.12);border:1px solid rgba(53,208,186,.35);color:#8fe9d8;}
+#slogi22Mo2dal .alert-warning,
+#registrationModal .alert-warning{background:rgba(247,166,0,.12);border:1px solid rgba(247,166,0,.35);color:#ffd98a;}
+
+/* ---- 2FA modal ---- */
+#tfaModal .modal-content{background:#0f141c;border:1px solid rgba(255,255,255,.1);border-radius:16px;color:#e8ecf2;}
+#tfaModal .modal-header{border-bottom:1px solid rgba(255,255,255,.07);}
+#tfaModal .modal-title{color:#fff;font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;font-size:1.05rem;}
+#tfaModal .modal-title i{color:#35D0BA;margin-right:8px;}
+#tfaModal .close{color:#93A0B2;opacity:1;text-shadow:none;}
+#tfaModal .close:hover{color:#fff;}
+#tfaModal .form-group{position:relative;margin-bottom:14px;}
+#tfaModal .cx-tfa-input{
+  width:100%;font-family:'JetBrains Mono',monospace;font-size:1.5rem;letter-spacing:.4em;
+  text-align:center;padding:12px!important;
+  background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.12)!important;
+  color:#fff!important;border-radius:10px;
+}
+#tfaModal .cx-tfa-input:focus{border-color:#35D0BA!important;box-shadow:none;}
+#tfaModal .cx-tfa-input::placeholder{color:#4a5563;}
+#tfaModal .btn-primary{background:linear-gradient(100deg,#3fe0c6,#35D0BA);border:0;color:#0B0E13;font-weight:700;border-radius:11px;padding:12px;}
+#tfaModal .btn-primary:hover{filter:brightness(1.06);}
+#tfaModal .alert-info{background:rgba(120,150,255,.1);border:1px solid rgba(120,150,255,.28);color:#b9c6ff;border-radius:10px;}
+#tfaModal .alert-danger{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.35);color:#ff9ba0;border-radius:10px;}
+#tfaModal .alert-info b{color:#fff;}
+#tfaModal .alert::before,#tfaModal .alert::after{content:none!important;display:none!important;}
+#tfaModal .alert{padding:12px 14px;margin-bottom:14px;font-size:.88rem;text-align:center;}
+#tfaModal .alert i{display:none;}
+.cx-tfa-foot{margin-top:14px;text-align:center;font-size:.78rem;color:#93A0B2;}
+.cx-tfa-foot a{color:#35D0BA;}
+.cx-tfa-foot .sep{margin:0 5px;opacity:.4;}
+.modal-backdrop.show{opacity:.72;}
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+html,body{max-width:100%;}
+
+.cx-home{
+  --cx-bg:#0B0E13;
+  --cx-bg-2:#0F141C;
+  --cx-surface:rgba(255,255,255,0.035);
+  --cx-surface-2:rgba(255,255,255,0.06);
+  --cx-border:rgba(255,255,255,0.09);
+  --cx-border-strong:rgba(255,255,255,0.16);
+  --cx-text:#E8ECF2;
+  --cx-muted:#93A0B2;
+  --cx-gold:#F7A600;
+  --cx-gold-2:#FFC24D;
+  --cx-mint:#35D0BA;
+  --cx-radius:18px;
+  --cx-font-display:'Space Grotesk',system-ui,sans-serif;
+  --cx-font-body:'Inter',system-ui,sans-serif;
+  --cx-font-mono:'JetBrains Mono',ui-monospace,monospace;
+
+  position:relative;
+  display:block;
+  background:var(--cx-bg);
+  color:var(--cx-text);
+  font-family:var(--cx-font-body);
+  line-height:1.6;
+  overflow:visible;
+  padding:0;
+  max-width:none;
+}
+.cx-home::before{
+  content:"";
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(60% 55% at 78% -5%, rgba(247,166,0,0.16), transparent 60%),
+    radial-gradient(50% 45% at 8% 8%, rgba(53,208,186,0.12), transparent 62%),
+    linear-gradient(180deg,var(--cx-bg) 0%,var(--cx-bg-2) 100%);
+  background-size:cover;
+  pointer-events:none;
+  animation:cx-drift 26s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.cx-wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 22px;}
+.cx-home *{box-sizing:border-box;}
+
+.cx-hero{
+  display:grid;grid-template-columns:1.05fr 0.95fr;gap:52px;align-items:center;
+  padding:80px 0 56px;
+}
+.cx-eyebrow{
+  font-family:var(--cx-font-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--cx-mint);display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;
+}
+.cx-eyebrow::before{content:"";width:26px;height:1px;background:var(--cx-mint);opacity:.7;}
+.cx-hero h1{
+  font-family:var(--cx-font-display);font-weight:700;letter-spacing:-.02em;line-height:1.04;
+  font-size:clamp(2.3rem,4.6vw,3.7rem);margin:0 0 20px;color:#fff;
+}
+.cx-hero h1 .cx-accent{
+  background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cx-lead{font-size:1.12rem;color:var(--cx-muted);max-width:40ch;margin:0 0 34px;}
+.cx-cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px;}
+.cx-btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;
+  font-family:var(--cx-font-display);font-weight:600;font-size:1rem;
+  padding:15px 26px;border-radius:13px;border:1px solid transparent;transition:.18s ease;
+}
+.cx-btn i{position:relative;z-index:1;font-size:.85em;transition:transform .18s ease;}
+.cx-btn-primary{
+  color:#1A1200;background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold));
+  box-shadow:0 10px 30px -10px rgba(247,166,0,.55);
+}
+.cx-btn-primary::after{
+  content:"";position:absolute;top:0;bottom:0;left:-60%;width:42%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-18deg);animation:cx-sheen 5s ease-in-out infinite;
+}
+.cx-btn-primary:hover{color:#1A1200;transform:translateY(-2px);box-shadow:0 16px 38px -12px rgba(247,166,0,.7);}
+.cx-btn-primary:hover i{transform:translateX(4px);}
+.cx-btn-ghost{color:var(--cx-text);background:var(--cx-surface);border-color:var(--cx-border-strong);}
+.cx-btn-ghost:hover{color:#fff;background:var(--cx-surface-2);border-color:var(--cx-mint);}
+.cx-btn:focus-visible{outline:2px solid var(--cx-mint);outline-offset:3px;}
+
+.cx-trust{display:flex;flex-wrap:wrap;gap:22px;color:var(--cx-muted);font-size:.9rem;}
+.cx-trust span{display:inline-flex;align-items:center;gap:8px;}
+.cx-trust i{color:var(--cx-mint);}
+.cx-trust .cx-since{color:var(--cx-gold-2);font-weight:500;}
+.cx-trust .cx-since i{color:var(--cx-gold-2);}
+
+.cx-sv{
+  position:relative;border:1px solid var(--cx-border);border-radius:var(--cx-radius);
+  background:linear-gradient(165deg,rgba(28,34,45,.9),rgba(16,20,28,.9));
+  padding:22px;animation:cx-float 7s ease-in-out infinite;will-change:transform;
+}
+.cx-sv-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.cx-sv-head .t{font-family:var(--cx-font-display);font-weight:600;color:#fff;font-size:1.02rem;display:inline-flex;align-items:center;gap:9px;}
+.cx-sv-head .t i{color:var(--cx-mint);}
+.cx-sv-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:var(--cx-surface);border:1px solid rgba(255,255,255,.05);margin-bottom:9px;}
+.cx-sv-row:last-of-type{margin-bottom:0;}
+.cx-sv-ic{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(53,208,186,.12);color:var(--cx-mint);font-size:.9rem;}
+.cx-sv-mid{flex:1;min-width:0;}
+.cx-sv-pay{font-family:var(--cx-font-mono);font-weight:600;color:var(--cx-mint);font-size:1rem;line-height:1.1;}
+.cx-sv-meta{font-size:.74rem;color:var(--cx-muted);margin-top:2px;}
+.cx-sv-go{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(247,166,0,.14);color:var(--cx-gold-2);font-size:.72rem;}
+.cx-sv-foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-size:.74rem;color:var(--cx-muted);display:flex;align-items:center;gap:8px;}
+.cx-sv-foot i{color:var(--cx-gold-2);}
+
+.cx-walls{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;}
+.cx-wall{
+  display:flex;align-items:center;gap:12px;padding:14px;text-decoration:none;
+  border:1px solid var(--cx-border);border-radius:14px;background:var(--cx-surface);
+  color:var(--cx-text);transition:.18s ease;position:relative;overflow:hidden;
+}
+.cx-wall:hover{transform:translateY(-3px);background:var(--cx-surface-2);border-color:var(--cx-border-strong);color:#fff;}
+.cx-wall.s:hover{border-color:var(--cx-mint);}
+.cx-wall.o:hover{border-color:var(--cx-gold);}
+.cx-wall-ic{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:1.05rem;background:rgba(255,255,255,.05);border:1px solid var(--cx-border);}
+.cx-wall.s .cx-wall-ic{color:var(--cx-mint);}
+.cx-wall.o .cx-wall-ic{color:var(--cx-gold-2);}
+.cx-wall-n{font-family:var(--cx-font-display);font-weight:600;font-size:.94rem;color:#fff;line-height:1.2;}
+.cx-wall-d{font-size:.72rem;color:var(--cx-muted);margin-top:1px;}
+.cx-wall-tag{position:absolute;top:9px;right:10px;font-size:.55rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;color:#1A1200;background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold));}
+.cx-sublbl{display:flex;align-items:center;gap:9px;font-family:var(--cx-font-display);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cx-muted);margin:0 2px 11px;}
+.cx-sublbl.s i{color:var(--cx-mint);}
+.cx-sublbl.o i{color:var(--cx-gold-2);}
+.cx-sublbl + .cx-walls{margin-bottom:22px;}
+
+.cx-faucet-blk{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;}
+.cx-claim{
+  position:relative;border:1px solid var(--cx-border);border-radius:var(--cx-radius);
+  background:linear-gradient(165deg,rgba(28,34,45,.9),rgba(16,20,28,.9));
+  padding:34px;animation:cx-float 7s ease-in-out infinite;will-change:transform;
+}
+.cx-claim-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;}
+.cx-claim-head .cx-tag{
+  font-family:var(--cx-font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cx-muted);border:1px solid var(--cx-border);border-radius:999px;padding:5px 12px;
+}
+.cx-live{display:inline-flex;align-items:center;gap:7px;font-family:var(--cx-font-mono);font-size:12px;color:var(--cx-mint);}
+.cx-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cx-mint);box-shadow:0 0 0 0 rgba(53,208,186,.6);animation:cx-pulse 2s infinite;}
+.cx-ring-wrap{display:flex;justify-content:center;margin:4px 0 26px;}
+.cx-ring{
+  --p:76;
+  width:190px;height:190px;max-width:100%;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  background:
+    radial-gradient(closest-side,var(--cx-bg-2) 79%,transparent 80% 100%),
+    conic-gradient(var(--cx-gold) calc(var(--p)*1%),rgba(255,255,255,.07) 0);
+}
+.cx-ring::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle 7px at 50% 5px, var(--cx-gold-2) 0 42%, transparent 60%);
+  animation:cx-orbit 4s linear infinite;will-change:transform;
+}
+.cx-ring::after{
+  content:"";position:absolute;inset:6px;border-radius:50%;
+  box-shadow:inset 0 0 40px rgba(247,166,0,.18);
+}
+.cx-ring-inner{text-align:center;position:relative;z-index:1;}
+.cx-ring-inner .cx-num{font-family:var(--cx-font-mono);font-weight:600;font-size:2rem;color:#fff;line-height:1;}
+.cx-ring-inner .cx-sub{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cx-muted);margin-top:6px;}
+.cx-claim-foot{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.cx-stat{border:1px solid var(--cx-border);border-radius:12px;padding:14px 16px;background:var(--cx-surface);}
+.cx-stat .k{font-family:var(--cx-font-mono);font-size:1.15rem;color:var(--cx-gold-2);font-weight:600;}
+.cx-stat .l{font-size:.78rem;color:var(--cx-muted);margin-top:3px;}
+
+.cx-sponsors{margin:8px 0 20px;display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;}
+.cx-sponsor{
+  max-width:100%;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  border:1px dashed var(--cx-border);border-radius:14px;padding:16px;background:rgba(255,255,255,.015);
+}
+.cx-sponsor iframe{border:0;display:block;}
+.cx-ad-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:100%;}
+.cx-ad-fixed{width:auto;flex:0 0 auto;}
+.cx-fit{display:block;overflow:visible;}
+.cx-fit > *{transform-origin:top left;}
+
+.cx-sec{padding:26px 0;}
+.cx-sec-head{margin-bottom:34px;}
+.cx-sec-head .cx-eyebrow{margin-bottom:12px;}
+.cx-sec-head h2{font-family:var(--cx-font-display);font-weight:700;font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;letter-spacing:-.01em;margin:0;}
+.cx-sec-head p{color:var(--cx-muted);margin:10px 0 0;max-width:60ch;}
+
+.cx-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.cx-step{
+  border:1px solid var(--cx-border);border-radius:var(--cx-radius);padding:28px;
+  background:var(--cx-surface);transition:.2s ease;position:relative;overflow:hidden;
+}
+.cx-step::before{content:attr(data-step);position:absolute;top:16px;right:20px;font-family:var(--cx-font-mono);font-size:12px;color:var(--cx-muted);opacity:.6;}
+.cx-step:hover{transform:translateY(-4px);border-color:var(--cx-border-strong);background:var(--cx-surface-2);}
+.cx-ico{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font-size:1.35rem;margin-bottom:18px;}
+.cx-ico.g{background:rgba(247,166,0,.14);color:var(--cx-gold-2);}
+.cx-ico.m{background:rgba(53,208,186,.14);color:var(--cx-mint);}
+.cx-ico.b{background:rgba(120,150,255,.14);color:#9db0ff;}
+.cx-step h3{font-family:var(--cx-font-display);font-weight:600;font-size:1.22rem;color:#fff;margin:0 0 8px;}
+.cx-step p{color:var(--cx-muted);font-size:.95rem;margin:0;}
+
+.cx-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.cx-more-card{
+  border:1px solid var(--cx-border);border-radius:15px;padding:20px;background:var(--cx-surface);
+  transition:.18s ease;text-decoration:none;display:block;color:var(--cx-text);
+}
+.cx-more-card:hover{transform:translateY(-3px);border-color:var(--cx-border-strong);background:var(--cx-surface-2);color:#fff;}
+.cx-more-card.is-static{cursor:default;}
+.cx-more-card.is-static:hover{transform:none;border-color:var(--cx-border);background:var(--cx-surface);color:var(--cx-text);}
+.cx-more-ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:1.05rem;margin-bottom:13px;background:rgba(255,255,255,.05);border:1px solid var(--cx-border);color:var(--cx-gold-2);}
+.cx-more-card.m .cx-more-ic{color:var(--cx-mint);}
+.cx-more-card h4{font-family:var(--cx-font-display);font-weight:600;font-size:1.02rem;color:#fff;margin:0 0 6px;}
+.cx-more-card p{color:var(--cx-muted);font-size:.85rem;margin:0;}
+.cx-payout{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px;}
+.cx-payout .cx-stat{display:flex;flex-direction:column;gap:2px;}
+.cx-payout .cx-stat .k{display:inline-flex;align-items:center;gap:9px;font-family:var(--cx-font-display);font-size:1.02rem;}
+.cx-payout .cx-stat .k i{color:var(--cx-mint);font-size:.9em;}
+
+.cx-panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.cx-panel{border:1px solid var(--cx-border);border-radius:var(--cx-radius);padding:30px;background:var(--cx-surface);}
+.cx-panel.is-primary{border-color:rgba(247,166,0,.35);background:linear-gradient(165deg,rgba(247,166,0,.06),rgba(255,255,255,.015));}
+.cx-panel h3{font-family:var(--cx-font-display);font-weight:600;font-size:1.25rem;color:#fff;margin:0 0 18px;display:flex;align-items:center;gap:10px;}
+.cx-panel h3 i{font-size:.95em;}
+.cx-panel.is-primary h3 i{color:var(--cx-gold-2);}
+.cx-panel:not(.is-primary) h3 i{color:var(--cx-mint);}
+.cx-list{list-style:none;padding:0;margin:0;}
+.cx-list li{display:flex;gap:12px;padding:9px 0;color:var(--cx-text);font-size:.96rem;border-bottom:1px solid rgba(255,255,255,.04);}
+.cx-list li:last-child{border-bottom:0;}
+.cx-list li i{color:var(--cx-mint);margin-top:4px;font-size:.85rem;flex-shrink:0;}
+
+.cx-final{text-align:center;padding:56px 30px 34px;}
+.cx-final h2{font-family:var(--cx-font-display);font-weight:700;font-size:clamp(1.8rem,3.4vw,2.6rem);color:#fff;letter-spacing:-.02em;margin:0 0 14px;}
+.cx-final p{color:var(--cx-muted);margin:0 0 30px;font-size:1.05rem;}
+.cx-final .cx-final-since{display:inline-flex;align-items:center;gap:8px;margin:-18px 0 26px;font-size:.85rem;color:var(--cx-muted);border:1px solid var(--cx-border);border-radius:999px;padding:6px 15px;background:var(--cx-surface);}
+.cx-final .cx-final-since i{color:var(--cx-gold-2);}
+
+@keyframes cx-pulse{0%{box-shadow:0 0 0 0 rgba(53,208,186,.5);}70%{box-shadow:0 0 0 9px rgba(53,208,186,0);}100%{box-shadow:0 0 0 0 rgba(53,208,186,0);}}
+@keyframes cx-orbit{to{transform:rotate(360deg);}}
+@keyframes cx-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@keyframes cx-drift{from{transform:translate3d(-2.2%,-1.4%,0);}to{transform:translate3d(2.2%,1.6%,0);}}
+@keyframes cx-sheen{0%,18%{left:-60%;}60%,100%{left:130%;}}
+
+@media (max-width:900px){
+  .cx-hero{grid-template-columns:1fr;gap:40px;padding:60px 0 40px;}
+  .cx-faucet-blk{grid-template-columns:1fr;gap:32px;}
+  .cx-steps{grid-template-columns:1fr;}
+  .cx-panels{grid-template-columns:1fr;}
+}
+@media (max-width:480px){
+  .cx-wrap{padding:0 12px;}
+  .cx-sponsor{padding:10px;}
+  .cx-ad-row{gap:12px;}
+  .cx-claim{padding:24px 18px;}
+  .cx-final{padding:44px 8px 28px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .cx-home::before,.cx-claim,.cx-sv,.cx-ring::before,.cx-live::before,.cx-btn-primary::after{animation:none!important;}
+  .cx-claim,.cx-sv{transform:none!important;}
+  .cx-btn,.cx-step,.cx-wall,.cx-more-card{transition:none;}
+}
+    </style>
+  </head>
+  <body class="bg-dark">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top bottom-border">
+      <div class="container">
+        <a href="/" style="font-size:25px"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='50' viewBox='0 0 200 50'%3E%3Crect width='200' height='50' fill='%230B0E13'/%3E%3Ctext x='10' y='34' font-family='Arial' font-size='24' fill='%23FFC24D' font-weight='bold'%3EFavMoney%3C/text%3E%3C/svg%3E" height="50px" alt="FavMoney * best reward platform" title="More than just faucet!" /></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false"><span class="navbar-toggler-icon"></span></button>
+        <div class="navbar-collapse collapse" id="navbar">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link btn btn-info text-white" href="javascript:void(0)" data-toggle="modal" data-target="#slogi22Mo2dal"><i class="fa fa-sign-in"></i> Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link btn btn-warning btn-signup text-white" href="javascript:void(0)" data-toggle="modal" data-target="#registrationModal"><i class="fa fa-mouse-pointer"></i> SIGNUP</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <script>
+    function login2Ajax() {
+        $("#login2Status").html('<div class="alert alert-info" role="alert">Checking credentials...<a href="/">Reload page &gt;&gt;</a></div>');
+        var token = $('#l3efs2xzt6bb1m').val();
+        var username = $('#rn7d508x1k').val();
+        var password = $('#w2d9gjszyddkg2w').val();
+        var remember = $('#remember').val();
+        if(username == '') {
+            $("#login2Status").html('<div class="alert alert-danger" role="alert">Please complete your username!</div>');
+        } else if(password == '') {
+            $("#login2Status").html('<div class="alert alert-danger" role="alert">Please complete your password!</div>');
+        } else if(token == '') {
+            $("#login2Status").html('<div class="alert alert-danger" role="alert">Session expired, please refresh this page and try again! Usually help clean cookies!</div>');
+        } else {
+            var response = cxCapToken(0);
+            /* Demo mode: simulate login without backend */
+            $("#login2Status").html('<div class="alert alert-warning" role="alert">Demo mode: backend not connected. In production, point the AJAX URL to your own system/ajax.php endpoint.</div>').fadeIn('slow');
+        }
+    }
+
+    function tfaVerify() {
+        var code = $('#tfaCode').val();
+        if(!code || code.length < 6){
+            $("#tfaStatus").html('<div class="alert alert-danger" role="alert">Please enter the 6-digit code.</div>');
+            return;
+        }
+        $("#tfaStatus").html('<div class="alert alert-info" role="alert"><i class="fa fa-cog fa-spin fa-fw"></i> Please wait...</div>');
+        setTimeout(function(){
+            $("#tfaStatus").html('<div class="alert alert-success" role="alert">Demo mode: 2FA verified (no backend connected).</div>');
+        }, 800);
+    }
+
+    function tfaResend() {
+        $("#tfaStatus").html('<div class="alert alert-info" role="alert"><i class="fa fa-cog fa-spin fa-fw"></i> Please wait...</div>');
+        setTimeout(function(){
+            $("#tfaStatus").html('<div class="alert alert-success" role="alert">Demo mode: code re-sent (no backend connected).</div>');
+        }, 800);
+    }
+
+    function registerAjax() {
+        $("#registrationStatus").html('<div class="alert alert-info" role="alert">Please wait...</div>');
+        var token = $('#chx81hkml2l').val();
+        var username = $('#v1redin8dazxs').val();
+        var password = $('#xi4ucfsntsv6t').val();
+        var email = $('#kpbw6u95t7j').val();
+        var bitcoin = $('#mafyqwjptkjfd').val();
+        var gender = $('#regGender').val();
+        var country = $('#regCountry').val();
+        var tos = $('#tos').is(":checked");
+
+        if(tos == false) {
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please read and agree our Terms & Conditions before registration!</div>');
+        } else if(username == '') {
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please complete your username!</div>');
+        } else if(email == '' || !validateEmail(email)) {
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please enter a valid e-mail address!</div>');
+        } else if(password == '' || password.length < 8) {
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Your password must contain at least 8 characters, 1 lowercase letter, 1 capital letter and 1 number!</div>');
+        } else if(gender == 0) {
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please select your gender!</div>');
+        } else if(country == 0) {
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please select your country!</div>');
+        } else if(token == '') {
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Session expired, please refresh this page and try again! Usually help clean cookies!</div>');
+        } else {
+            var response = cxCapToken(1);
+            /* Demo mode: simulate registration without backend */
+            $("#registrationStatus").html('<div class="alert alert-warning" role="alert">Demo mode: backend not connected. In production, point the AJAX URL to your own system/ajax.php endpoint.</div>').fadeIn('slow');
+        }
+    }
+
+    function validateEmail(email) {
+        var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        return re.test(String(email).toLowerCase());
+    }
+
+    function shakeLogin() {
+        $('#slogi22Mo2dal .modal-dialog').addClass('shake');
+        $('input[type="password"]').val('');
+        setTimeout( function(){ $('#slogi22Mo2dal .modal-dialog').removeClass('shake'); }, 750 );
+    }
+
+    function shakeRegistration() {
+        $('#registrationModal .modal-dialog').addClass('shake');
+        setTimeout( function(){ $('#registrationModal .modal-dialog').removeClass('shake'); }, 750 );
+    }
+
+    function switchModal() {
+        $('#registrationModal').modal('hide');
+        $('#slogi22Mo2dal').modal('show');
+    }
+    </script>
+
+    <!-- ===== 2FA: kod z e-mailu ===== -->
+    <div id="tfaModal" class="modal fade">
+        <div class="modal-dialog modal-dialog-centered modal-login animated">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title"><i class="fa fa-shield"></i> Verification</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form onsubmit="tfaVerify(); return false">
+                        <div id="tfaStatus"></div>
+                        <div class="form-group">
+                            <input type="text" class="form-control cx-tfa-input" id="tfaCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="one-time-code" required="required">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block btn-lg"><i class="fa fa-check"></i> Verify</button>
+                        <div class="cx-tfa-foot">
+                            Didn't get the e-mail? <a href="javascript:void(0)" onclick="tfaResend();">Send again</a>
+                            <span class="sep">&middot;</span>
+                            Check your spam folder.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slogi22Mo2dal" class="modal fade">
+        <div class="modal-dialog modal-dialog-centered modal-login animated">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Member Login</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form onsubmit="login2Ajax(); return false">
+                        <div id="login2Status"></div>
+                        <input type="hidden" id="l3efs2xzt6bb1m" value="demo-token-000000000000000000000000000000000000000000000000" />
+                        <div class="form-group">
+                            <i class="fa fa-user"></i>
+                            <input type="text" class="form-control" id="rn7d508x1k" placeholder="Username / Email" required="required">
+                        </div>
+                        <div class="form-group">
+                            <i class="fa fa-lock"></i>
+                            <input type="password" class="form-control" id="w2d9gjszyddkg2w" placeholder="Password" required="required">
+                        </div>
+                        <div class="custom-control custom-checkbox my-1">
+                            <input type="checkbox" class="custom-control-input" id="remember">
+                            <label class="custom-control-label" for="remember">Keep me logged in for 1 week</label>
+                        </div>
+                        <div class="form-group mt-3">
+                            <button type="submit" class="btn btn-primary btn-block btn-lg" onclick="login2Ajax(); return false">Login</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <a href="/recover.html">Forgotten password?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="registrationModal" class="modal fade">
+        <div class="modal-dialog modal-dialog-centered modal-login animated">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Register</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form onsubmit="registerAjax(); return false">
+                        <div id="registrationStatus"><div class="alert alert-warning" role="alert"><small><strong>Use Gmail e-mail</strong>. Hotmail or Outlook often blocks crypto sites!</small></div></div>
+                        <input type="hidden" id="chx81hkml2l" value="demo-token-000000000000000000000000000000000000000000000000" />
+                        <div class="form-group">
+                            <i class="fa fa-user"></i>
+                            <input type="text" class="form-control" id="v1redin8dazxs" placeholder="Username" required="required">
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6 col-sm-12">
+                                <div class="form-group">
+                                    <i class="fa fa-envelope"></i>
+                                    <input type="email" class="form-control" id="kpbw6u95t7j" placeholder="Email Address" required="required">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-sm-12">
+                                <div class="form-group">
+                                    <i class="fa fa-lock"></i>
+                                    <input type="password" class="form-control" id="xi4ucfsntsv6t" placeholder="Password" required="required">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="display:none">
+                            <div class="col-lg-6 col-sm-12">
+                                <div class="form-group">
+                                    <i class="fa fa-venus-mars"></i>
+                                    <select class="form-control custom-select form-control-sm" id="regGender">
+                                        <option value="1">Gender</option>
+                                        <option value="2">Male</option>
+                                        <option value="0">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-sm-12" style="display:none">
+                                <div class="form-group mb-0">
+                                    <i class="fa fa-globe"></i>
+                                    <select class="form-control custom-select form-control-sm" id="regCountry">
+                                      <option value="0">Country</option>
+                                      <option value="1">United States</option>
+                                      <option value="2">United Kingdom</option>
+                                      <option value="3">Norway</option>
+                                      <option value="4">Greece</option>
+                                      <option value="5">Afghanistan</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="custom-control custom-checkbox my-1">
+                            <input type="checkbox" class="custom-control-input" id="tos">
+                            <label class="custom-control-label" for="tos">I have read and agree to abide by the Terms of Service and Privacy policy</label>
+                        </div>
+                        <div class="form-group mt-3">
+                            <button type="submit" class="btn btn-primary btn-block btn-lg" onclick="registerAjax(); return false">Register</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <a href="javascript:void(0)" onclick="switchModal()">Already registered? Click here to login!</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="cx-home">
+        <div class="cx-wrap">
+
+            <!-- HERO -->
+            <section class="cx-hero">
+                <div class="cx-hero-copy">
+                    <span class="cx-eyebrow">Surveys &middot; Offers &middot; Instant payouts</span>
+                    <h1>Answer a few questions,<br>get paid in <span class="cx-accent">Bitcoin</span>.</h1>
+                    <p class="cx-lead">Finish a short survey or a simple offer and turn spare minutes into real crypto — withdrawn straight to FaucetPay or your own wallet. Free to join, no deposit, ever.</p>
+                    <div class="cx-cta-row">
+                        <a href="#" class="cx-btn cx-btn-primary" data-toggle="modal" data-target="#registrationModal">Start earning free <i class="fas fa-arrow-right"></i></a>
+                        <a href="#cx-earn" class="cx-btn cx-btn-ghost">See how it works</a>
+                    </div>
+                    <div class="cx-trust">
+                        <span class="cx-since"><i class="fas fa-award"></i> Paying since 2019</span>
+                        <span><i class="fas fa-bolt"></i> Instant crypto payouts</span>
+                        <span><i class="fas fa-shield-alt"></i> No deposit to earn</span>
+                        <span><i class="fas fa-infinity"></i> No earning cap</span>
+                    </div>
+                </div>
+
+                <!-- Signature: survey preview -->
+                <div class="cx-sv" aria-hidden="true">
+                    <div class="cx-sv-head">
+                        <span class="t"><i class="fas fa-poll"></i> Surveys waiting for you</span>
+                    </div>
+                    <div class="cx-sv-row">
+                        <span class="cx-sv-ic"><i class="fas fa-comment-dots"></i></span>
+                        <span class="cx-sv-mid">
+                            <span class="cx-sv-pay">Short survey</span>
+                            <div class="cx-sv-meta"><i class="far fa-clock"></i> about 3 minutes</div>
+                        </span>
+                        <span class="cx-sv-go"><i class="fas fa-play"></i></span>
+                    </div>
+                    <div class="cx-sv-row">
+                        <span class="cx-sv-ic"><i class="fas fa-tasks"></i></span>
+                        <span class="cx-sv-mid">
+                            <span class="cx-sv-pay">Simple offer</span>
+                            <div class="cx-sv-meta"><i class="far fa-clock"></i> a few minutes</div>
+                        </span>
+                        <span class="cx-sv-go"><i class="fas fa-play"></i></span>
+                    </div>
+                    <div class="cx-sv-row">
+                        <span class="cx-sv-ic"><i class="fas fa-gamepad"></i></span>
+                        <span class="cx-sv-mid">
+                            <span class="cx-sv-pay">Play &amp; earn</span>
+                            <div class="cx-sv-meta"><i class="far fa-clock"></i> at your own pace</div>
+                        </span>
+                        <span class="cx-sv-go"><i class="fas fa-play"></i></span>
+                    </div>
+                    <div class="cx-sv-foot"><i class="fas fa-coins"></i> Tasks pay in credits — convert them to Bitcoin anytime.</div>
+                </div>
+            </section>
+
+            <!-- BLOCK 1: HOW YOU EARN -->
+            <section class="cx-sec" id="cx-earn">
+                <div class="cx-sec-head">
+                    <span class="cx-eyebrow">The main way to earn</span>
+                    <h2>Simple tasks. Real crypto.</h2>
+                    <p>No mining, no investment, no skills needed. Pick a task, finish it, and the reward lands in your balance — ready to withdraw as Bitcoin.</p>
+                </div>
+
+                <div class="cx-more">
+                    <div class="cx-more-card is-static m">
+                        <div class="cx-more-ic"><i class="fas fa-comment-dots"></i></div>
+                        <h4>Answer surveys</h4>
+                        <p>Share your opinion for a few minutes. The highest paying way to earn here.</p>
+                    </div>
+                    <div class="cx-more-card is-static">
+                        <div class="cx-more-ic"><i class="fas fa-tasks"></i></div>
+                        <h4>Complete offers</h4>
+                        <p>Try an app, sign up for a free service or finish a simple task.</p>
+                    </div>
+                    <div class="cx-more-card is-static m">
+                        <div class="cx-more-ic"><i class="fas fa-gamepad"></i></div>
+                        <h4>Play games</h4>
+                        <p>Install a game, reach a level and get rewarded for playing.</p>
+                    </div>
+                    <div class="cx-more-card is-static">
+                        <div class="cx-more-ic"><i class="fas fa-play-circle"></i></div>
+                        <h4>Watch &amp; click</h4>
+                        <p>Watch short videos and visit sponsor sites for quick rewards.</p>
+                    </div>
+                </div>
+
+                <div class="cx-payout">
+                    <div class="cx-stat"><div class="k"><i class="fas fa-bolt"></i> Instant</div><div class="l">Crypto payouts land in seconds</div></div>
+                    <div class="cx-stat"><div class="k"><i class="fas fa-wallet"></i> Low minimum</div><div class="l">Cash out early, no waiting for months</div></div>
+                    <div class="cx-stat"><div class="k"><i class="fas fa-ban"></i> Zero fees</div><div class="l">You keep everything you earn</div></div>
+                    <div class="cx-stat"><div class="k"><i class="fas fa-award"></i> Since 2019</div><div class="l">Years of paying members, not a new site</div></div>
+                </div>
+
+                <div style="text-align:center;margin-top:30px;">
+                    <a href="#" class="cx-btn cx-btn-primary" data-toggle="modal" data-target="#registrationModal">Create your free account <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </section>
+
+            <!-- BLOCK 2: FAUCET -->
+            <section class="cx-sec">
+                <div class="cx-faucet-blk">
+                    <div class="cx-claim" aria-hidden="true">
+                        <div class="cx-claim-head">
+                            <span class="cx-tag">Faucet cycle</span>
+                            <span class="cx-live">live</span>
+                        </div>
+                        <div class="cx-ring-wrap">
+                            <div class="cx-ring">
+                                <div class="cx-ring-inner">
+                                    <div class="cx-num" id="cxClaim">5:00</div>
+                                    <div class="cx-sub">per claim</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cx-claim-foot">
+                            <div class="cx-stat"><div class="k">Every 5 min</div><div class="l">Free claim resets</div></div>
+                            <div class="cx-stat"><div class="k">1 click</div><div class="l">Straight to your balance</div></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="cx-eyebrow">Plus, always free</span>
+                        <h2 style="font-family:var(--cx-font-display);font-weight:700;font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;margin:0 0 14px;letter-spacing:-.01em;">The faucet never stops</h2>
+                        <p style="color:var(--cx-muted);margin:0 0 22px;max-width:46ch;">Between tasks, claim free Bitcoin every five minutes — no offers, no requirements, just one click. It runs all day, every day, and stacks on top of everything you earn from the walls.</p>
+                        <a href="#" class="cx-btn cx-btn-ghost" data-toggle="modal" data-target="#registrationModal">Claim your first <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOCK 3: MUCH MORE -->
+            <section class="cx-sec">
+                <div class="cx-sec-head">
+                    <span class="cx-eyebrow">And much more</span>
+                    <h2>Plenty of other ways to stack</h2>
+                    <p>Small, quick and free — perfect for topping up your balance between surveys.</p>
+                </div>
+                <div class="cx-more">
+                    <div class="cx-more-card m">
+                        <div class="cx-more-ic"><i class="fas fa-link"></i></div>
+                        <h4>Shortlinks</h4>
+                        <p>Visit short links and collect a reward for each one.</p>
+                    </div>
+                    <div class="cx-more-card">
+                        <div class="cx-more-ic"><i class="fas fa-external-link-alt"></i></div>
+                        <h4>Paid to click ads</h4>
+                        <p>View sponsor sites for a few seconds and get paid.</p>
+                    </div>
+                    <div class="cx-more-card m">
+                        <div class="cx-more-ic"><i class="fas fa-calendar-check"></i></div>
+                        <h4>Daily bonus</h4>
+                        <p>Log in every day and pick up a free bonus.</p>
+                    </div>
+                    <div class="cx-more-card">
+                        <div class="cx-more-ic"><i class="fas fa-trophy"></i></div>
+                        <h4>Contests</h4>
+                        <p>Compete on the offerwall and referral leaderboards for prizes.</p>
+                    </div>
+                    <div class="cx-more-card m">
+                        <div class="cx-more-ic"><i class="fas fa-users"></i></div>
+                        <h4>Referrals</h4>
+                        <p>Invite friends and earn a commission on what they make.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEPS -->
+            <section class="cx-sec">
+                <div class="cx-sec-head">
+                    <span class="cx-eyebrow">Three steps</span>
+                    <h2>From sign-up to payout</h2>
+                </div>
+                <div class="cx-steps">
+                    <div class="cx-step" data-step="01">
+                        <div class="cx-ico g"><i class="fas fa-user-plus"></i></div>
+                        <h3>Register</h3>
+                        <p>Create an account in under a minute. Email and a wallet address is all you need.</p>
+                    </div>
+                    <div class="cx-step" data-step="02">
+                        <div class="cx-ico m"><i class="fas fa-coins"></i></div>
+                        <h3>Complete tasks</h3>
+                        <p>Answer surveys, finish offers, claim the faucet, visit PTC ads and shortlinks.</p>
+                    </div>
+                    <div class="cx-step" data-step="03">
+                        <div class="cx-ico b"><i class="fas fa-wallet"></i></div>
+                        <h3>Cash out</h3>
+                        <p>Convert Bits to Bitcoin and withdraw to FaucetPay or your own wallet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANELS -->
+            <section class="cx-sec">
+                <div class="cx-panels">
+                    <div class="cx-panel is-primary">
+                        <h3><i class="fas fa-user-astronaut"></i> For members</h3>
+                        <ul class="cx-list">
+                            <li><i class="fas fa-check"></i> Surveys and offers from top reward networks</li>
+                            <li><i class="fas fa-check"></i> Instant payouts into your FaucetPay wallet</li>
+                            <li><i class="fas fa-check"></i> No cap on earnings or referrals</li>
+                            <li><i class="fas fa-check"></i> Free faucet, PTC ads, shortlinks and contests</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINAL CTA -->
+            <section class="cx-final">
+                <h2>Your first payout is a few minutes away.</h2>
+                <p>Join free and finish your first survey today.</p>
+                <p class="cx-final-since"><i class="fas fa-award"></i> Trusted by earners since 2019</p>
+                <a href="#" class="cx-btn cx-btn-primary" data-toggle="modal" data-target="#registrationModal">Join now — it's free <i class="fas fa-arrow-right"></i></a>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+    /* Faucet claim timer */
+    (function(){
+        var el=document.getElementById('cxClaim');
+        var ring=document.querySelector('.cx-home .cx-ring');
+        if(!el){return;}
+        var total=300,t=total;
+        function tick(){
+            var m=Math.floor(t/60),s=t%60;
+            el.textContent=m+':'+(s<10?'0':'')+s;
+            if(ring){ring.style.setProperty('--p',Math.round((1-t/total)*100));}
+            if(t<=0){t=total;}else{t--;}
+        }
+        tick();
+        setInterval(tick,1000);
+    })();
+
+    /* Language switcher (demo stub) */
+    var url = window.location.href;
+    function langSelect(selectobj){
+        if(url.indexOf("?") > 0) {
+            url += '&lang='+selectobj;
+        } else {
+            url += '?lang='+selectobj;
+        }
+        window.location.replace(url);
+    }
+    </script>
+
+    <div class="clearfix"></div>
+    <footer class="mt-3">
+        <nav class="navbar static-bottom navbar-expand-sm navbar-dark">
+            <div class="container">
+                <span class="navbar-brand copyright">@2019-2026 FavMoney!</span>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#footer_collapse" aria-controls="footer_collapse" aria-expanded="false">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="footer_collapse">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropup">
+                            <a class="nav-link dropdown-toggle" href="javascript:void(0)" id="footer_menu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-bars"></i> Menu</a>
+                            <div class="dropdown-menu" aria-labelledby="footer_menu">
+                                <a class="dropdown-item" href="/tos.html"><i class="fa fa-check-square fa-fw"></i> Terms of Service</a>
+                                <a class="dropdown-item" href="/privacy.html"><i class="fa fa-exclamation-circle fa-fw"></i> Privacy Policy</a>
+                                <a class="dropdown-item" href="/payments.html"><i class="fa fa-btc fa-fw"></i> Sent Payments</a>
+                                <a class="dropdown-item" href="/faq.html"><i class="fa fa-question fa-fw"></i> FAQ</a>
+                                <a class="dropdown-item" href="/blog.html"><i class="fa fa-rss fa-fw"></i> Blog</a>
+                                <a class="dropdown-item" href="/contact.html"><i class="fa fa-envelope fa-fw"></i> Contact Us</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </footer>
+
+    <!-- Google Analytics (demo ID - replace with your own) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DEMOID1234"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-DEMOID1234');
+    </script>
+
+</body>
+</html>
