@@ -1,0 +1,17 @@
+# Sensitive files - never serve as static assets
+.env
+.env.local
+.env.*.local
+memory.md
+vault.md
+*.local.md
+.git/
+.wrangler/
+firebase/
+functions/
+src/
+wrangler.toml
+package.json
+package-lock.json
+*.toml
+*.jsonc
