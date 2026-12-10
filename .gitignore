@@ -12,3 +12,6 @@ Thumbs.db
 
 # Wrangler cache
 .wrangler/
+
+# Claude fav reference — do not push
+claudde fav/

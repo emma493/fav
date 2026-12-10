@@ -4,13 +4,13 @@ compatibility_date = "2026-12-10"
 
 # Non-secret Firebase config values (safe to expose in frontend)
 [vars]
-FIREBASE_API_KEY = "AIzaSyCvaRnd7HCnSh-2b1c1qmhyvaChyN4ZO7o"
-FIREBASE_AUTH_DOMAIN = "favmoney-site.firebaseapp.com"
-FIREBASE_PROJECT_ID = "favmoney-site"
-FIREBASE_STORAGE_BUCKET = "favmoney-site.firebasestorage.app"
-FIREBASE_MESSAGING_SENDER_ID = "608239688489"
-FIREBASE_APP_ID = "1:608239688489:web:a99f2f05992b87b72cf538"
-FIREBASE_MEASUREMENT_ID = "G-2N8XSQQBYB"
+FIREBASE_API_KEY = "AIzaSyAbQOmahAYA9aD9pf2PwFZintST-jGazKs"
+FIREBASE_AUTH_DOMAIN = "favmoney-db.firebaseapp.com"
+FIREBASE_PROJECT_ID = "favmoney-db"
+FIREBASE_STORAGE_BUCKET = "favmoney-db.firebasestorage.app"
+FIREBASE_MESSAGING_SENDER_ID = "465850773929"
+FIREBASE_APP_ID = "1:465850773929:web:124a79944838873c4154b8"
+FIREBASE_MEASUREMENT_ID = "G-TL4CEP2V1D"
 
 # Secret: postback verification key (set via `wrangler secret put POSTBACK_SECRET`)
 # Do not paste real values here.
