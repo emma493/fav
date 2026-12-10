@@ -9,3 +9,6 @@ vault.md
 .DS_Store
 Thumbs.db
 *.log
+
+# Wrangler cache
+.wrangler/
