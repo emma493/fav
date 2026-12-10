@@ -76,7 +76,8 @@
     }
 
     // Auto-redirect logged-in users to dashboard
-    if (user && window.location.pathname.endsWith('index.html')) {
+    const path = window.location.pathname;
+    if (user && (path === '/' || path.endsWith('index.html') || path === '')) {
       window.location.href = 'dashboard.html';
     }
   });
