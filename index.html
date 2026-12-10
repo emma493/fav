@@ -35,13 +35,12 @@
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/v4-shims.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/combine/npm/jquery@3.4.1,npm/popper.js@1.16.0,npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"></script>
-<script src="static/js/countdown-timer.min.js" defer></script>
-<script type="module">
-  import { auth } from './js/firebase.js';
-  import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js';
-
+<script src="js/firebase.js"></script>
+    <script src="static/js/countdown-timer.min.js" defer></script>
+<script>
+  const auth = window.fb.auth;
   // Auto-redirect logged-in users to dashboard
-  onAuthStateChanged(auth, (user) => {
+  auth.onAuthStateChanged((user) => {
     if (user) {
       const path = window.location.pathname;
       if (path === '/' || path === '' || path.endsWith('index.html')) {
