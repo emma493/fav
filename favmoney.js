@@ -338,8 +338,7 @@
   FM.saveProfile = async (name) => {
     if (!currentUser) return { ok: false, error: 'Not logged in' };
     name = String(name || '').trim().replace(/\s+/g, ' ');
-    if (name.length < 2 || name.length > 24) return { ok: false, error: 'Display name must be 2 to 24 characters.' };
-    await window.fb.db.doc('users/' + currentUser.uid).update({ name, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    if (name.length < 2 || name.length > 24) return { ok: false, error: 'Display name must be 2 to 24 characters.' };    await window.fb.db.doc('users/' + currentUser.uid).update({ name, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
     await loadUser(currentUser.uid);
     return { ok: true, profile: FM.profile() };
   };
@@ -360,7 +359,7 @@
     if (!currentUser) return { ok: false, error: 'Not logged in' };
     if (!cur) return { ok: false, error: 'Enter your current password.', field: 'pw0' };
     if (next.length < 8) return { ok: false, error: 'New password must be at least 8 characters.', field: 'pw1' };
-    if (next === cur) return { ok: false, error: 'Choose a password you have not used just now.', field: 'pw1' };
+    if (next === cur) return { ok: false, error: 'New password must be at least 8 characters.', field: 'pw1' };
     if (next !== again) return { ok: false, error: 'The new passwords do not match.', field: 'pw2' };
     await currentUser.updatePassword(next);
     return { ok: true, changedAt: Date.now() };

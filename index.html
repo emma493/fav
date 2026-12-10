@@ -695,7 +695,7 @@ html,body{max-width:100%;}
                     }, 800);
                 })
                 .catch((error) => {
-                    $("#login2Status").html('<div class="alert alert-danger" role="alert">' + error.message + '</div>').fadeIn('slow');
+                    $("#login2Status").html('<div class="alert alert-danger" role="alert">Login failed. Please check your email and password.</div>').fadeIn('slow');
                 });
         }
     }
@@ -712,11 +712,11 @@ html,body{max-width:100%;}
         } else if(email == '' || !validateEmail(email)) {
             $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please enter a valid email address!</div>');
         } else if(password == '' || password.length < 8) {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Your password must contain at least 8 characters, 1 lowercase letter, 1 capital letter and 1 number!</div>');
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Password should be at least 6 characters.</div>');
         } else if(confirmPassword == '') {
             $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please confirm your password!</div>');
         } else if(password !== confirmPassword) {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Passwords do not match!</div>');
+            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">The new passwords do not match.</div>');
         } else {
             firebase.auth().createUserWithEmailAndPassword(email, password)
                 .then((userCredential) => {
@@ -734,7 +734,11 @@ html,body{max-width:100%;}
                     });
                 })
                 .catch((error) => {
-                    $("#registrationStatus").html('<div class="alert alert-danger" role="alert">' + error.message + '</div>').fadeIn('slow');
+                    if (error.code === 'auth/email-already-in-use') {
+                        $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Email already in use.</div>').fadeIn('slow');
+                    } else {
+                        $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Registration failed. Please try again.</div>').fadeIn('slow');
+                    }
                 });
         }
     }
