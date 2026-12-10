@@ -49,7 +49,7 @@ $('#wf').onsubmit=e=>{e.preventDefault();$('#werr').textContent='';
  if(!r.ok)return fail('#werr',r.error,'w-'+r.field);
  for(const k in r.wallets)$('#w-'+k).value=r.wallets[k];FM.toast('Wallets saved')};
 
-$('#sf').onsubmit=e=>{e.preventDefault();$('#serr').textContent='';
+$('#cpwf').onsubmit=e=>{e.preventDefault();$('#serr').textContent='';
  const r=FM.changePassword($('#pw0').value,$('#pw1').value,$('#pw2').value);
  if(!r.ok)return fail('#serr',r.error,r.field);
  e.target.reset();$('#pwshow').onchange();$('#pwdate').textContent='Password changed just now.';FM.toast('Password updated')};
