@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Settings | FavMoney</title><link rel="icon" href="favicon.ico"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0E13"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" rel="stylesheet"><link href="favmoney.css" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
+<script src="firebase-backend.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCvaRnd7HCnSh-2b1c1qmhyvaChyN4ZO7o",
+    authDomain: "favmoney-site.firebaseapp.com",
+    projectId: "favmoney-site",
+    storageBucket: "favmoney-site.firebasestorage.app",
+    messagingSenderId: "608239688489",
+    appId: "1:608239688489:web:a99f2f05992b87b72cf538",
+    measurementId: "G-2N8XSQQBYB"
+  };
+  const app = firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  window.favAuth = auth;
+  window.favDb = db;
+  DB.init(auth, db);
+  auth.onAuthStateChanged(user => {
+    if (!user) { window.location.href = 'index.html'; }
+  });
+</script>
+<script src="favmoney.js" defer></script><script src="js/boosts.js" defer></script><script src="js/settings.js" defer></script><script src="js/pwa.js" defer></script></head><body data-page="settings"><main class="wrap"><div class="head"><h1>Settings</h1><p>Changes save as you make them.</p></div>
+
+<h2 class="sh" style="margin-top:0">Account</h2>
+<form class="card" id="pf" novalidate><label class="field"><span>Display name</span><input id="pname" maxlength="24" autocomplete="nickname"></label>
+<label class="field"><span>Email (cannot be changed here)</span><input id="pmail" type="email" readonly aria-readonly="true"></label>
+<p class="err" id="perr" role="alert"></p><button class="btn" type="submit">Save profile</button></form>
+<form class="card" id="wf" novalidate style="margin-top:16px"><h3>Wallets for cashout</h3><small>Saved addresses fill in for you on the Cashout page.</small>
+<label class="field" style="margin-top:12px"><span>FaucetPay (BTC) address or email</span><input id="w-faucetpay" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label class="field"><span>PayPal email</span><input id="w-paypal" type="email" autocomplete="off"></label>
+<label class="field"><span>USDT (TRC20) address</span><input id="w-usdt" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<p class="err" id="werr" role="alert"></p><button class="btn" type="submit">Save wallets</button></form>
+
+<h2 class="sh">Preferences</h2>
+<form class="card" id="sf" novalidate style="margin-top:16px"><div class="field" style="margin-bottom:10px"><label class="field"><span>Tab timer countdown</span><input id="pref-tabTimer" type="checkbox"></label></div>
+<div class="field" style="margin-bottom:10px"><label class="field"><span>Sound effects</span><input id="pref-sound" type="checkbox"></label></div>
+<div class="field" style="margin-bottom:10px"><label class="field"><span>Reduce motion</span><input id="pref-reduceMotion" type="checkbox"></label></div>
+<div class="field" style="margin-bottom:10px"><label class="field"><span>Compact lists</span><input id="pref-compact" type="checkbox"></label></div>
+<p class="err" id="serr" role="alert"></p><button class="btn" type="submit">Save preferences</button></form>
+
+<h2 class="sh">Security</h2>
+<form class="card" id="cpwf" novalidate style="margin-top:16px"><label class="field"><span>Current password</span><input id="pw0" type="password"></label>
+<label class="field"><span>New password</span><input id="pw1" type="password"></label>
+<label class="field"><span>Confirm new password</span><input id="pw2" type="password"></label>
+<label class="field"><span style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="pwshow"> Show password</span></label>
+<p class="err" id="serr" role="alert"></p><button class="btn" type="submit">Change password</button></form>
+<p class="err" id="pwdate" style="margin-top:10px"></p>
+
+<h2 class="sh">Sessions</h2>
+<div class="card" id="sess"></div>
+
+<h2 class="sh">Danger zone</h2>
+<div class="card" id="dz">
+<h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Log out of all devices</h3>
+<small>Signs you out everywhere, including this device. Your earnings and settings are kept.</small>
+<div style="margin-top:12px"><button type="button" class="btn ghost danger" data-ask>Log out of all devices</button></div>
+</div>
+</main></body></html>

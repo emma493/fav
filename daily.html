@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Daily bonus | FavMoney</title><link rel="icon" href="favicon.ico"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0E13"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" rel="stylesheet"><link href="favmoney.css" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
+<script src="firebase-backend.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCvaRnd7HCnSh-2b1c1qmhyvaChyN4ZO7o",
+    authDomain: "favmoney-site.firebaseapp.com",
+    projectId: "favmoney-site",
+    storageBucket: "favmoney-site.firebasestorage.app",
+    messagingSenderId: "608239688489",
+    appId: "1:608239688489:web:a99f2f05992b87b72cf538",
+    measurementId: "G-2N8XSQQBYB"
+  };
+  const app = firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  window.favAuth = auth;
+  window.favDb = db;
+  DB.init(auth, db);
+  auth.onAuthStateChanged(user => {
+    if (!user) { window.location.href = 'index.html'; }
+  });
+</script>
+<script src="favmoney.js" defer></script><script src="js/boosts.js" defer></script><script src="js/pwa.js" defer></script><script src="js/freeze.js" defer></script></head><body data-page="daily"><main class="wrap"><div class="head"><h1>Daily bonus</h1><p>Check in, finish your tasks, open the chest.</p></div>
+<div class="card g hero"><i class="fas fa-fire flame"></i><h2 id="days">Loading…</h2><p><i class="fas fa-shield-alt pos"></i> <span id="shield">0</span> streak freeze</p><p id="next"></p><button class="btn full" id="checkin">Claim today’s bonus</button></div>
+<div class="two"><div class="card calc"><h3 id="month"></h3><small id="hits"></small><div class="cal" id="cal"></div></div>
+<div class="card"><h3>Daily tasks</h3><small id="reset"></small><div id="tasks">Loading…</div><button class="btn full" id="chest" disabled>Locked</button></div></div>
+<div class="card" id="shop" style="margin-top:16px">Loading…</div>
+</main></body></html>
