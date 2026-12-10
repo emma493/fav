@@ -1172,6 +1172,26 @@ html,body{max-width:100%;}
         </div>
     </footer>
 
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics-compat.js"></script>
+<script>
+  // Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCvaRnd7HCnSh-2b1c1qmhyvaChyN4ZO7o",
+    authDomain: "favmoney-site.firebaseapp.com",
+    projectId: "favmoney-site",
+    storageBucket: "favmoney-site.firebasestorage.app",
+    messagingSenderId: "608239688489",
+    appId: "1:608239688489:web:a99f2f05992b87b72cf538",
+    measurementId: "G-2N8XSQQBYB"
+  };
+
+  // Initialize Firebase
+  const app = firebase.initializeApp(firebaseConfig);
+  const analytics = firebase.analytics(app);
+</script>
+
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVWVH8H8"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
