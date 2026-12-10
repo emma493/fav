@@ -14,3 +14,10 @@ FIREBASE_MEASUREMENT_ID = "G-2N8XSQQBYB"
 
 # Secret: postback verification key (set via `wrangler secret put POSTBACK_SECRET`)
 # Do not paste real values here.
+
+# Serve static assets (index.html, dashboard.html, etc.) from the project root
+[assets]
+directory = "."
+not_found_handling = "404-page"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
