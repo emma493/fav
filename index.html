@@ -381,7 +381,11 @@ html:root footer .navbar-brand.copyright { font-size: 12px; }
 .cx-cap-pick select:hover{border-color:rgba(255,255,255,.25);color:#fff;}
 .cx-cap-pick select:focus{border-color:#35D0BA;}
 .cx-cap-pick select option{background:#0f141c;color:#e8ecf2;}
-.modal-backdrop.show{opacity:.72;}
+.modal-backdrop.show{opacity:.72;z-index:1050 !important;}
+#slogi22Mo2dal,#registrationModal{display:none !important;z-index:1060 !important;}
+#slogi22Mo2dal.show,#registrationModal.show{display:block !important;z-index:1060 !important;}
+#slogi22Mo2dal .modal-dialog,#registrationModal .modal-dialog{z-index:1070 !important;position:relative !important;display:block !important;}
+#slogi22Mo2dal .modal-content,#registrationModal .modal-content{z-index:1075 !important;position:relative !important;}
     </style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -700,10 +704,10 @@ html,body{max-width:100%;}
         <div class="navbar-collapse collapse" id="navbar">
           <ul class="navbar-nav ml-auto">
             <li class="nav-item">
-              <a class="nav-link btn btn-info text-white" href="javascript:void(0)" data-toggle="modal" data-target="#slogi22Mo2dal" aria-label="Login to FavMoney"><i class="fa fa-sign-in"></i> Login</a>
+              <a class="nav-link btn btn-info text-white" href="javascript:void(0)" data-toggle="modal" data-target="#slogi22Mo2dal" aria-label="Login to FavMoney" onclick="$('#slogi22Mo2dal').modal('show'); return false;"><i class="fa fa-sign-in"></i> Login</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link btn btn-warning btn-signup text-white" href="javascript:void(0)" data-toggle="modal" data-target="#registrationModal" aria-label="Signup for FavMoney"><i class="fa fa-mouse-pointer"></i> SIGNUP</a>
+              <a class="nav-link btn btn-warning btn-signup text-white" href="javascript:void(0)" data-toggle="modal" data-target="#registrationModal" aria-label="Signup for FavMoney" onclick="$('#registrationModal').modal('show'); return false;"><i class="fa fa-mouse-pointer"></i> SIGNUP</a>
             </li>
           </ul>
         </div>
