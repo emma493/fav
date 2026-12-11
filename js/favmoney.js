@@ -601,4 +601,19 @@
     drawDz();
   }
 
+  // Drawer toggle (More button)
+  const drawer = document.querySelector('.drawer');
+  const scrim = document.querySelector('.scrim');
+  const moreLink = document.querySelector('#more-link');
+  const closeBtn = document.querySelector('.x');
+  const drawerLinks = document.querySelectorAll('.drawer .dl');
+
+  function openDrawer() { drawer.classList.add('open'); scrim.classList.add('open'); }
+  function closeDrawer() { drawer.classList.remove('open'); scrim.classList.remove('open'); }
+
+  if (moreLink) moreLink.addEventListener('click', e => { e.preventDefault(); openDrawer(); });
+  if (scrim) scrim.addEventListener('click', closeDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  drawerLinks.forEach(b => b.addEventListener('click', closeDrawer));
+
 })();
