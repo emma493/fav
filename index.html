@@ -386,6 +386,9 @@ html:root footer .navbar-brand.copyright { font-size: 12px; }
 #slogi22Mo2dal.show,#registrationModal.show{display:block !important;z-index:1060 !important;}
 #slogi22Mo2dal .modal-dialog,#registrationModal .modal-dialog{z-index:1070 !important;position:relative !important;display:block !important;}
 #slogi22Mo2dal .modal-content,#registrationModal .modal-content{z-index:1075 !important;position:relative !important;}
+.navbar-nav .nav-link{pointer-events: auto !important; cursor: pointer !important; position: relative !important; z-index: 1080 !important;}
+.navbar-nav{pointer-events: auto !important;}
+.navbar{pointer-events: auto !important;}
     </style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -704,10 +707,10 @@ html,body{max-width:100%;}
         <div class="navbar-collapse collapse" id="navbar">
           <ul class="navbar-nav ml-auto">
             <li class="nav-item">
-              <a class="nav-link btn btn-info text-white" href="javascript:void(0)" data-toggle="modal" data-target="#slogi22Mo2dal" aria-label="Login to FavMoney" onclick="$('#slogi22Mo2dal').modal('show'); return false;"><i class="fa fa-sign-in"></i> Login</a>
+              <a class="nav-link btn btn-info text-white" href="javascript:void(0)" data-toggle="modal" data-target="#slogi22Mo2dal" aria-label="Login to FavMoney" style="pointer-events: auto !important; cursor: pointer !important;" onclick="try{$('#slogi22Mo2dal').modal('show');}catch(e){console.error('Login modal error:', e);} return false;"><i class="fa fa-sign-in"></i> Login</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link btn btn-warning btn-signup text-white" href="javascript:void(0)" data-toggle="modal" data-target="#registrationModal" aria-label="Signup for FavMoney" onclick="$('#registrationModal').modal('show'); return false;"><i class="fa fa-mouse-pointer"></i> SIGNUP</a>
+              <a class="nav-link btn btn-warning btn-signup text-white" href="javascript:void(0)" data-toggle="modal" data-target="#registrationModal" aria-label="Signup for FavMoney" style="pointer-events: auto !important; cursor: pointer !important;" onclick="try{$('#registrationModal').modal('show');}catch(e){console.error('Signup modal error:', e);} return false;"><i class="fa fa-mouse-pointer"></i> SIGNUP</a>
             </li>
           </ul>
         </div>
