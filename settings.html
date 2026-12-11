@@ -10,7 +10,6 @@
 
 <h2 class="sh" style="margin-top:0">Account</h2>
 <form class="card" id="pf" novalidate><label class="field"><span>Display name</span><input id="pname" maxlength="24" autocomplete="nickname"></label>
-<label class="field"><span>Email (cannot be changed here)</span><input id="pmail" type="email" readonly aria-readonly="true"></label>
 <p class="err" id="perr" role="alert"></p><button class="btn" type="submit">Save profile</button></form>
 <form class="card" id="wf" novalidate style="margin-top:16px"><h3>Wallets for cashout</h3><small>Saved addresses fill in for you on the Cashout page.</small>
 <label class="field" style="margin-top:12px"><span>FaucetPay (BTC) address or email</span><input id="w-faucetpay" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
@@ -18,18 +17,14 @@
 <label class="field"><span>USDT (TRC20) address</span><input id="w-usdt" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <p class="err" id="werr" role="alert"></p><button class="btn" type="submit">Save wallets</button></form>
 
-<h2 class="sh">Preferences</h2>
-<form class="card" id="sf" novalidate style="margin-top:16px"><div class="field" style="margin-bottom:10px"><label class="field"><span>Tab timer countdown</span><input id="pref-tabTimer" type="checkbox"></label></div>
-<div class="field" style="margin-bottom:10px"><label class="field"><span>Sound effects</span><input id="pref-sound" type="checkbox"></label></div>
-<div class="field" style="margin-bottom:10px"><label class="field"><span>Reduce motion</span><input id="pref-reduceMotion" type="checkbox"></label></div>
-<div class="field" style="margin-bottom:10px"><label class="field"><span>Compact lists</span><input id="pref-compact" type="checkbox"></label></div>
-<p class="err" id="serr" role="alert"></p><button class="btn" type="submit">Save preferences</button></form>
-
 <h2 class="sh">Security</h2>
 <form class="card" id="cpwf" novalidate style="margin-top:16px"><label class="field"><span>Current password</span><input id="pw0" type="password"></label>
 <label class="field"><span>New password</span><input id="pw1" type="password"></label>
 <label class="field"><span>Confirm new password</span><input id="pw2" type="password"></label>
-<label class="field"><span style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="pwshow"> Show password</span></label>
+<label style="display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none;">
+  <input type="checkbox" id="pwshow" style="width:auto; margin:0;">
+  <span>Show password</span>
+</label>
 <p class="err" id="serr" role="alert"></p><button class="btn" type="submit">Change password</button></form>
 <p class="err" id="pwdate" style="margin-top:10px"></p>
 

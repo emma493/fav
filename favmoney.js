@@ -1,7 +1,8 @@
-(function() {
+(async function() {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const usd = n => { const v = Math.abs(n); return '$' + v.toFixed(Math.round(v * 1000) % 10 ? 3 : 2); };
+  const need = n => 100 + 125 * n;
 
   let currentUser = null;
   let userData = {};
@@ -107,7 +108,7 @@
     const base = .02;
     const lvl = FM.level();
     const level = Math.round(base * lvPct(lvl) / 100 * 1000) / 1000;
-    const streak = Math.round(base * Math.min(.02 * (FM.statusCache || { count: 0 }).count, .2) * 1000) / 1000;
+    const streak = Math.round(base * Math.min(.02 * ({ count: 0 }).count, .2) * 1000) / 1000;
     return { reward: Math.round((base + level + streak) * 1000) / 1000, breakdown: { base, level, streak } };
   };
 
@@ -391,16 +392,20 @@
 
   // Page logic
   const pg = document.body.dataset.page;
-  const NAV = [['dashboard', 'Dashboard', 'house'], ['earn', 'Earn', 'tasks'], ['invite', 'Invite', 'users'], ['cashout', 'Cashout', 'wallet']];
+  const NAV = [['dashboard', 'Dashboard', 'house'], ['earn', 'Earn', 'tasks'], ['invite', 'Invite', 'users'], ['cashout', 'Cashout', 'wallet'], ['more', 'More', 'ellipsis-h']];
   const MENU = [['Main'], ['dashboard.html', 'Dashboard', 'house'], ['earn.html', 'Earn', 'tasks'], ['daily.html', 'Daily bonus', 'fire'], ['games.html', 'Games', 'gamepad'], ['earn.html#faucet', 'Free faucet', 'bolt'], ['invite.html', 'Invite friends', 'users'], ['cashout.html', 'Cashout', 'wallet'], ['Progress'], ['levels.html', 'Levels and badges', 'medal'], ['leaderboard.html', 'Leaderboard', 'trophy'], ['contests.html', 'Contests', 'flag-checkered'], ['Community'], ['proofs.html', 'Payout proofs', 'receipt'], ['help.html', 'Help and support', 'life-ring'], ['Account'], ['settings.html', 'Settings', 'cog'], ['index.html', 'Log out', 'sign-out-alt']];
 
-  document.body.insertAdjacentHTML('afterbegin', `<header class="top"><a href="dashboard.html" class="brand">FavMoney</a><div class="tr"><a class="lvchip" href="levels.html" aria-label="Your level">Lv&nbsp;<span data-lv></span></a><div class="pill"><b data-bal></b> USD</div><a href="index.html" class="ico" aria-label="Log out"><i class="fas fa-sign-out-alt"></i></a></div></header>
+  document.body.insertAdjacentHTML('afterbegin', `<header class="top"><a href="dashboard.html" class="brand">FavMoney</a><div class="tr"><div class="pill"><b data-bal></b> USD</div><a class="lvchip" href="levels.html" aria-label="Your level">Lv&nbsp;<span data-lv></span></a><a href="index.html" class="ico" aria-label="Log out"><i class="fas fa-sign-out-alt"></i></a></div></header>
 <div class="scrim"></div>
 <aside class="drawer" aria-label="Menu"><div class="who"><div class="av" data-av></div><div><h4 data-name></h4><small>Level <span data-lv></span> · ID ${currentUser ? currentUser.uid.slice(-6) : '------'}</small></div><button class="ico x" aria-label="Close menu"><i class="fas fa-times"></i></button></div>${MENU.map(m => m.length == 1 ? `<h5>${m[0]}</h5>` : `<a class="dl${m[0] == pg + '.html' ? ' on' : ''}" href="${m[0]}"><i class="fas fa-${m[2]}"></i>${m[1]}${m[0] == 'levels.html' ? '<span class="nd" role="img" aria-label="New badge"></span>' : ''}</a>`).join('')}</aside>
-<nav class="bot" aria-label="Bottom navigation">${NAV.map(n => `<a href="${n[0]}.html" class="ni${n[0] == pg ? ' on' : ''}"><span class="ic"><i class="fas fa-${n[2]}"></i></span>${n[1]}</a>`).join('')}<button class="ni" id="more"><span class="ic"><i class="fas fa-ellipsis-h"></i><span class="nd" role="img" aria-label="New badge"></span></span>More</button></nav><div class="toast" role="status"></div>`);
+<nav class="bot" aria-label="Bottom navigation">${NAV.map(n => {
+    if (n[0] === 'more') {
+      return `<a href="#" class="ni${pg == 'more' ? ' on' : ''}" onclick="event.preventDefault(); op(true)"><span class="ic"><i class="fas fa-${n[2]}"></i></span>${n[1]}</a>`;
+    }
+    return `<a href="${n[0]}.html" class="ni${n[0] == pg ? ' on' : ''}"><span class="ic"><i class="fas fa-${n[2]}"></i></span>${n[1]}</a>`;
+  }).join('')}<div class="toast" role="status"></div>`);
 
   const D = $('.drawer'), Sc = $('.scrim'), op = v => { D.classList.toggle('open', v); Sc.classList.toggle('open', v); };
-  $('#more').onclick = () => op(true);
   Sc.onclick = $('.x').onclick = () => op(false);
   D.onclick = e => e.target.closest('a') && op(false);
 
