@@ -400,12 +400,13 @@
 <aside class="drawer" aria-label="Menu"><div class="who"><div class="av" data-av></div><div><h4 data-name></h4><small>Level <span data-lv></span> · ID ${currentUser ? currentUser.uid.slice(-6) : '------'}</small></div><button class="ico x" aria-label="Close menu"><i class="fas fa-times"></i></button></div>${MENU.map(m => m.length == 1 ? `<h5>${m[0]}</h5>` : `<a class="dl${m[0] == pg + '.html' ? ' on' : ''}" href="${m[0]}"><i class="fas fa-${m[2]}"></i>${m[1]}${m[0] == 'levels.html' ? '<span class="nd" role="img" aria-label="New badge"></span>' : ''}</a>`).join('')}</aside>
 <nav class="bot" aria-label="Bottom navigation">${NAV.map(n => {
     if (n[0] === 'more') {
-      return `<a href="#" class="ni${pg == 'more' ? ' on' : ''}" onclick="event.preventDefault(); op(true)"><span class="ic"><i class="fas fa-${n[2]}"></i></span>${n[1]}</a>`;
+      return `<a href="#" class="ni${pg == 'more' ? ' on' : ''}" id="more-link"><span class="ic"><i class="fas fa-${n[2]}"></i></span>${n[1]}</a>`;
     }
     return `<a href="${n[0]}.html" class="ni${n[0] == pg ? ' on' : ''}"><span class="ic"><i class="fas fa-${n[2]}"></i></span>${n[1]}</a>`;
   }).join('')}<div class="toast" role="status"></div>`);
 
   const D = $('.drawer'), Sc = $('.scrim'), op = v => { D.classList.toggle('open', v); Sc.classList.toggle('open', v); };
+  $('#more-link').onclick = e => { e.preventDefault(); op(true); };
   Sc.onclick = $('.x').onclick = () => op(false);
   D.onclick = e => e.target.closest('a') && op(false);
 
