@@ -2,172 +2,117 @@
 <html lang="en">
 <head>
     <title>Sign Up | FavMoney</title>
-    <base href="/">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Create a free FavMoney account - Earn Bitcoin & Crypto Online">
-    <link rel="icon" href="favicon.ico">
-    <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#0B0E13">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/favmoney.css" rel="stylesheet">
-    <link href="css/signup.css" rel="stylesheet">
+    <link href="css/auth.css" rel="stylesheet">
 </head>
-<body class="bg-dark" data-page="signup">
+<body data-page="signup">
 
-    <!-- Top nav (static, like all member pages) -->
-    <header class="top" style="position: fixed; top: 0; width: 100%; z-index: 1000;">
-        <a href="index.html" class="brand">FavMoney</a>
-        <div class="tr">
-            <a href="index.html" class="ico" aria-label="Back to home"><i class="fas fa-arrow-left"></i></a>
+    <canvas id="coinBg" aria-hidden="true"></canvas>
+
+    <main class="auth-card">
+        <div class="auth-head">
+            <span class="auth-ico gold"><i class="fas fa-user-plus"></i></span>
+            <h1>Register</h1>
         </div>
-    </header>
-
-    <div class="container mt-5 pt-4">
-        <div class="row justify-content-center">
-            <div class="col-md-8 col-lg-6">
-                <div class="card auth-card">
-                    <div class="card-header text-center bg-dark text-white border-0">
-                        <h4><i class="fas fa-user-plus"></i> Create Account</h4>
-                    </div>
-                    <div class="card-body p-4">
-                        <form id="registerForm" onsubmit="return registerAjax()">
-                            <div id="registerStatus"></div>
-                            <div class="form-group">
-                                <label class="small text-muted">Email Address</label>
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fa fa-envelope"></i></span>
-                                    </div>
-                                    <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="small text-muted">Password</label>
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fa fa-lock"></i></span>
-                                    </div>
-                                    <input type="password" class="form-control" id="regPassword" placeholder="••••••••" required>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="small text-muted">Confirm Password</label>
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fa fa-lock"></i></span>
-                                    </div>
-                                    <input type="password" class="form-control" id="regConfirmPassword" placeholder="••••••••" required>
-                                </div>
-                            </div>
-                            <div class="form-group form-check">
-                                <input type="checkbox" class="form-check-input" id="regTos" required>
-                                <label class="form-check-label small" for="regTos">
-                                    I have read and agree to abide by the <a href="#" class="text-warning">Terms of Service</a> and <a href="#" class="text-warning">Privacy Policy</a>
-                                </label>
-                            </div>
-                            <div class="form-group">
-                                <button type="submit" class="btn btn-warning btn-lg btn-block" id="registerBtn">Create Account</button>
-                            </div>
-                        </form>
-                    </div>
-                    <div class="card-footer text-center bg-dark border-0">
-                        <p class="mb-2 small text-muted">Already have an account?</p>
-                        <a href="login.html" class="btn btn-info btn-lg btn-block">Login</a>
-                    </div>
+        <div class="auth-body">
+            <form id="registerForm" novalidate>
+                <div id="registrationStatus"></div>
+                <div class="field">
+                    <i class="fas fa-envelope lead"></i>
+                    <input type="email" id="kpbw6u95t7j" placeholder="Email Address" autocomplete="email" autocapitalize="none" spellcheck="false" aria-label="Email Address" required>
                 </div>
-            </div>
+                <div class="field">
+                    <i class="fas fa-lock lead"></i>
+                    <input type="password" id="xi4ucfsntsv6t" placeholder="Password" autocomplete="new-password" aria-label="Password" required>
+                    <button type="button" class="pw-toggle" data-target="xi4ucfsntsv6t" aria-label="Show password"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="field">
+                    <i class="fas fa-shield-alt lead"></i>
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" autocomplete="new-password" aria-label="Confirm Password" required>
+                    <button type="button" class="pw-toggle" data-target="confirmPassword" aria-label="Show password"><i class="fas fa-eye"></i></button>
+                </div>
+                <label class="check" style="margin-top:18px">
+                    <input type="checkbox" id="tos">
+                    <span class="box"><i class="fas fa-check"></i></span>
+                    <span>I have read and agree to abide by the <b>Terms of Service</b> and <b>Privacy policy</b></span>
+                </label>
+                <button type="submit" id="registerBtn" class="btn-main btn-gold"><i class="fas fa-user-plus"></i>Register</button>
+            </form>
         </div>
-    </div>
+        <div class="auth-foot"><a href="login.html">Already registered? Click here to login!</a></div>
+    </main>
 
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
+    <script src="vendor/three.min.js"></script>
+    <script src="auth-bg.js"></script>
     <script src="js/firebase.js"></script>
-
     <script>
+    
+    function setStatus(type, msg) {
+        var el = document.getElementById('registrationStatus');
+        el.innerHTML = '<div class="alert alert-' + type + '" role="alert">' + msg + '</div>';
+    }
+    document.querySelectorAll('.pw-toggle').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var i = document.getElementById(b.dataset.target);
+            var show = i.type === 'password';
+            i.type = show ? 'text' : 'password';
+            b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            b.firstElementChild.className = 'fas ' + (show ? 'fa-eye-slash' : 'fa-eye');
+        });
+    });
+
     function validateEmail(email) {
-        var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-        return re.test(String(email).toLowerCase());
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
     }
 
     function registerAjax() {
-        var btn = $('#registerBtn');
-        var btnText = btn.html();
-        
-        $('#registerStatus').html('<div class="alert alert-info" role="alert">Creating account...</div>');
-        btn.prop('disabled', true).html('<i class="fas fa-circle-notch fa-spin"></i> Creating...');
+        var email = document.getElementById('kpbw6u95t7j').value.trim();
+        var password = document.getElementById('xi4ucfsntsv6t').value;
+        var confirmPassword = document.getElementById('confirmPassword').value;
+        var tos = document.getElementById('tos').checked;
 
-        var email = $('#regEmail').val();
-        var password = $('#regPassword').val();
-        var confirmPassword = $('#regConfirmPassword').val();
-        var tos = $('#regTos').is(':checked');
+        if (!validateEmail(email)) { setStatus('danger', 'Please enter a valid email address!'); return; }
+        if (password.length < 8) { setStatus('danger', 'Password should be at least 8 characters.'); return; }
+        if (confirmPassword === '') { setStatus('danger', 'Please confirm your password!'); return; }
+        if (password !== confirmPassword) { setStatus('danger', 'The passwords do not match.'); return; }
+        if (!tos) { setStatus('danger', 'Please read and agree to the Terms of Service before registering!'); return; }
 
-        if (tos === false) {
-            $('#registerStatus').html('<div class="alert alert-danger" role="alert">Please agree to the Terms of Service before registering!</div>');
-            btn.prop('disabled', false).html(btnText);
-            return false;
-        }
-        if (email === '' || !validateEmail(email)) {
-            $('#registerStatus').html('<div class="alert alert-danger" role="alert">Please enter a valid email address!</div>');
-            btn.prop('disabled', false).html(btnText);
-            return false;
-        }
-        if (password === '' || password.length < 8) {
-            $('#registerStatus').html('<div class="alert alert-danger" role="alert">Password should be at least 8 characters.</div>');
-            btn.prop('disabled', false).html(btnText);
-            return false;
-        }
-        if (confirmPassword === '') {
-            $('#registerStatus').html('<div class="alert alert-danger" role="alert">Please confirm your password!</div>');
-            btn.prop('disabled', false).html(btnText);
-            return false;
-        }
-        if (password !== confirmPassword) {
-            $('#registerStatus').html('<div class="alert alert-danger" role="alert">The passwords do not match.</div>');
-            btn.prop('disabled', false).html(btnText);
-            return false;
-        }
+        var btn = document.getElementById('registerBtn'); btn.disabled = true;
+        setStatus('info', 'Creating account...');
 
         firebase.auth().createUserWithEmailAndPassword(email, password)
-            .then((userCredential) => {
-                return firebase.firestore().collection('users').doc(userCredential.user.uid).set({
+            .then(function (cred) {
+                return firebase.firestore().collection('users').doc(cred.user.uid).set({
                     email: email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
                     balance: 0,
                     provider: 'email'
-                }).then(() => {
-                    $('#registerStatus').html('<div class="alert alert-success" role="alert">Account created! Redirecting...</div>');
-                    setTimeout(() => {
-                        window.location.href = 'dashboard.html';
-                    }, 800);
+                }).then(function () {
+                    setStatus('success', 'Account created! Redirecting...');
+                    setTimeout(function () { window.location.href = 'dashboard.html'; }, 800);
                 });
             })
-            .catch((error) => {
-                if (error.code === 'auth/email-already-in-use') {
-                    $('#registerStatus').html('<div class="alert alert-danger" role="alert">Email already in use.</div>');
-                } else {
-                    $('#registerStatus').html('<div class="alert alert-danger" role="alert">Registration failed. Please try again.</div>');
-                }
-                btn.prop('disabled', false).html(btnText);
+            .catch(function (error) {
+                setStatus('danger', error && error.code === 'auth/email-already-in-use'
+                    ? 'Email already in use.' : 'Registration failed. Please try again.');
+                btn.disabled = false;
             });
-
-        return false;
     }
+    document.getElementById('registerForm').addEventListener('submit', function (e) { e.preventDefault(); registerAjax(); });
 
-    // Auto-redirect if already logged in
-    firebase.auth().onAuthStateChanged((user) => {
-        if (user) {
-            window.location.href = 'dashboard.html';
-        }
-    });
+    if (window.firebase) {
+        firebase.auth().onAuthStateChanged(function (user) {
+            if (user) { window.location.href = 'dashboard.html'; }
+        });
+    }
     </script>
-
 </body>
 </html>
