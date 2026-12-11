@@ -1,0 +1,146 @@
+/* ========================================
+   FavMoney - Earn Page CSS
+   Page-specific styles for earn.html
+   ======================================== */
+
+.earn-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  color: #c7cfdb;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: var(--cx-mint);
+  border-color: var(--cx-mint);
+  color: #0B0E13;
+}
+
+/* Task cards */
+.task-card {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-card .task-info h4 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.task-card .task-info small {
+  color: var(--cx-muted);
+  font-size: 0.8rem;
+  display: block;
+}
+
+.task-card .reward {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  color: var(--cx-mint);
+  font-size: 1.1rem;
+}
+
+.task-card .btn {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+/* Faucet section */
+.faucet-section {
+  background: linear-gradient(135deg, rgba(247,166,0,0.1), rgba(53,208,186,0.05));
+  border: 1px solid var(--cx-border-strong);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.faucet-timer {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin: 16px 0;
+}
+
+.faucet-btn {
+  background: linear-gradient(100deg, var(--cx-gold-2), var(--cx-gold));
+  color: #1A1200 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 700;
+  padding: 14px;
+  width: 100%;
+  font-size: 1rem;
+  box-shadow: 0 8px 22px -8px rgba(247,166,0,.6);
+}
+
+.faucet-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Offers grid */
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.offer-card {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.2s;
+}
+
+.offer-card:hover {
+  background: var(--cx-surface-2);
+  border-color: var(--cx-border-strong);
+  transform: translateY(-2px);
+}
+
+.offer-card .offer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.offer-card h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.offer-card .points {
+  color: var(--cx-gold-2);
+  font-weight: 700;
+}
+
+.offer-card p {
+  color: var(--cx-muted);
+  font-size: 0.82rem;
+  margin: 8px 0 0;
+}

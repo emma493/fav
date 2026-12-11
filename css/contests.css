@@ -1,0 +1,130 @@
+/* ========================================
+   FavMoney - Contests Page CSS
+   Page-specific styles for contests.html
+   ======================================== */
+
+.contests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.contest-card {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.contest-card.active::before {
+  content: 'Active';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--cx-mint);
+  color: #0B0E13;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+
+.contest-card .contest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.contest-card h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.contest-card .prize {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  color: var(--cx-gold-2);
+  font-size: 1.1rem;
+}
+
+.contest-card .desc {
+  color: var(--cx-muted);
+  font-size: 0.85rem;
+  margin: 10px 0 16px;
+  line-height: 1.5;
+}
+
+.contest-card .progress {
+  margin-bottom: 16px;
+}
+
+.contest-card .progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--cx-muted);
+  margin-bottom: 6px;
+}
+
+.contest-card .progress-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.contest-card .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cx-gold), var(--cx-mint));
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.6s ease;
+}
+
+.contest-card .btn {
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+/* Upcoming contests */
+.upcoming {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.upcoming h3 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.upcoming-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.88rem;
+}
+
+.upcoming-item:last-child {
+  border-bottom: none;
+}
+
+.upcoming-item .name {
+  color: #fff;
+}
+
+.upcoming-item .date {
+  color: var(--cx-muted);
+  font-size: 0.8rem;
+}

@@ -1,0 +1,142 @@
+/* ========================================
+   FavMoney - Games Page CSS
+   Page-specific styles for games.html
+   ======================================== */
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.game-card {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-card:hover {
+  background: var(--cx-surface-2);
+  border-color: var(--cx-border-strong);
+  transform: translateY(-3px);
+}
+
+.game-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  color: var(--cx-gold-2);
+}
+
+.game-card h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.game-card small {
+  color: var(--cx-muted);
+  font-size: 0.8rem;
+}
+
+.game-card .reward {
+  margin-top: auto;
+  font-weight: 700;
+  color: var(--cx-mint);
+  font-size: 0.9rem;
+}
+
+/* Featured game */
+.featured-game {
+  background: linear-gradient(135deg, rgba(247,166,0,0.15), rgba(53,208,186,0.1));
+  border: 1px solid var(--cx-border-strong);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.featured-game .icon {
+  font-size: 4rem;
+  color: var(--cx-gold-2);
+  flex-shrink: 0;
+}
+
+.featured-game .content h2 {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.featured-game .content p {
+  color: var(--cx-muted);
+  margin: 0 0 16px;
+}
+
+/* Categories */
+.game-categories {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.category-btn {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  color: #c7cfdb;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.category-btn.active {
+  background: var(--cx-mint);
+  color: #0B0E13;
+  border-color: var(--cx-mint);
+}
+
+/* Leader mini */
+.game-leader {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.game-leader h3 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.leader-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.88rem;
+}
+
+.leader-item .name {
+  color: #fff;
+}
+
+.leader-item .score {
+  color: var(--cx-gold-2);
+  font-weight: 700;
+}

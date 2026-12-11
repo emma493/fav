@@ -1,0 +1,130 @@
+/* ========================================
+   FavMoney - Leaderboard Page CSS
+   Page-specific styles for leaderboard.html
+   ======================================== */
+
+.lb-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.lb-filter-btn {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  color: #c7cfdb;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lb-filter-btn.active {
+  background: var(--cx-mint);
+  border-color: var(--cx-mint);
+  color: #0B0E13;
+}
+
+/* Leaderboard table */
+.lb-table {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.lb-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 120px 100px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.lb-row:last-child {
+  border-bottom: none;
+}
+
+.lb-row:nth-child(even) {
+  background: rgba(255,255,255,0.02);
+}
+
+.lb-row .rank {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  color: var(--cx-gold-2);
+  font-size: 1.1rem;
+}
+
+.lb-row.top-3 .rank {
+  color: var(--cx-gold);
+}
+
+.lb-row .user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lb-row .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cx-gold-2);
+  color: #1A1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.lb-row .username {
+  color: #fff;
+  font-weight: 500;
+}
+
+.lb-row .earnings {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  color: var(--cx-mint);
+}
+
+.lb-row .badge {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(53,208,186,0.15);
+  color: var(--cx-mint);
+}
+
+/* My position */
+.my-position {
+  background: linear-gradient(135deg, rgba(247,166,0,0.12), rgba(53,208,186,0.08));
+  border: 1px solid var(--cx-border-strong);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.my-position h3 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.my-position .pos-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.my-position .my-rank {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--cx-gold-2);
+}

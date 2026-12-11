@@ -1,0 +1,194 @@
+/* ========================================
+   FavMoney - Index Page CSS
+   Page-specific styles for index.html
+   ======================================== */
+
+/* Hero section */
+.cx-hero {
+  min-height: 600px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 52px;
+  align-items: center;
+}
+
+.cx-hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  font-size: clamp(2.3rem, 4.6vw, 3.7rem);
+  margin: 0 0 20px;
+  color: #fff;
+}
+
+.cx-accent {
+  background: linear-gradient(100deg, var(--cx-gold-2), var(--cx-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cx-lead {
+  font-size: 1.12rem;
+  color: var(--cx-muted);
+  max-width: 40ch;
+  margin: 0 0 34px;
+}
+
+/* CTA buttons */
+.cx-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 15px 26px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  transition: 0.18s ease;
+}
+
+.cx-btn-primary {
+  color: #1A1200;
+  background: linear-gradient(100deg, var(--cx-gold-2), var(--cx-gold));
+  box-shadow: 0 10px 30px -10px rgba(247,166,0,.55);
+}
+
+.cx-btn-ghost {
+  color: var(--cx-text);
+  background: var(--cx-surface);
+  border-color: var(--cx-border-strong);
+}
+
+.cx-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Trust section */
+.cx-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  color: var(--cx-muted);
+  font-size: 0.9rem;
+}
+
+.cx-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cx-trust i {
+  color: var(--cx-mint);
+}
+
+/* Surveys preview */
+.cx-sv {
+  position: relative;
+  border: 1px solid var(--cx-border);
+  border-radius: var(--cx-radius);
+  background: linear-gradient(165deg, rgba(28,34,45,.9), rgba(16,20,28,.9));
+  padding: 22px;
+}
+
+/* Steps */
+.cx-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.cx-step {
+  border: 1px solid var(--cx-border);
+  border-radius: var(--cx-radius);
+  padding: 28px;
+  background: var(--cx-surface);
+  transition: 0.2s ease;
+}
+
+.cx-step:hover {
+  transform: translateY(-4px);
+  border-color: var(--cx-border-strong);
+  background: var(--cx-surface-2);
+}
+
+/* More cards */
+.cx-more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.cx-more-card {
+  border: 1px solid var(--cx-border);
+  border-radius: 15px;
+  padding: 20px;
+  background: var(--cx-surface);
+  transition: 0.18s ease;
+  text-decoration: none;
+  display: block;
+  color: var(--cx-text);
+}
+
+.cx-more-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cx-border-strong);
+  background: var(--cx-surface-2);
+  color: #fff;
+}
+
+/* Payout stats */
+.cx-payout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.cx-stat {
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--cx-surface);
+}
+
+.cx-stat .k {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  color: var(--cx-gold-2);
+  font-weight: 600;
+}
+
+.cx-stat .l {
+  font-size: 0.78rem;
+  color: var(--cx-muted);
+  margin-top: 3px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cx-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 60px 0 40px;
+  }
+  .cx-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .cx-wrap {
+    padding: 0 12px;
+  }
+  .cx-claim {
+    padding: 24px 18px;
+  }
+}

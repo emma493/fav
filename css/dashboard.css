@@ -1,0 +1,185 @@
+/* ========================================
+   FavMoney - Dashboard Page CSS
+   Page-specific styles for dashboard.html
+   ======================================== */
+
+/* Dashboard header actions */
+.dashboard-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+/* Stat cards */
+.stat-card {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.stat-card .label {
+  font-size: 0.82rem;
+  color: var(--cx-muted);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.stat-card .value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  display: block;
+}
+
+.stat-card .sub {
+  font-size: 0.78rem;
+  color: var(--cx-muted);
+  margin-top: 4px;
+  display: block;
+}
+
+/* Progress cards */
+.progress-card {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.progress-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  color: #fff;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-card .flame {
+  color: var(--cx-gold-2);
+}
+
+.progress-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cx-gold), var(--cx-mint));
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.6s ease;
+}
+
+/* Quick action cards */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.action-card {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.action-card:hover {
+  background: var(--cx-surface-2);
+  border-color: var(--cx-border-strong);
+  transform: translateY(-2px);
+}
+
+.action-card .icon {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  display: block;
+  color: var(--cx-mint);
+}
+
+.action-card h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.action-card small {
+  font-size: 0.75rem;
+  color: var(--cx-muted);
+  display: block;
+}
+
+/* Two-column layout */
+.dashboard-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Activity list */
+.activity-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.88rem;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item .amount {
+  font-weight: 600;
+  color: var(--cx-mint);
+}
+
+.activity-item .time {
+  color: var(--cx-muted);
+  font-size: 0.78rem;
+}
+
+/* Earning chart placeholder */
+#chart {
+  height: 200px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cx-muted);
+  font-size: 0.85rem;
+}
+
+/* Featured card */
+#dotd {
+  background: linear-gradient(135deg, rgba(247,166,0,0.15), rgba(53,208,186,0.1));
+  border: 1px solid var(--cx-border-strong);
+  border-radius: 14px;
+  padding: 20px;
+}

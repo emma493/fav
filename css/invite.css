@@ -1,0 +1,190 @@
+/* ========================================
+   FavMoney - Invite Page CSS
+   Page-specific styles for invite.html
+   ======================================== */
+
+.invite-hero {
+  background: linear-gradient(135deg, rgba(247,166,0,0.12), rgba(53,208,186,0.08));
+  border: 1px solid var(--cx-border-strong);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.invite-hero h2 {
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.6rem;
+  margin: 0 0 10px;
+}
+
+.invite-hero p {
+  color: var(--cx-muted);
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+}
+
+/* Referral link */
+.ref-link-box {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.ref-link-label {
+  font-size: 0.8rem;
+  color: var(--cx-muted);
+  margin-bottom: 10px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ref-link-input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--cx-border);
+  border-radius: 10px;
+  color: #fff;
+  padding: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  box-sizing: border-box;
+}
+
+.ref-link-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* Commission stats */
+.commission-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-box {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.stat-box .value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.stat-box .label {
+  font-size: 0.8rem;
+  color: var(--cx-muted);
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Referrals list */
+.ref-list {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+}
+
+.ref-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.ref-item:last-child {
+  border-bottom: none;
+}
+
+.ref-item .user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ref-item .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cx-gold-2);
+  color: #1A1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.ref-item .user-details h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.ref-item .user-details small {
+  color: var(--cx-muted);
+  font-size: 0.8rem;
+}
+
+.ref-item .commission {
+  font-weight: 700;
+  color: var(--cx-mint);
+}
+
+.ref-item .status {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(53,208,186,0.15);
+  color: var(--cx-mint);
+}
+
+/* Social share */
+.social-share {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.share-btn {
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  color: #c7cfdb;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.share-btn:hover {
+  background: var(--cx-surface-2);
+  border-color: var(--cx-border-strong);
+  color: #fff;
+}
+
+.share-btn i {
+  color: var(--cx-gold-2);
+}
