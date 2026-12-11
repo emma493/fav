@@ -72,23 +72,6 @@
     console.error('Firebase auth init error:', e);
   }
 </script>
-
-<!-- Explicit modal openers as fallback for Bootstrap data-toggle -->
-<script>
-  $(document).ready(function() {
-    // Login modal opener
-    $('a[data-target="#slogi22Mo2dal"]').on('click', function(e) {
-      e.preventDefault();
-      $('#slogi22Mo2dal').modal('show');
-    });
-
-    // Signup modal opener
-    $('a[data-target="#registrationModal"]').on('click', function(e) {
-      e.preventDefault();
-      $('#registrationModal').modal('show');
-    });
-  });
-</script>
 <script src="js/favmoney.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -707,182 +690,15 @@ html,body{max-width:100%;}
         <div class="navbar-collapse collapse" id="navbar">
           <ul class="navbar-nav ml-auto">
             <li class="nav-item">
-              <a class="nav-link btn btn-info text-white" href="javascript:void(0)" data-toggle="modal" data-target="#slogi22Mo2dal" aria-label="Login to FavMoney" style="pointer-events: auto !important; cursor: pointer !important;" onclick="try{$('#slogi22Mo2dal').modal('show');}catch(e){console.error('Login modal error:', e);} return false;"><i class="fa fa-sign-in"></i> Login</a>
+              <a class="nav-link btn btn-info text-white" href="login.html" aria-label="Login to FavMoney"><i class="fa fa-sign-in"></i> Login</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link btn btn-warning btn-signup text-white" href="javascript:void(0)" data-toggle="modal" data-target="#registrationModal" aria-label="Signup for FavMoney" style="pointer-events: auto !important; cursor: pointer !important;" onclick="try{$('#registrationModal').modal('show');}catch(e){console.error('Signup modal error:', e);} return false;"><i class="fa fa-mouse-pointer"></i> SIGNUP</a>
+              <a class="nav-link btn btn-warning btn-signup text-white" href="signup.html" aria-label="Signup for FavMoney"><i class="fa fa-user-plus"></i> SIGNUP</a>
             </li>
           </ul>
         </div>
       </div>
     </nav>
-
-    <script>
-    function login2Ajax() {
-        $("#login2Status").html('<div class="alert alert-info" role="alert">Signing in...</div>');
-        var email = $('#rn7d508x1k').val().trim();
-        var password = $('#w2d9gjszyddkg2w').val();
-        if(email == '') {
-            $("#login2Status").html('<div class="alert alert-danger" role="alert">Please enter your email address!</div>');
-        } else if(password == '') {
-            $("#login2Status").html('<div class="alert alert-danger" role="alert">Please enter your password!</div>');
-        } else {
-            firebase.auth().signInWithEmailAndPassword(email, password)
-                .then((userCredential) => {
-                    $("#login2Status").html('<div class="alert alert-success" role="alert">Signed in successfully! Redirecting...</div>');
-                    setTimeout(() => {
-                        $('#slogi22Mo2dal').modal('hide');
-                        window.location.href = 'dashboard.html';
-                    }, 800);
-                })
-                .catch((error) => {
-                    $("#login2Status").html('<div class="alert alert-danger" role="alert">Login failed. Please check your email and password.</div>').fadeIn('slow');
-                });
-        }
-    }
-
-    function registerAjax() {
-        $("#registrationStatus").html('<div class="alert alert-info" role="alert">Creating account...</div>');
-        var email = $('#kpbw6u95t7j').val();
-        var password = $('#xi4ucfsntsv6t').val();
-        var confirmPassword = $('#confirmPassword').val();
-        var tos = $('#tos').is(":checked");
-
-        if(tos == false) {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please read and agree to the Terms of Service before registering!</div>');
-        } else if(email == '' || !validateEmail(email)) {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please enter a valid email address!</div>');
-        } else if(password == '' || password.length < 8) {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Password should be at least 6 characters.</div>');
-        } else if(confirmPassword == '') {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Please confirm your password!</div>');
-        } else if(password !== confirmPassword) {
-            $("#registrationStatus").html('<div class="alert alert-danger" role="alert">The new passwords do not match.</div>');
-        } else {
-            firebase.auth().createUserWithEmailAndPassword(email, password)
-                .then((userCredential) => {
-                    return firebase.firestore().collection('users').doc(userCredential.user.uid).set({
-                        email: email,
-                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-                        balance: 0,
-                        provider: 'email'
-                    }).then(() => {
-                        $("#registrationStatus").html('<div class="alert alert-success" role="alert">Account created! Redirecting...</div>');
-                        setTimeout(() => {
-                            $('#registrationModal').modal('hide');
-                            window.location.href = 'dashboard.html';
-                        }, 800);
-                    });
-                })
-                .catch((error) => {
-                    if (error.code === 'auth/email-already-in-use') {
-                        $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Email already in use.</div>').fadeIn('slow');
-                    } else {
-                        $("#registrationStatus").html('<div class="alert alert-danger" role="alert">Registration failed. Please try again.</div>').fadeIn('slow');
-                    }
-                });
-        }
-    }
-
-    function validateEmail(email) {
-        var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-        return re.test(String(email).toLowerCase());
-    }
-
-    function shakeLogin() {
-        $('#slogi22Mo2dal .modal-dialog').addClass('shake');
-        $('input[type="password"]').val('');
-        setTimeout( function(){ $('#slogi22Mo2dal .modal-dialog').removeClass('shake'); }, 750 );
-    }
-
-    function shakeRegistration() {
-        $('#registrationModal .modal-dialog').addClass('shake');
-        setTimeout( function(){ $('#registrationModal .modal-dialog').removeClass('shake'); }, 750 );
-    }
-
-    function switchModal() {
-        $('#registrationModal').modal('hide');
-        $('#slogi22Mo2dal').modal('show');
-    }
-    </script>
-
-    <div id="slogi22Mo2dal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-login animated" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="loginModalLabel">Member Login</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                </div>
-                <div class="modal-body">
-                    <form onsubmit="login2Ajax(); return false">
-                        <div id="login2Status"></div>
-                        <div class="form-group">
-                            <i class="fa fa-user"></i>
-                            <input type="text" class="form-control" id="rn7d508x1k" placeholder="Email Address" required="required" aria-label="Email Address">
-                        </div>
-                        <div class="form-group">
-                            <i class="fa fa-lock"></i>
-                            <input type="password" class="form-control" id="w2d9gjszyddkg2w" placeholder="Password" required="required" aria-label="Password">
-                        </div>
-                        <div class="custom-control custom-checkbox my-1">
-                            <input type="checkbox" class="custom-control-input" id="remember">
-                            <label class="custom-control-label" for="remember">Keep me logged in for 1 week</label>
-                        </div>
-                        <div class="form-group mt-3">
-                            <button type="submit" class="btn btn-primary btn-block btn-lg" onclick="login2Ajax(); return false">Login</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <a href="/recover.html">Forgotten password?</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="registrationModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="registerModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-login animated" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="registerModalLabel">Register</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                </div>
-                <div class="modal-body">
-                    <form onsubmit="registerAjax(); return false">
-                        <div id="registrationStatus"></div>
-                        <div class="form-group">
-                            <i class="fa fa-envelope"></i>
-                            <input type="email" class="form-control" id="kpbw6u95t7j" placeholder="Email Address" required="required" aria-label="Email Address">
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-6 col-sm-12">
-                                <div class="form-group">
-                                    <i class="fa fa-lock"></i>
-                                    <input type="password" class="form-control" id="xi4ucfsntsv6t" placeholder="Password" required="required" aria-label="Password">
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-sm-12">
-                                <div class="form-group">
-                                    <i class="fa fa-lock"></i>
-                                    <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required="required" aria-label="Confirm Password">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="custom-control custom-checkbox my-1">
-                            <input type="checkbox" class="custom-control-input" id="tos">
-                            <label class="custom-control-label" for="tos">I have read and agree to abide by the Terms of Service and Privacy policy</label>
-                        </div>
-                        <div class="form-group mt-3">
-                            <button type="submit" class="btn btn-primary btn-block btn-lg" onclick="registerAjax(); return false">Register</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <a href="javascript:void(0)" onclick="switchModal()">Already registered? Click here to login!</a>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <main id="main-content" class="cx-home" tabindex="-1">
         <div class="cx-wrap">
@@ -894,7 +710,7 @@ html,body{max-width:100%;}
                     <h1>FavMoney — Answer a few questions,<br>get paid in <span class="cx-accent">Bitcoin</span>.</h1>
                     <p class="cx-lead">FavMoney is a free rewards platform to earn Bitcoin and cryptocurrency online. Finish a short survey or a simple offer and turn spare minutes into real crypto — withdrawn straight to FaucetPay or your own wallet. No deposit, no investment, ever.</p>
                     <div class="cx-cta-row">
-                        <a href="#" class="cx-btn cx-btn-primary" data-toggle="modal" data-target="#registrationModal">Start earning free on FavMoney <i class="fas fa-arrow-right"></i></a>
+                        <a href="signup.html" class="cx-btn cx-btn-primary">Start earning free on FavMoney <i class="fas fa-arrow-right"></i></a>
                         <a href="#cx-earn" class="cx-btn cx-btn-ghost">See how FavMoney works</a>
                     </div>
                     <div class="cx-trust">
@@ -977,7 +793,7 @@ html,body{max-width:100%;}
                 </div>
 
                 <div style="text-align:center;margin-top:30px;">
-                    <a href="#" class="cx-btn cx-btn-primary" data-toggle="modal" data-target="#registrationModal">Create your free FavMoney account <i class="fas fa-arrow-right"></i></a>
+                    <a href="signup.html" class="cx-btn cx-btn-primary">Create your free FavMoney account <i class="fas fa-arrow-right"></i></a>
                 </div>
             </section>
 
@@ -1007,7 +823,7 @@ html,body{max-width:100%;}
                         <span class="cx-eyebrow">Plus, always free on FavMoney</span>
                         <h2 style="font-family:var(--cx-font-display);font-weight:700;font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;margin:0 0 14px;letter-spacing:-.01em;">The faucet never stops</h2>
                         <p style="color:var(--cx-muted);margin:0 0 22px;max-width:46ch;">Between tasks, claim free Bitcoin every five minutes — no offers, no requirements, just one click. It runs all day, every day, and stacks on top of everything you earn from the walls.</p>
-                        <a href="#" class="cx-btn cx-btn-ghost" data-toggle="modal" data-target="#registrationModal">Claim your first on FavMoney <i class="fas fa-arrow-right"></i></a>
+                        <a href="signup.html" class="cx-btn cx-btn-ghost">Claim your first on FavMoney <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </section>
@@ -1078,7 +894,7 @@ html,body{max-width:100%;}
                 <h2>Your first FavMoney payout is a few minutes away.</h2>
                 <p>Join FavMoney free and finish your first survey today.</p>
                 <p class="cx-final-since"><i class="fas fa-award"></i> Trusted by earners since 2019</p>
-                <a href="#" class="cx-btn cx-btn-primary" data-toggle="modal" data-target="#registrationModal">Join FavMoney now — it's free <i class="fas fa-arrow-right"></i></a>
+                <a href="signup.html" class="cx-btn cx-btn-primary">Join FavMoney now — it's free <i class="fas fa-arrow-right"></i></a>
             </section>
 
         </div>

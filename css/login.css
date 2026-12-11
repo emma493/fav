@@ -1,0 +1,162 @@
+/* ========================================
+   FavMoney - Login Page CSS
+   ======================================== */
+
+.auth-card {
+    border: 1px solid var(--cx-border);
+    border-radius: 16px;
+    background: var(--cx-surface);
+    box-shadow: 0 16px 44px rgba(0,0,0,0.55);
+}
+
+.auth-card .card-header {
+    border-bottom: none;
+    padding: 1.5rem;
+}
+
+.auth-card .card-footer {
+    border-top: none;
+    padding: 1rem 1.5rem;
+}
+
+.form-control {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--cx-border);
+    border-radius: 10px;
+    color: #fff;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    box-shadow: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.form-control:focus {
+    background: rgba(255,255,255,0.07);
+    border-color: var(--cx-mint);
+    color: #fff;
+    box-shadow: none;
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: rgba(147,160,178,0.5);
+}
+
+.input-group-text {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--cx-border);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    color: var(--cx-muted);
+}
+
+.input-group .form-control {
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+}
+
+.input-group .form-control:focus {
+    border-left: none;
+}
+
+.btn.btn-primary {
+    background: linear-gradient(100deg, var(--cx-gold-2), var(--cx-gold));
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    color: #1A1200;
+    box-shadow: 0 8px 22px -8px rgba(247,166,0,.6);
+    transition: all 0.2s ease;
+}
+
+.btn.btn-primary:hover {
+    background: linear-gradient(100deg, var(--cx-gold), var(--cx-gold-2));
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -10px rgba(247,166,0,.7);
+    color: #1A1200;
+}
+
+.btn.btn-primary:disabled {
+    opacity: 0.7;
+    transform: none;
+    cursor: not-allowed;
+}
+
+.btn.btn-warning {
+    background: linear-gradient(100deg, var(--cx-gold-2), var(--cx-gold));
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    color: #1A1200;
+    box-shadow: 0 8px 22px -8px rgba(247,166,0,.6);
+    transition: all 0.2s ease;
+}
+
+.btn.btn-warning:hover {
+    background: linear-gradient(100deg, var(--cx-gold), var(--cx-gold-2));
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -10px rgba(247,166,0,.7);
+    color: #1A1200;
+}
+
+.btn.btn-info {
+    background: var(--cx-surface);
+    border: 1px solid var(--cx-border);
+    border-radius: 12px;
+    color: #c7cfdb;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn.btn-info:hover {
+    background: var(--cx-surface-2);
+    border-color: var(--cx-border-strong);
+    color: #fff;
+}
+
+.alert {
+    border-radius: 10px;
+    font-size: 0.86rem;
+    padding: 10px 13px;
+    border: none;
+}
+
+.alert-info {
+    background: rgba(120,150,255,.1);
+    border: 1px solid rgba(120,150,255,.28);
+    color: #b9c6ff;
+}
+
+.alert-danger {
+    background: rgba(229,72,77,.12);
+    border: 1px solid rgba(229,72,77,.35);
+    color: #ff9ba0;
+}
+
+.alert-success {
+    background: rgba(53,208,186,.12);
+    border: 1px solid rgba(53,208,186,.35);
+    color: #8fe9d8;
+}
+
+small.text-muted {
+    color: var(--cx-muted) !important;
+}
+
+.form-check-label {
+    color: #c7cfdb !important;
+}
+
+.form-check-input:checked {
+    background-color: var(--cx-mint);
+    border-color: var(--cx-mint);
+}
+
+a.text-warning {
+    color: var(--cx-gold-2) !important;
+    text-decoration: underline;
+}
+
+a.text-warning:hover {
+    color: var(--cx-gold) !important;
+}
