@@ -40,7 +40,33 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     <script src="js/firebase.js"></script>
-<script src="js/favmoney.js" defer></script>
+<script>
+  const auth = window.fb.auth;
+  auth.onAuthStateChanged((user) => {
+    if (user) {
+      const path = window.location.pathname;
+      if (path === '/' || path === '' || path.endsWith('index.html')) {
+        window.location.href = 'dashboard.html';
+      } else {
+        const navAuth = document.querySelector('.navbar-nav.ml-auto');
+        if (navAuth) {
+          navAuth.innerHTML = `
+            <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link btn btn-warning btn-signup text-white" href="#" onclick="signOutUser(); return false;"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
+          `;
+        }
+      }
+    } else {
+      console.log('No user signed in');
+    }
+  });
+
+  window.signOutUser = async () => {
+    await auth.signOut();
+    window.location.reload();
+  };
+</script>
+<script src="js/favmoney.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -628,7 +654,6 @@ html,body{max-width:100%;}
       }]
     }
     </script>
-<script src="js/index.js" defer></script>
   </head>
   <body class="bg-dark">
   <header class="top" style="position: fixed; top: 0; width: 100%; z-index: 1000;">
