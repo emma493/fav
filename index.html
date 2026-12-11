@@ -41,8 +41,8 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     <script src="js/firebase.js"></script>
 <script>
-  const auth = window.fb.auth;
-  auth.onAuthStateChanged((user) => {
+  const pageAuth = window.fb.auth;
+  pageAuth.onAuthStateChanged((user) => {
     if (user) {
       const path = window.location.pathname;
       if (path === '/' || path === '' || path.endsWith('index.html')) {
@@ -62,11 +62,11 @@
   });
 
   window.signOutUser = async () => {
-    await auth.signOut();
+    await pageAuth.signOut();
     window.location.reload();
   };
 </script>
-<script src="js/favmoney.js"></script>
+<script src="js/favmoney.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -655,7 +655,7 @@ html,body{max-width:100%;}
     }
     </script>
   </head>
-  <body class="bg-dark">
+  <body class="bg-dark" data-page="index">
   <header class="top" style="position: fixed; top: 0; width: 100%; z-index: 1000;">
     <a href="dashboard.html" class="brand">FavMoney</a>
     <div class="tr">
