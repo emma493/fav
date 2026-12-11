@@ -36,35 +36,10 @@
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/v4-shims.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/combine/npm/jquery@3.4.1,npm/popper.js@1.16.0,npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"></script>
-<script src="js/firebase.js"></script>
-    <script src="static/js/countdown-timer.min.js" defer></script>
-<script>
-  const auth = window.fb.auth;
-  // Auto-redirect logged-in users to dashboard
-  auth.onAuthStateChanged((user) => {
-    if (user) {
-      const path = window.location.pathname;
-      if (path === '/' || path === '' || path.endsWith('index.html')) {
-        window.location.href = 'dashboard.html';
-      } else {
-        const navAuth = document.querySelector('.navbar-nav.ml-auto');
-        if (navAuth) {
-          navAuth.innerHTML = `
-            <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
-            <li class="nav-item"><a class="nav-link btn btn-warning btn-signup text-white" href="#" onclick="signOutUser(); return false;"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
-          `;
-        }
-      }
-    } else {
-      console.log('No user signed in');
-    }
-  });
-
-  window.signOutUser = async () => {
-    await auth.signOut();
-    window.location.reload();
-  };
-</script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1082,30 +1057,6 @@ html,body{max-width:100%;}
     </script>
 
     <div class="clearfix"></div>
-<!-- Firebase SDK -->
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics-compat.js"></script>
-<script>
-  // Firebase configuration loaded from Cloudflare Worker at /api/config
-  const WORKER_CONFIG_URL = "https://favmoney-worker.<your-subdomain>.workers.dev/api/config";
-
-  async function initFirebase() {
-    let firebaseConfig = {};
-    try {
-      const res = await fetch(WORKER_CONFIG_URL);
-      firebaseConfig = await res.json();
-    } catch (e) {
-      console.warn("Failed to load Firebase config from Worker", e);
-    }
-
-    const app = firebase.initializeApp(firebaseConfig);
-    const analytics = firebase.analytics(app);
-    window.firebaseApp = app;
-  }
-
-  initFirebase();
-</script>
-
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVWVH8H8"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
