@@ -6,24 +6,41 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
 
-    // Balances are read-only for clients; server functions update them
-    match /balances/{userId} {
-      allow read: if request.auth != null && request.auth.uid == userId;
-      allow write: if false;
+    // Users can read/write their own wallet
+    match /wallets/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
     }
 
-    // Transactions are append-only for clients
+    // Users can read/write their own streak data
+    match /streaks/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Proofs: users can read their own proofs, create new proofs
+    match /proofs/{proofId} {
+      allow read: if request.auth != null && request.auth.uid == resource.data.uid;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.uid;
+      allow update, delete: if false;
+    }
+
+    // Transactions: users can read their own transactions, create new ones
     match /transactions/{txId} {
-      allow create: if request.auth != null;
-      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow read: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
       allow update, delete: if false;
     }
 
     // Referrals: users can read their own referrals
     match /referrals/{refId} {
       allow read: if request.auth != null && (resource.data.referrerId == request.auth.uid || resource.data.referredId == request.auth.uid);
-      allow create: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.referrerId;
       allow update, delete: if false;
+    }
+
+    // Publicly readable config
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if false;
     }
   }
 }
