@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Settings · FavMoney</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="settings">
+  <div id="page-loader" role="status" aria-label="Loading"><div class="pl-ring"><img src="favicon.svg" alt=""></div></div>
+  <div id="topbar-mount"></div>
+  <div id="drawer-mount"></div>
+
+  <main class="page is-loading" id="main">
+    <form class="card form" id="profile-form" novalidate>
+      <h2 class="card__title">Profile</h2>
+      <label class="field-label" for="s-name">Display name</label>
+      <input class="field" id="s-name" maxlength="40" autocomplete="name">
+      <label class="field-label" for="s-email">Email</label>
+      <input class="field" id="s-email" type="email" readonly>
+      <button class="btn btn--primary btn--block" style="margin-top:16px">Save changes</button>
+    </form>
+
+    <form class="card form" id="wallet-form" novalidate>
+      <h2 class="card__title">Default payout wallet <span class="muted">(optional)</span></h2>
+      <label class="field-label" id="w-net-label">Network</label>
+      <div class="net-grid" id="w-net-grid" role="radiogroup" aria-labelledby="w-net-label"></div>
+      <label class="field-label" for="w-address">Wallet address</label>
+      <input class="field" id="w-address" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <p class="field-msg" id="w-msg"></p>
+      <p class="warn-note">Double-check your address. Crypto transfers cannot be reversed.</p>
+      <div class="btn-row">
+        <button class="btn btn--primary" id="w-save" style="flex:1">Save wallet</button>
+        <button type="button" class="btn" id="w-clear">Remove</button>
+      </div>
+      <p class="stat__sub" style="margin-top:8px">Used to prefill the Cashout page.</p>
+    </form>
+
+    <form class="card form" id="pw-form" novalidate>
+      <h2 class="card__title">Change password</h2>
+      <label class="field-label" for="pw-old">Current password</label>
+      <input class="field" id="pw-old" type="password" autocomplete="current-password">
+      <label class="field-label" for="pw-new">New password</label>
+      <input class="field" id="pw-new" type="password" autocomplete="new-password">
+      <label class="field-label" for="pw-new2">Confirm new password</label>
+      <input class="field" id="pw-new2" type="password" autocomplete="new-password">
+      <p class="field-msg" id="pw-msg"></p>
+      <button class="btn btn--primary btn--block">Update password</button>
+    </form>
+
+    <section class="card">
+      <h2 class="card__title">Notifications</h2>
+      <label class="switch-row">
+        <span>Email me when a payout changes status</span>
+        <input type="checkbox" id="n-payout" checked>
+      </label>
+    </section>
+
+    <section class="card danger-zone">
+      <h2 class="card__title">Danger zone</h2>
+      <div class="btn-row">
+        <button type="button" class="btn" data-logout>Logout</button>
+        <button type="button" class="btn" id="delete-btn">Delete account</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="bottomnav-mount"></div>
+
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
+  <script defer src="js/firebase.js"></script>
+  <script defer src="js/track.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/shell.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/settings.js"></script>
+</body>
+</html>

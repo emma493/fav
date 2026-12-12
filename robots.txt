@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /ptp.html
+Disallow: /invite.html
+Disallow: /cashout.html
+Disallow: /profile.html
+Disallow: /settings.html
+
+Sitemap: https://favmoney.site/sitemap.xml

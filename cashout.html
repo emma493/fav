@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cashout · FavMoney</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="cashout">
+  <div id="page-loader" role="status" aria-label="Loading"><div class="pl-ring"><img src="favicon.svg" alt=""></div></div>
+  <div id="topbar-mount"></div>
+  <div id="drawer-mount"></div>
+
+  <main class="page" id="main">
+    <section class="card hero">
+      <div>
+        <p class="stat__label">Available to withdraw</p>
+        <h1 class="hero__amount"><span data-bind="balance"><span class="skeleton sk-inline"></span></span> <small>USD</small></h1>
+      </div>
+    </section>
+
+    <form class="card form" id="cashout-form" novalidate>
+      <h2 class="card__title">Withdraw</h2>
+
+      <label class="field-label" id="net-label">Network</label>
+      <div class="net-grid" id="net-grid" role="radiogroup" aria-labelledby="net-label"></div>
+
+      <label class="field-label" for="address">Wallet address</label>
+      <input class="field" id="address" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <p class="field-msg" id="address-msg"></p>
+      <p class="warn-note">Double-check your address. Crypto transfers cannot be reversed.</p>
+
+      <label class="field-label" for="amount">Amount (USD)</label>
+      <div class="amount-row">
+        <input class="field" id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off">
+        <button type="button" class="btn" id="max-btn">Max</button>
+      </div>
+      <p class="field-msg" id="amount-msg"></p>
+
+      <dl class="summary">
+        <div><dt>Amount</dt><dd id="s-amount">$0.00</dd></div>
+        <div><dt>Network fee</dt><dd id="s-fee">$0.00</dd></div>
+        <div class="total"><dt>You receive</dt><dd id="s-net">$0.00</dd></div>
+      </dl>
+
+      <button class="btn btn--primary btn--block" id="submit" disabled>Request withdrawal</button>
+      <p class="stat__sub" id="min-note"></p>
+    </form>
+
+    <section class="card" id="history">
+      <h2 class="card__title">Withdrawal history</h2>
+      <div class="table-wrap"><table class="table" id="history-table"><tbody><tr><td>
+        <div class="skeleton sk-line"></div><div class="skeleton sk-line"></div><div class="skeleton sk-line"></div>
+      </td></tr></tbody></table></div>
+      <p class="empty" id="history-empty" hidden>No withdrawals yet.</p>
+    </section>
+  </main>
+
+  <div id="bottomnav-mount"></div>
+
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
+  <script defer src="js/firebase.js"></script>
+  <script defer src="js/track.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/shell.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/cashout.js"></script>
+</body>
+</html>

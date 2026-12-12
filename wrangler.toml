@@ -1,0 +1,35 @@
+name = "fav"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "favmoney-db"
+# Adsterra. Domain 5471044 = smart-link-3064163. Public IDs, not secrets (the API key IS a secret, see below).
+ADSTERRA_DOMAIN = "5471044"
+ADSTERRA_PLACEMENT_MAINSTREAM = "32824894"   # Smartlink_49 "favmoney Mainstream"
+ADSTERRA_PLACEMENT_ADULT = "32824865"        # Smartlink_48 "favmoney Adult"
+LINK_MAINSTREAM = "https://asiafilm.org/4/67f89525ef4b0e3bacc87a65a588f9bd"
+LINK_ADULT = "https://auctionr.org/4/bcdb25a89886658b7cb53fba2f1d0fc8"
+# Analytics: "on" sets a first-party cookie (fm_vid) so returning visitors can be counted. "off" = no cookie at all.
+ANALYTICS_COOKIE = "on"
+
+# Secrets (never write them here), set with `npx wrangler secret put NAME`:
+#   ADSTERRA_API_KEY, FIREBASE_SERVICE_ACCOUNT, IP_SALT, ADMIN_KEY, ADMIN_SECRET (32+ random characters),
+#   ADMIN_SETUP_KEY (optional: required on the admin signup page)
+
+[[routes]]
+pattern = "favmoney.site"
+custom_domain = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/go/*", "/r/*"]
+
+# Pull Adsterra's numbers and credit users. Every 5 minutes; change "*/5" to "*/2" for faster (more Firestore reads).
+[triggers]
+crons = ["*/5 * * * *"]
+
+[observability]
+enabled = true

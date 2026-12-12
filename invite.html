@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Invite · FavMoney</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="invite">
+  <div id="page-loader" role="status" aria-label="Loading"><div class="pl-ring"><img src="favicon.svg" alt=""></div></div>
+  <div id="topbar-mount"></div>
+  <div id="drawer-mount"></div>
+
+  <main class="page" id="main">
+    <section class="card hero hero--invite">
+      <div>
+        <p class="stat__label">Earn</p>
+        <h1 class="hero__amount"><span id="rate-big">5%</span> <small>lifetime commission</small></h1>
+        <p class="stat__sub">On every earning your invited friends make. It is paid on top of their earnings, so it never reduces what they earn.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="stat__label">Your invite link</p>
+      <div class="linkbox">
+        <input id="invite-link" readonly aria-label="Your invite link" placeholder="Loading…">
+        <button class="btn btn--primary" id="invite-copy">Copy</button>
+      </div>
+      <div class="share-row" id="invite-share"></div>
+    </section>
+
+    <section class="grid grid--4" id="invite-stats">
+      <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
+      <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">How it works</h2>
+      <ol class="steps">
+        <li><b>Share</b> your invite link.</li>
+        <li><b>Friend signs up</b> and starts promoting.</li>
+        <li><b>You earn <span id="rate-step">5%</span></b> of their earnings, forever.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">Your referrals</h2>
+      <div class="table-wrap"><table class="table" id="ref-table"></table></div>
+      <p class="empty" id="ref-empty" hidden>No referrals yet. Share your link to get started.</p>
+    </section>
+  </main>
+
+  <div id="bottomnav-mount"></div>
+
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
+  <script defer src="js/firebase.js"></script>
+  <script defer src="js/track.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/shell.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/invite.js"></script>
+</body>
+</html>

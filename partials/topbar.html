@@ -1,0 +1,25 @@
+<header class="topbar">
+  <div class="topbar__left">
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">&#9776;</button>
+    <a class="brand" href="dashboard.html" aria-label="FavMoney home">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      <span>FavMoney</span>
+    </a>
+  </div>
+
+  <nav class="topnav" aria-label="Main">
+    <a data-nav="dashboard" href="dashboard.html">Dashboard</a>
+    <a data-nav="ptp" href="ptp.html">PTP</a>
+    <a data-nav="invite" href="invite.html">Invite</a>
+    <a data-nav="cashout" href="cashout.html">Cashout</a>
+  </nav>
+
+  <div class="topbar__right">
+    <a class="balance-pill" href="cashout.html" title="Available balance">
+      <span data-bind="balance">0.00</span> USD
+    </a>
+    <a class="avatar" href="profile.html" aria-label="Profile">
+      <svg width="20" height="20"><use href="assets/icons.svg#user"/></svg>
+    </a>
+  </div>
+</header>

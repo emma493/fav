@@ -1,0 +1,33 @@
+.app { min-height: 100dvh; }
+
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  height: var(--topbar-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.page {
+  padding: calc(var(--topbar-h) + 16px) 16px calc(var(--bottomnav-h) + 24px);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.bottom-nav {
+  position: fixed; inset: auto 0 0 0; z-index: 50;
+  height: var(--bottomnav-h);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--bg-elev);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Desktop: links move to the top bar, side menu opens from the button before the logo */
+@media (min-width: 900px) {
+  :root { --bottomnav-h: 0px; }
+  .bottom-nav { display: none; }
+  .page { padding-left: 32px; padding-right: 32px; }
+}

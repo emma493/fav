@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin sign up | FavMoney</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0B0E13">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="/css/admin-auth.css" rel="stylesheet">
+</head>
+<body data-page="signup">
+<main class="wrap">
+    <div class="brand"><img src="/assets/logo.svg" alt="">FavMoney <small>Admin</small></div>
+    <section class="panel">
+        <h1 id="title">Create the admin account</h1>
+        <p class="sub" id="sub">Step 1 of 2: email and password. Only one admin can exist.</p>
+        <form id="form" novalidate>
+            <div id="key-row" hidden>
+                <label for="setupKey">Setup key</label>
+                <input id="setupKey" name="setupKey" type="password" autocomplete="off">
+                <div class="hint">The ADMIN_SETUP_KEY you saved in Cloudflare.</div>
+            </div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="username" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+            <div class="hint">At least 12 characters. A password manager helps.</div>
+            <label for="confirm">Confirm password</label>
+            <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+            <p class="err" id="err" role="alert"></p>
+            <button class="btn" id="go" type="submit">Continue</button>
+        </form>
+        <p class="note" id="note" hidden></p>
+    </section>
+</main>
+
+<script src="/js/admin-auth.js"></script>
+</body>
+</html>

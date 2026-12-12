@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>FavMoney — Share Your Link and Get Paid | $1 Sign Up Bonus</title>
+    <base href="/">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Get your FavMoney Direct Link, share it and earn from valid views. Invite friends, cash out in USDT (TRC20) or Solana. $1 sign up bonus.">
+    <link href="css/favmoney.css" rel="stylesheet">
+    <link href="css/index.css" rel="stylesheet">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="FavMoney">
+    <meta name="language" content="English">
+    <link rel="canonical" href="https://favmoney.site/">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="sitemap" href="/sitemap.xml">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://favmoney.site/">
+    <meta property="og:title" content="FavMoney — Share Your Link and Get Paid | $1 Sign Up Bonus">
+    <meta property="og:description" content="Get your FavMoney Direct Link, share it and earn from valid views. Invite friends, cash out in USDT (TRC20) or Solana. $1 sign up bonus.">
+    <meta property="og:site_name" content="FavMoney">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://favmoney.site/og-image.svg">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@FavMoney">
+    <meta name="twitter:title" content="FavMoney — Share Your Link and Get Paid | $1 Sign Up Bonus">
+    <meta name="twitter:description" content="Get your FavMoney Direct Link, share it and earn from valid views. Invite friends, cash out in USDT (TRC20) or Solana. $1 sign up bonus.">
+    <meta name="twitter:image" content="https://favmoney.site/og-image.svg">
+
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/v4-shims.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script defer src="js/track.js"></script>
+<script>
+  try {
+    const pageAuth = window.fb.auth;
+    pageAuth.onAuthStateChanged((user) => {
+      if (user) {
+        const path = window.location.pathname;
+        if (path === '/' || path === '' || path.endsWith('index.html')) {
+          window.location.href = 'dashboard.html';
+        } else {
+          const navAuth = document.querySelector('.navbar-nav.ml-auto');
+          if (navAuth) {
+            navAuth.innerHTML = `
+              <li class="nav-item"><a class="nav-link" href="dashboard.html">
+<a href="ptp.html" class="nav-link">PTP</a>Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link btn btn-warning btn-signup text-white" href="#" onclick="signOutUser(); return false;"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
+            `;
+          }
+        }
+      } else {
+        console.log('No user signed in');
+      }
+    });
+
+    window.signOutUser = async () => {
+      await pageAuth.signOut();
+      window.location.reload();
+    };
+  } catch (e) {
+    console.error('Firebase auth init error:', e);
+  }
+</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style id="cx-chrome">
+/* ===== FavMoney brand chrome (navbar + sidebar) – dark style ===== */
+:root{--cx-ink:#0B0E13;--cx-ink-2:#11161f;--cx-gold:#F7A600;--cx-gold-2:#FFC24D;--cx-mint:#35D0BA;--cx-txt:#E8ECF2;--cx-mut:#93A0B2;--cx-bd:rgba(255,255,255,.09);}
+
+/* ---------- NAVBAR ---------- */
+.navbar.fixed-top{
+  background:var(--cx-ink) !important;
+  border-bottom:1px solid rgba(247,166,0,.28) !important;
+  box-shadow:0 6px 26px rgba(0,0,0,.45);
+  padding-top:.5rem;padding-bottom:.5rem;
+}
+.navbar.fixed-top .navbar-brand{
+  font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;letter-spacing:-.01em;
+  color:#fff !important;display:inline-flex;align-items:center;gap:10px;
+}
+.navbar.fixed-top .navbar-brand img{height:34px;width:auto;}
+.navbar.fixed-top .nav-link{
+  color:#c7cfdb !important;font-family:'Inter',sans-serif;font-weight:500;
+  border-radius:9px;padding:.5rem .8rem;margin:0 2px;transition:background .15s,color .15s;
+}
+.navbar.fixed-top .nav-link:hover,.navbar.fixed-top .nav-item.show .nav-link{
+  background:rgba(255,255,255,.07);color:#fff !important;
+}
+.navbar.fixed-top .badge-light{background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold));color:#1A1200;font-weight:600;}
+.navbar.fixed-top .badge-info{background:rgba(53,208,186,.18);color:#8fe9d8;font-weight:600;}
+.navbar.fixed-top .badge-success{background:rgba(53,208,186,.9);color:#0b241d;}
+
+/* dropdowny */
+.navbar.fixed-top .dropdown-menu{
+  background:var(--cx-ink-2);border:1px solid var(--cx-bd);border-radius:13px;
+  box-shadow:0 16px 44px rgba(0,0,0,.55);padding:6px;margin-top:8px;
+}
+.navbar.fixed-top .dropdown-menu::before{
+  content:"";position:absolute;left:0;right:0;top:-12px;height:12px;
+}
+.navbar.fixed-top .dropdown-item{
+  color:#c7cfdb;border-radius:9px;padding:.55rem .7rem;font-family:'Inter',sans-serif;font-weight:500;
+}
+.navbar.fixed-top .dropdown-item:hover,.navbar.fixed-top .dropdown-item:focus{
+  background:rgba(247,166,0,.14);color:#fff;
+}
+.navbar.fixed-top .dropdown-item i{color:var(--cx-gold-2);}
+.navbar.fixed-top .dropdown-divider{border-color:var(--cx-bd);}
+
+/* login / signup buttons */
+.navbar.fixed-top .btn-info{background:#1a9e83 !important;border:none !important;color:#fff !important;border-radius:10px;font-weight:600;}
+.navbar.fixed-top .btn-info:hover{background:#20b897 !important;}
+.navbar.fixed-top .btn-warning.btn-signup{background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold)) !important;border:none !important;color:#1A1200 !important;border-radius:10px;font-weight:700;box-shadow:0 8px 22px -8px rgba(247,166,0,.6);}
+
+/* mobile burger */
+.navbar.fixed-top .navbar-toggler{border-color:rgba(255,255,255,.18);}
+
+/* ---------- SIDEBAR ---------- */
+#sidebar-block.box-style,#sidebar-block{
+  background:var(--cx-ink) !important;border:1px solid var(--cx-bd) !important;
+  border-radius:16px;color:#c7cfdb;overflow:hidden;
+}
+.box-shadow{box-shadow:0 12px 32px -14px rgba(0,0,0,.55) !important;}
+#sidebar-block .user{
+  background:linear-gradient(165deg,rgba(247,166,0,.08),rgba(255,255,255,.015));
+  border-bottom:1px solid var(--cx-bd);padding:14px 14px 14px 10px;
+}
+#sidebar-block .user .info span > font,#sidebar-block .user .info .text-success{color:var(--cx-mint) !important;font-family:'Space Grotesk','Inter',sans-serif;font-weight:600;}
+#sidebar-block .logout a{color:var(--cx-mut);}
+#sidebar-block .logout a:hover{color:#fff;}
+#sidebar-block .inner{padding:14px 16px;}
+#sidebar-block .block .data{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+#sidebar-block .block .data:last-child{border-bottom:0;}
+#sidebar-block .block .data b{color:#fff;}
+#sidebar-block .block .data .text-primary{color:#7ba9ff !important;}
+#sidebar-block .block .data .text-warning{color:var(--cx-gold-2) !important;}
+#sidebar-block .block .data .text-success{color:var(--cx-mint) !important;}
+#sidebar-block .block .data .text-info{color:#8fd3ff !important;}
+#sidebar-block .btn-success{background:#1a9e83 !important;border:none !important;color:#fff !important;border-radius:10px;font-weight:600;}
+#sidebar-block .btn-success:hover{background:#20b897 !important;}
+#sidebar-block .btn-warning{background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold)) !important;border:none !important;color:#1A1200 !important;border-radius:10px;font-weight:600;}
+#sidebar-block .btn-warning small{color:#4a3300;}
+#sidebar-block .user *,#sidebar-block .logout,#sidebar-block .logout a,#sidebar-block .block,#sidebar-block .block *{text-shadow:none !important;}
+#sidebar-block .user .info > a.notification{border-radius:10px !important;border:1px solid var(--cx-bd);}
+#sidebar-block .logout a{font-size:.85rem;}
+#sidebar-block .logout a,#sidebar-block .logout a i{color:var(--cx-mut) !important;}
+#sidebar-block .logout a:hover,#sidebar-block .logout a:hover i{color:#fff !important;}
+#sidebar-footer{
+  background:var(--cx-ink-2) !important;border:1px solid var(--cx-bd) !important;
+  border-radius:12px;padding:9px 12px !important;margin-top:10px;
+  color:var(--cx-mut) !important;font-size:.82rem;text-align:center;box-shadow:none !important;
+}
+#sidebar-footer b{color:#c7cfdb !important;font-family:'Inter',sans-serif;}
+
+#sidebar-block .user .info{display:flex !important;align-items:center;gap:12px;flex-wrap:nowrap;}
+#sidebar-block .user .info > a.notification{flex:0 0 auto !important;width:44px;height:44px;position:relative !important;margin:0 !important;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center;}
+#sidebar-block .user .info > span{flex:1 1 auto;min-width:0;line-height:1.3;}
+#sidebar-block .user .info > span > font,#sidebar-block .user .info > span > .text-success{display:block;font-size:1.05rem;margin-bottom:1px;}
+#sidebar-block .user .info > span > br{display:none;}
+#sidebar-block .user .logout{display:block;white-space:nowrap;font-size:.8rem;}
+#sidebar-block .user .logout a{white-space:nowrap;}
+
+#sidebar-footer b,#sidebar-footer #serverTime{display:block;margin-top:2px;color:#c7cfdb !important;}
+html, body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden !important;
+    position: relative;
+}
+@supports (overflow-x: clip) {
+    html, body { overflow-x: clip !important; }
+}
+html:root { margin-top: 35px !important; }
+html:root > body { margin-top: 35px !important; }
+html:root > body.bg-dark { background-color: #000000 !important; }
+html:root footer .navbar-brand.copyright { font-size: 12px; }
+
+@media (max-width: 768px) {
+    .container, .banner-container, center, .cx-wrap {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+    }
+    ins[style], iframe, .coinzilla, [class^="bmadblock"] {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* ===== AUTH MODALS (login + signup) – FavMoney dark brand ===== */
+#slogi22Mo2dal .modal-content,
+#registrationModal .modal-content{
+  background:#0f141c;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:18px;
+  color:#e8ecf2;
+  box-shadow:0 40px 90px -30px #000;
+  font-family:'Inter',system-ui,sans-serif;
+  overflow:hidden;
+}
+
+#slogi22Mo2dal .modal-header,
+#registrationModal .modal-header{
+  background:linear-gradient(165deg,rgba(255,255,255,.03),transparent);
+  border-bottom:1px solid rgba(255,255,255,.09);
+  padding:16px 20px;
+  align-items:center;
+}
+#slogi22Mo2dal .modal-title,
+#registrationModal .modal-title{
+  font-family:'Space Grotesk','Inter',sans-serif;
+  font-weight:700;color:#fff;font-size:1.15rem;letter-spacing:-.01em;margin:0;
+  display:flex;align-items:center;gap:10px;
+}
+#slogi22Mo2dal .modal-title::before,
+#registrationModal .modal-title::before{
+  font-family:"Font Awesome 5 Free";font-weight:900;font-size:.85rem;
+  width:32px;height:32px;border-radius:9px;display:inline-grid;place-items:center;
+  border:1px solid rgba(255,255,255,.09);
+}
+#slogi22Mo2dal .modal-title::before{content:"\f2f6";color:#35D0BA;background:rgba(53,208,186,.12);}
+#registrationModal .modal-title::before{content:"\f234";color:#FFC24D;background:rgba(247,166,0,.12);}
+
+#slogi22Mo2dal .modal-header .close,
+#registrationModal .modal-header .close{
+  color:#93A0B2;text-shadow:none;opacity:1;font-weight:400;font-size:1.5rem;padding:0 4px;margin:0;
+}
+#slogi22Mo2dal .modal-header .close:hover,
+#registrationModal .modal-header .close:hover{color:#fff;}
+
+#slogi22Mo2dal .modal-body,
+#registrationModal .modal-body{padding:20px;}
+
+#slogi22Mo2dal .form-group,
+#registrationModal .form-group{position:relative;margin-bottom:13px;}
+#slogi22Mo2dal .form-group > i,
+#registrationModal .form-group > i{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:#6d7889;font-size:.9rem;z-index:3;pointer-events:none;
+}
+#slogi22Mo2dal .form-control,
+#registrationModal .form-control,
+#slogi22Mo2dal .custom-select,
+#registrationModal .custom-select{
+  height:auto;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:11px;
+  color:#fff;
+  padding:12px 14px 12px 40px;
+  font-size:.94rem;
+  box-shadow:none;
+  transition:border-color .15s,background .15s;
+}
+#slogi22Mo2dal .form-control:focus,
+#registrationModal .form-control:focus,
+#slogi22Mo2dal .custom-select:focus,
+#registrationModal .custom-select:focus{
+  background:rgba(255,255,255,.07);
+  border-color:#35D0BA;
+  color:#fff;
+  box-shadow:none;
+}
+#registrationModal .form-control:focus{border-color:#F7A600;}
+#slogi22Mo2dal .form-control::placeholder,
+#registrationModal .form-control::placeholder{color:#6d7889;}
+#slogi22Mo2dal input:-webkit-autofill,
+#registrationModal input:-webkit-autofill{
+  -webkit-text-fill-color:#fff;
+  -webkit-box-shadow:0 0 0 1000px #151c27 inset;
+  caret-color:#fff;
+}
+#slogi22Mo2dal .form-group:focus-within > i{color:#35D0BA;}
+#registrationModal .form-group:focus-within > i{color:#FFC24D;}
+
+#slogi22Mo2dal .custom-control-label,
+#registrationModal .custom-control-label{color:#93A0B2;font-size:.86rem;padding-top:1px;}
+#slogi22Mo2dal .custom-control-label a,
+#registrationModal .custom-control-label a{color:#FFC24D;text-decoration:none;}
+#slogi22Mo2dal .custom-control-label::before,
+#registrationModal .custom-control-label::before{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:5px;
+}
+#slogi22Mo2dal .custom-control-input:checked ~ .custom-control-label::before{
+  background:#35D0BA;border-color:#35D0BA;
+}
+#registrationModal .custom-control-input:checked ~ .custom-control-label::before{
+  background:#F7A600;border-color:#F7A600;
+}
+#slogi22Mo2dal .custom-control-input:focus ~ .custom-control-label::before,
+#registrationModal .custom-control-input:focus ~ .custom-control-label::before{box-shadow:none;}
+
+#slogi22Mo2dal .btn-primary,
+#registrationModal .btn-primary{
+  border:0;border-radius:12px;padding:13px;font-size:.98rem;
+  font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;color:#0B0E13;
+  transition:filter .15s,transform .15s;
+}
+#slogi22Mo2dal .btn-primary{
+  background:linear-gradient(100deg,#3fe0c6,#35D0BA);
+  box-shadow:0 12px 26px -12px rgba(53,208,186,.6);
+}
+#registrationModal .btn-primary{
+  color:#1A1200;
+  background:linear-gradient(100deg,#FFC24D,#F7A600);
+  box-shadow:0 12px 26px -12px rgba(247,166,0,.6);
+}
+#slogi22Mo2dal .btn-primary:hover,
+#registrationModal .btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px);}
+#slogi22Mo2dal .btn-primary:focus,
+#registrationModal .btn-primary:focus{box-shadow:none;}
+
+#slogi22Mo2dal .modal-footer,
+#registrationModal .modal-footer{
+  background:rgba(255,255,255,.02);
+  border-top:1px solid rgba(255,255,255,.09);
+  justify-content:center;padding:13px 20px;
+}
+#slogi22Mo2dal .modal-footer a,
+#registrationModal .modal-footer a{
+  color:#93A0B2;font-size:.86rem;text-decoration:none;
+  border-bottom:1px dotted rgba(255,255,255,.25);
+}
+#slogi22Mo2dal .modal-footer a:hover{color:#35D0BA;border-color:#35D0BA;}
+#registrationModal .modal-footer a:hover{color:#FFC24D;border-color:#FFC24D;}
+
+#slogi22Mo2dal .alert,
+#registrationModal .alert{border-radius:10px;font-size:.86rem;padding:10px 13px;}
+#slogi22Mo2dal .alert-info,
+#registrationModal .alert-info{background:rgba(120,150,255,.1);border:1px solid rgba(120,150,255,.28);color:#b9c6ff;}
+#slogi22Mo2dal .alert-danger,
+#registrationModal .alert-danger{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.35);color:#ff9ba0;}
+#slogi22Mo2dal .alert-success,
+#registrationModal .alert-success{background:rgba(53,208,186,.12);border:1px solid rgba(53,208,186,.35);color:#8fe9d8;}
+#slogi22Mo2dal .alert-warning,
+#registrationModal .alert-warning{background:rgba(247,166,0,.12);border:1px solid rgba(247,166,0,.35);color:#ffd98a;}
+#slogi22Mo2dal .g-recaptcha,
+#registrationModal .g-recaptcha,
+#slogi22Mo2dal .cx-cap,
+#registrationModal .cx-cap{margin-bottom:6px;}
+.cx-cap{display:flex;justify-content:center;min-height:68px;}
+.cx-cap iframe{max-width:100%;}
+.cx-cap-pick{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:7px;}
+.cx-cap-pick label{margin:0;font-size:.68rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#6d7889;}
+.cx-cap-pick select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  color:#c7cfdb;border-radius:8px;padding:4px 26px 4px 10px;font-size:.75rem;outline:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2393A0B2' stroke-width='2'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;
+}
+.cx-cap-pick select:hover{border-color:rgba(255,255,255,.25);color:#fff;}
+.cx-cap-pick select:focus{border-color:#35D0BA;}
+.cx-cap-pick select option{background:#0f141c;color:#e8ecf2;}
+.modal-backdrop.show{opacity:.72;z-index:1050 !important;}
+#slogi22Mo2dal,#registrationModal{display:none !important;z-index:1060 !important;}
+#slogi22Mo2dal.show,#registrationModal.show{display:block !important;z-index:1060 !important;}
+#slogi22Mo2dal .modal-dialog,#registrationModal .modal-dialog{z-index:1070 !important;position:relative !important;display:block !important;overflow:visible !important;}
+#slogi22Mo2dal .modal-content,#registrationModal .modal-content{z-index:1075 !important;position:relative !important;min-height:450px;overflow:visible !important;}
+.navbar-nav .nav-link{pointer-events: auto !important; cursor: pointer !important; position: relative !important; z-index: 1080 !important;}
+.navbar-nav{pointer-events: auto !important;}
+.navbar{pointer-events: auto !important;}
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+html,body{max-width:100%;}
+
+.cx-home{
+  --cx-bg:#0B0E13;
+  --cx-bg-2:#0F141C;
+  --cx-surface:rgba(255,255,255,0.035);
+  --cx-surface-2:rgba(255,255,255,0.06);
+  --cx-border:rgba(255,255,255,0.09);
+  --cx-border-strong:rgba(255,255,255,0.16);
+  --cx-text:#E8ECF2;
+  --cx-muted:#93A0B2;
+  --cx-gold:#F7A600;
+  --cx-gold-2:#FFC24D;
+  --cx-mint:#35D0BA;
+  --cx-radius:18px;
+  --cx-font-display:'Space Grotesk',system-ui,sans-serif;
+  --cx-font-body:'Inter',system-ui,sans-serif;
+  --cx-font-mono:'JetBrains Mono',ui-monospace,monospace;
+
+  position:relative;
+  display:block;
+  background:var(--cx-bg);
+  color:var(--cx-text);
+  font-family:var(--cx-font-body);
+  line-height:1.6;
+  overflow:visible;
+  padding:0;
+  max-width:none;
+}
+.cx-home::before{
+  content:"";
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(60% 55% at 78% -5%, rgba(247,166,0,0.16), transparent 60%),
+    radial-gradient(50% 45% at 8% 8%, rgba(53,208,186,0.12), transparent 62%),
+    linear-gradient(180deg,var(--cx-bg) 0%,var(--cx-bg-2) 100%);
+  background-size:cover;
+  pointer-events:none;
+  animation:cx-drift 26s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.cx-wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 22px;}
+.cx-home *{box-sizing:border-box;}
+
+.cx-hero{
+  display:grid;grid-template-columns:1.05fr 0.95fr;gap:52px;align-items:center;
+  padding:80px 0 56px;
+}
+.cx-eyebrow{
+  font-family:var(--cx-font-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--cx-mint);display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;
+}
+.cx-eyebrow::before{content:"";width:26px;height:1px;background:var(--cx-mint);opacity:.7;}
+.cx-hero h1{
+  font-family:var(--cx-font-display);font-weight:700;letter-spacing:-.02em;line-height:1.04;
+  font-size:clamp(2.3rem,4.6vw,3.7rem);margin:0 0 20px;color:#fff;
+}
+.cx-hero h1 .cx-accent{
+  background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cx-lead{font-size:1.12rem;color:var(--cx-muted);max-width:40ch;margin:0 0 34px;}
+.cx-cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px;}
+.cx-btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;
+  font-family:var(--cx-font-display);font-weight:600;font-size:1rem;
+  padding:15px 26px;border-radius:13px;border:1px solid transparent;transition:.18s ease;
+}
+.cx-btn i{position:relative;z-index:1;font-size:.85em;transition:transform .18s ease;}
+.cx-btn-primary{
+  color:#1A1200;background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold));
+  box-shadow:0 10px 30px -10px rgba(247,166,0,.55);
+}
+.cx-btn-primary::after{
+  content:"";position:absolute;top:0;bottom:0;left:-60%;width:42%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-18deg);animation:cx-sheen 5s ease-in-out infinite;
+}
+.cx-btn-primary:hover{color:#1A1200;transform:translateY(-2px);box-shadow:0 16px 38px -12px rgba(247,166,0,.7);}
+.cx-btn-primary:hover i{transform:translateX(4px);}
+.cx-btn-ghost{color:var(--cx-text);background:var(--cx-surface);border-color:var(--cx-border-strong);}
+.cx-btn-ghost:hover{color:#fff;background:var(--cx-surface-2);border-color:var(--cx-mint);}
+.cx-btn:focus-visible{outline:2px solid var(--cx-mint);outline-offset:3px;}
+
+.cx-trust{display:flex;flex-wrap:wrap;gap:22px;color:var(--cx-muted);font-size:.9rem;}
+.cx-trust span{display:inline-flex;align-items:center;gap:8px;}
+.cx-trust i{color:var(--cx-mint);}
+.cx-trust .cx-since{color:var(--cx-gold-2);font-weight:500;}
+.cx-trust .cx-since i{color:var(--cx-gold-2);}
+
+.cx-sv{
+  position:relative;border:1px solid var(--cx-border);border-radius:var(--cx-radius);
+  background:linear-gradient(165deg,rgba(28,34,45,.9),rgba(16,20,28,.9));
+  padding:22px;animation:cx-float 7s ease-in-out infinite;will-change:transform;
+}
+.cx-sv-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.cx-sv-head .t{font-family:var(--cx-font-display);font-weight:600;color:#fff;font-size:1.02rem;display:inline-flex;align-items:center;gap:9px;}
+.cx-sv-head .t i{color:var(--cx-mint);}
+.cx-sv-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:var(--cx-surface);border:1px solid rgba(255,255,255,.05);margin-bottom:9px;}
+.cx-sv-row:last-of-type{margin-bottom:0;}
+.cx-sv-ic{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(53,208,186,.12);color:var(--cx-mint);font-size:.9rem;}
+.cx-sv-mid{flex:1;min-width:0;}
+.cx-sv-pay{font-family:var(--cx-font-mono);font-weight:600;color:var(--cx-mint);font-size:1rem;line-height:1.1;}
+.cx-sv-meta{font-size:.74rem;color:var(--cx-muted);margin-top:2px;}
+.cx-sv-go{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(247,166,0,.14);color:var(--cx-gold-2);font-size:.72rem;}
+.cx-sv-foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-size:.74rem;color:var(--cx-muted);display:flex;align-items:center;gap:8px;}
+.cx-sv-foot i{color:var(--cx-gold-2);}
+
+.cx-walls{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;}
+.cx-wall{
+  display:flex;align-items:center;gap:12px;padding:14px;text-decoration:none;
+  border:1px solid var(--cx-border);border-radius:14px;background:var(--cx-surface);
+  color:var(--cx-text);transition:.18s ease;position:relative;overflow:hidden;
+}
+.cx-wall:hover{transform:translateY(-3px);background:var(--cx-surface-2);border-color:var(--cx-border-strong);color:#fff;}
+.cx-wall.s:hover{border-color:var(--cx-mint);}
+.cx-wall.o:hover{border-color:var(--cx-gold);}
+.cx-wall-ic{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:1.05rem;background:rgba(255,255,255,.05);border:1px solid var(--cx-border);}
+.cx-wall.s .cx-wall-ic{color:var(--cx-mint);}
+.cx-wall.o .cx-wall-ic{color:var(--cx-gold-2);}
+.cx-wall-n{font-family:var(--cx-font-display);font-weight:600;font-size:.94rem;color:#fff;line-height:1.2;}
+.cx-wall-d{font-size:.72rem;color:var(--cx-muted);margin-top:1px;}
+.cx-wall-tag{position:absolute;top:9px;right:10px;font-size:.55rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;color:#1A1200;background:linear-gradient(100deg,var(--cx-gold-2),var(--cx-gold));}
+.cx-sublbl{display:flex;align-items:center;gap:9px;font-family:var(--cx-font-display);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cx-muted);margin:0 2px 11px;}
+.cx-sublbl.s i{color:var(--cx-mint);}
+.cx-sublbl.o i{color:var(--cx-gold-2);}
+.cx-sublbl + .cx-walls{margin-bottom:22px;}
+
+.cx-faucet-blk{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;}
+.cx-claim{
+  position:relative;border:1px solid var(--cx-border);border-radius:var(--cx-radius);
+  background:linear-gradient(165deg,rgba(28,34,45,.9),rgba(16,20,28,.9));
+  padding:34px;animation:cx-float 7s ease-in-out infinite;will-change:transform;
+}
+.cx-claim-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;}
+.cx-claim-head .cx-tag{
+  font-family:var(--cx-font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cx-muted);border:1px solid var(--cx-border);border-radius:999px;padding:5px 12px;
+}
+.cx-live{display:inline-flex;align-items:center;gap:7px;font-family:var(--cx-font-mono);font-size:12px;color:var(--cx-mint);}
+.cx-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cx-mint);box-shadow:0 0 0 0 rgba(53,208,186,.6);animation:cx-pulse 2s infinite;}
+.cx-ring-wrap{display:flex;justify-content:center;margin:4px 0 26px;}
+.cx-ring{
+  --p:76;
+  width:190px;height:190px;max-width:100%;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  background:
+    radial-gradient(closest-side,var(--cx-bg-2) 79%,transparent 80% 100%),
+    conic-gradient(var(--cx-gold) calc(var(--p)*1%),rgba(255,255,255,.07) 0);
+}
+.cx-ring::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle 7px at 50% 5px, var(--cx-gold-2) 0 42%, transparent 60%);
+  animation:cx-orbit 4s linear infinite;will-change:transform;
+}
+.cx-ring::after{
+  content:"";position:absolute;inset:6px;border-radius:50%;
+  box-shadow:inset 0 0 40px rgba(247,166,0,.18);
+}
+.cx-ring-inner{text-align:center;position:relative;z-index:1;}
+.cx-ring-inner .cx-num{font-family:var(--cx-font-mono);font-weight:600;font-size:2rem;color:#fff;line-height:1;}
+.cx-ring-inner .cx-sub{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cx-muted);margin-top:6px;}
+.cx-claim-foot{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.cx-stat{border:1px solid var(--cx-border);border-radius:12px;padding:14px 16px;background:var(--cx-surface);}
+.cx-stat .k{font-family:var(--cx-font-mono);font-size:1.15rem;color:var(--cx-gold-2);font-weight:600;}
+.cx-stat .l{font-size:.78rem;color:var(--cx-muted);margin-top:3px;}
+
+.cx-sec{padding:26px 0;}
+.cx-sec-head{margin-bottom:34px;}
+.cx-sec-head .cx-eyebrow{margin-bottom:12px;}
+.cx-sec-head h2{font-family:var(--cx-font-display);font-weight:700;font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;letter-spacing:-.01em;margin:0;}
+.cx-sec-head p{color:var(--cx-muted);margin:10px 0 0;max-width:60ch;}
+
+.cx-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.cx-step{
+  border:1px solid var(--cx-border);border-radius:var(--cx-radius);padding:28px;
+  background:var(--cx-surface);transition:.2s ease;position:relative;overflow:hidden;
+}
+.cx-step::before{content:attr(data-step);position:absolute;top:16px;right:20px;font-family:var(--cx-font-mono);font-size:12px;color:var(--cx-muted);opacity:.6;}
+.cx-step:hover{transform:translateY(-4px);border-color:var(--cx-border-strong);background:var(--cx-surface-2);}
+.cx-ico{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font-size:1.35rem;margin-bottom:18px;}
+.cx-ico.g{background:rgba(247,166,0,.14);color:var(--cx-gold-2);}
+.cx-ico.m{background:rgba(53,208,186,.14);color:var(--cx-mint);}
+.cx-ico.b{background:rgba(120,150,255,.14);color:#9db0ff;}
+.cx-step h3{font-family:var(--cx-font-display);font-weight:600;font-size:1.22rem;color:#fff;margin:0 0 8px;}
+.cx-step p{color:var(--cx-muted);font-size:.95rem;margin:0;}
+
+.cx-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.cx-more-card{
+  border:1px solid var(--cx-border);border-radius:15px;padding:20px;background:var(--cx-surface);
+  transition:.18s ease;text-decoration:none;display:block;color:var(--cx-text);
+}
+.cx-more-card:hover{transform:translateY(-3px);border-color:var(--cx-border-strong);background:var(--cx-surface-2);color:#fff;}
+.cx-more-card.is-static{cursor:default;}
+.cx-more-card.is-static:hover{transform:none;border-color:var(--cx-border);background:var(--cx-surface);color:var(--cx-text);}
+.cx-more-ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:1.05rem;margin-bottom:13px;background:rgba(255,255,255,.05);border:1px solid var(--cx-border);color:var(--cx-gold-2);}
+.cx-more-card.m .cx-more-ic{color:var(--cx-mint);}
+.cx-more-card h4{font-family:var(--cx-font-display);font-weight:600;font-size:1.02rem;color:#fff;margin:0 0 6px;}
+.cx-more-card p{color:var(--cx-muted);font-size:.85rem;margin:0;}
+.cx-payout{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px;}
+.cx-payout .cx-stat{display:flex;flex-direction:column;gap:2px;}
+.cx-payout .cx-stat .k{display:inline-flex;align-items:center;gap:9px;font-family:var(--cx-font-display);font-size:1.02rem;}
+.cx-payout .cx-stat .k i{color:var(--cx-mint);font-size:.9em;}
+
+.cx-final{text-align:center;padding:56px 30px 34px;}
+.cx-final h2{font-family:var(--cx-font-display);font-weight:700;font-size:clamp(1.8rem,3.4vw,2.6rem);color:#fff;letter-spacing:-.02em;margin:0 0 14px;}
+.cx-final p{color:var(--cx-muted);margin:0 0 30px;font-size:1.05rem;}
+.cx-final .cx-final-since{display:inline-flex;align-items:center;gap:8px;margin:-18px 0 26px;font-size:.85rem;color:var(--cx-muted);border:1px solid var(--cx-border);border-radius:999px;padding:6px 15px;background:var(--cx-surface);}
+.cx-final .cx-final-since i{color:var(--cx-gold-2);}
+
+@keyframes cx-pulse{0%{box-shadow:0 0 0 0 rgba(53,208,186,.5);}70%{box-shadow:0 0 0 9px rgba(53,208,186,0);}100%{box-shadow:0 0 0 0 rgba(53,208,186,0);}}
+@keyframes cx-orbit{to{transform:rotate(360deg);}}
+@keyframes cx-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@keyframes cx-drift{from{transform:translate3d(-2.2%,-1.4%,0);}to{transform:translate3d(2.2%,1.6%,0);}}
+@keyframes cx-sheen{0%,18%{left:-60%;}60%,100%{left:130%;}}
+
+@media (max-width:900px){
+  .cx-hero{grid-template-columns:1fr;gap:40px;padding:60px 0 40px;}
+  .cx-faucet-blk{grid-template-columns:1fr;gap:32px;}
+  .cx-steps{grid-template-columns:1fr;}
+}
+@media (max-width:480px){
+  .cx-wrap{padding:0 12px;}
+  .cx-ad-row{gap:12px;}
+  .cx-claim{padding:24px 18px;}
+  .cx-final{padding:44px 8px 28px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .cx-home::before,.cx-claim,.cx-sv,.cx-ring::before,.cx-live::before,.cx-btn-primary::after{animation:none!important;}
+  .cx-claim,.cx-sv{transform:none!important;}
+  .cx-btn,.cx-step,.cx-wall,.cx-more-card{transition:none;}
+}
+    /* Direct Link preview: let the sample link wrap on narrow screens */
+    .cx-sv-pay{word-break:break-all;}
+    </style>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "FavMoney",
+      "url": "https://favmoney.site/",
+      "description": "Get your FavMoney Direct Link, share it and earn from valid views. Invite friends, cash out in USDT (TRC20) or Solana. $1 sign up bonus.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://favmoney.site/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "FavMoney",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://favmoney.site/favicon.ico"
+        }
+      },
+      "sameAs": [
+        "https://github.com/emma493/fav"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "FavMoney",
+      "url": "https://favmoney.site/",
+      "logo": "https://favmoney.site/favicon.ico",
+      "sameAs": ["https://github.com/emma493/fav"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "url": "https://favmoney.site/contact.html"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://favmoney.site/"
+      }]
+    }
+    </script>
+  </head>
+  <body class="bg-dark" data-page="index">
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="sr-only sr-only-focusable">Skip to main content</a>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top bottom-border">
+      <div class="container">
+        <a href="/" class="navbar-brand" style="font-size:25px" title="FavMoney - Share Your Link and Get Paid">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='50' viewBox='0 0 200 50'%3E%3Crect width='200' height='50' fill='%230B0E13'/%3E%3Ctext x='10' y='34' font-family='Arial' font-size='24' fill='%23FFC24D' font-weight='bold'%3EFavMoney%3C/text%3E%3C/svg%3E" height="50px" alt="FavMoney" title="FavMoney - Share Your Link and Get Paid" />
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="navbar-collapse collapse" id="navbar">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link btn btn-info text-white" href="login.html" aria-label="Login to FavMoney"><i class="fa fa-sign-in"></i> Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link btn btn-warning btn-signup text-white" href="signup.html" aria-label="Signup for FavMoney"><i class="fa fa-user-plus"></i> SIGNUP</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content" class="cx-home" tabindex="-1">
+        <div class="cx-wrap">
+
+            <!-- HERO -->
+            <section class="cx-hero" aria-label="Hero section">
+                <div class="cx-hero-copy">
+                    <span class="cx-eyebrow">FavMoney &middot; Share links &middot; Invite friends &middot; Crypto payouts</span>
+                    <h1>Share your link.<br>Get paid for <span class="cx-accent">views</span>.</h1>
+                    <p class="cx-lead">Get your own Direct Link, share it, and earn from valid views. Cash out in USDT (TRC20) or Solana. Join free, and a $1 bonus is credited after you sign up.</p>
+                    <div class="cx-cta-row">
+                        <a href="signup.html" class="cx-btn cx-btn-primary">Sign up and get $1 <i class="fas fa-arrow-right"></i></a>
+                        <a href="#cx-earn" class="cx-btn cx-btn-ghost">See how it works</a>
+                    </div>
+                    <div class="cx-trust">
+                        <span class="cx-since"><i class="fas fa-gift"></i> $1 sign up bonus</span>
+                        <span><i class="fas fa-shield-alt"></i> Free to join</span>
+                        <span><i class="fas fa-users"></i> 5% invite commission</span>
+                        <span><i class="fas fa-wallet"></i> $10 minimum cashout</span>
+                    </div>
+                </div>
+
+                <!-- Signature: Direct Link preview -->
+                <div class="cx-sv" aria-hidden="true">
+                    <div class="cx-sv-head">
+                        <span class="t"><i class="fas fa-link"></i> Your Direct Link</span>
+                    </div>
+                    <div class="cx-sv-row">
+                        <span class="cx-sv-ic"><i class="fas fa-share-alt"></i></span>
+                        <span class="cx-sv-mid">
+                            <span class="cx-sv-pay">favmoney.site/go/yourcode</span>
+                            <div class="cx-sv-meta">Created for you automatically</div>
+                        </span>
+                    </div>
+                    <div class="cx-sv-foot"><i class="fas fa-coins"></i> Earn from every valid view of your link.</div>
+                </div>
+            </section>
+
+            <!-- BLOCK 1: HOW YOU EARN -->
+            <section class="cx-sec" id="cx-earn" aria-label="How to earn on FavMoney">
+                <div class="cx-sec-head">
+                    <span class="cx-eyebrow">How you earn</span>
+                    <h2>One link. Clear earnings.</h2>
+                    <p>Share your Direct Link and follow your views and earnings on your dashboard. Earnings from link views start when our ad partner is connected.</p>
+                </div>
+
+                <div class="cx-more">
+                    <div class="cx-more-card is-static m">
+                        <div class="cx-more-ic"><i class="fas fa-link"></i></div>
+                        <h4>Direct Link</h4>
+                        <p>Your own link, ready to copy and share.</p>
+                    </div>
+                    <div class="cx-more-card is-static">
+                        <div class="cx-more-ic"><i class="fas fa-globe"></i></div>
+                        <h4>Rates by country</h4>
+                        <p>Each country has its own rate per 1,000 valid views.</p>
+                    </div>
+                    <div class="cx-more-card is-static m">
+                        <div class="cx-more-ic"><i class="fas fa-chart-line"></i></div>
+                        <h4>Dashboard</h4>
+                        <p>See your balance, earnings and recent activity.</p>
+                    </div>
+                    <div class="cx-more-card is-static">
+                        <div class="cx-more-ic"><i class="fas fa-wallet"></i></div>
+                        <h4>Cashout</h4>
+                        <p>Withdraw in USDT (TRC20) or Solana.</p>
+                    </div>
+                </div>
+
+                <div class="cx-payout">
+                    <div class="cx-stat"><div class="k">$1 bonus</div><div class="l">Credited after sign up</div></div>
+                    <div class="cx-stat"><div class="k">$10 minimum</div><div class="l">To request a withdrawal</div></div>
+                    <div class="cx-stat"><div class="k">USDT (TRC20)</div><div class="l">1 USDT network fee</div></div>
+                    <div class="cx-stat"><div class="k">Solana</div><div class="l">No network fee</div></div>
+                </div>
+
+                <div style="text-align:center;margin-top:30px;">
+                    <a href="signup.html" class="cx-btn cx-btn-primary">Sign up and get $1 <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </section>
+
+            <!-- BLOCK 2: INVITE -->
+            <section class="cx-sec" aria-label="Invite friends">
+                <div class="cx-sec-head">
+                    <span class="cx-eyebrow">Invite friends</span>
+                    <h2>5% lifetime commission</h2>
+                    <p>Earn 5% of what your invited friends earn. It is paid on top, so their earnings are not reduced.</p>
+                </div>
+                <a href="signup.html" class="cx-btn cx-btn-ghost">Get your invite link <i class="fas fa-arrow-right"></i></a>
+            </section>
+
+            <!-- BLOCK 3: PROMOTION RULES -->
+            <section class="cx-sec" aria-label="Promotion rules">
+                <div class="cx-sec-head">
+                    <span class="cx-eyebrow">Promotion rules</span>
+                    <h2>Real visitors only</h2>
+                </div>
+                <div class="cx-more">
+                    <div class="cx-more-card m"><h4>Where to share</h4><p>Social media, blogs, forums and messaging groups.</p></div>
+                    <div class="cx-more-card"><h4>No bots</h4><p>No bots, auto-refresh, VPN or proxy farms.</p></div>
+                    <div class="cx-more-card m"><h4>Clean content</h4><p>No adult, illegal or misleading content.</p></div>
+                    <div class="cx-more-card"><h4>No self-clicking</h4><p>Your own clicks are not allowed.</p></div>
+                </div>
+            </section>
+
+            <!-- STEPS -->
+            <section class="cx-sec" aria-label="How FavMoney works">
+                <div class="cx-sec-head">
+                    <span class="cx-eyebrow">Three steps</span>
+                    <h2>From sign up to payout</h2>
+                </div>
+                <div class="cx-steps">
+                    <div class="cx-step" data-step="01">
+                        <div class="cx-ico g"><i class="fas fa-user-plus"></i></div>
+                        <h3>Sign up</h3>
+                        <p>Create your free account. $1 is credited after sign up.</p>
+                    </div>
+                    <div class="cx-step" data-step="02">
+                        <div class="cx-ico m"><i class="fas fa-coins"></i></div>
+                        <h3>Share your link</h3>
+                        <p>Post your Direct Link and invite friends.</p>
+                    </div>
+                    <div class="cx-step" data-step="03">
+                        <div class="cx-ico b"><i class="fas fa-wallet"></i></div>
+                        <h3>Cash out</h3>
+                        <p>Withdraw from $10 in USDT (TRC20) or Solana.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINAL CTA -->
+            <section class="cx-final" aria-label="Final call to action">
+                <h2>Your Direct Link is one sign up away.</h2>
+                <p>Join free. Your $1 bonus is credited after sign up.</p>
+                <a href="signup.html" class="cx-btn cx-btn-primary">Sign up and get $1 <i class="fas fa-arrow-right"></i></a>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+    /* Language switcher (demo stub) */
+    var url = window.location.href;
+    function langSelect(selectobj){
+        if(url.indexOf("?") > 0) {
+            url += '&lang='+selectobj;
+        } else {
+            url += '?lang='+selectobj;
+        }
+        window.location.replace(url);
+    }
+    </script>
+
+    <div class="clearfix"></div>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVWVH8H8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+</body>
+</html>
+

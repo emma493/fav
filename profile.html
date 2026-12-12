@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Profile · FavMoney</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="profile">
+  <div id="page-loader" role="status" aria-label="Loading"><div class="pl-ring"><img src="favicon.svg" alt=""></div></div>
+  <div id="topbar-mount"></div>
+  <div id="drawer-mount"></div>
+
+  <main class="page" id="main">
+    <section class="card profile-head">
+      <div class="avatar avatar--lg" id="p-initials" aria-hidden="true">–</div>
+      <div>
+        <h1 class="profile-name" id="p-name">—</h1>
+        <p class="stat__sub" id="p-email">—</p>
+        <p class="stat__sub">Member since <span id="p-joined">—</span></p>
+      </div>
+    </section>
+
+    <section class="grid grid--4" id="p-stats">
+      <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
+      <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
+    </section>
+
+    <section class="card list-links">
+      <a href="settings.html">Account settings <span>›</span></a>
+      <a href="cashout.html">Cashout <span>›</span></a>
+      <a href="cashout.html#history">Payout history <span>›</span></a>
+      <a href="#" data-logout class="danger">Logout <span>›</span></a>
+    </section>
+  </main>
+
+  <div id="bottomnav-mount"></div>
+
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
+  <script defer src="js/firebase.js"></script>
+  <script defer src="js/track.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/shell.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/profile.js"></script>
+</body>
+</html>

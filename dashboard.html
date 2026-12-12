@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard · FavMoney</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="dashboard">
+  <div id="page-loader" role="status" aria-label="Loading"><div class="pl-ring"><img src="favicon.svg" alt=""></div></div>
+  <div id="topbar-mount"></div>
+  <div id="drawer-mount"></div>
+
+  <main class="page" id="main">
+    <section class="card hero">
+      <div>
+        <p class="hello">Hi, <span id="first-name">there</span></p>
+        <p class="stat__label">Available balance</p>
+        <h1 class="hero__amount"><span data-bind="balance">0.00</span> <small>USD</small></h1>
+        <p class="stat__sub">Pending: <b data-bind="pending">0.00</b> USD</p>
+      </div>
+      <a class="btn btn--primary" href="cashout.html">Cash out</a>
+    </section>
+
+    <section class="grid grid--4" id="tiles">
+      <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
+      <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2 class="card__title">Earnings</h2>
+        <div class="seg" id="range">
+          <button data-days="7" class="is-on">7D</button>
+          <button data-days="30">30D</button>
+        </div>
+      </div>
+      <div id="chart" class="chart" role="img" aria-label="Earnings chart"><div class="skeleton sk-chart"></div></div>
+    </section>
+
+    <section class="grid grid--4" id="quick">
+      <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
+      <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">Top countries</h2>
+      <div class="table-wrap"><table class="table" id="countries"><tbody><tr><td><div class="skeleton sk-rows"></div></td></tr></tbody></table></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">Recent activity</h2>
+      <ul class="activity" id="activity"><li><div class="skeleton sk-rows" style="width:100%"></div></li></ul>
+    </section>
+  </main>
+
+  <div id="bottomnav-mount"></div>
+
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
+  <script defer src="js/firebase.js"></script>
+  <script defer src="js/track.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/shell.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/dashboard.js"></script>
+</body>
+</html>

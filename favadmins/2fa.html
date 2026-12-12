@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Two-factor login | FavMoney</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0B0E13">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="/css/admin-auth.css" rel="stylesheet">
+</head>
+<body data-page="2fa">
+<main class="wrap">
+    <div class="brand"><img src="/assets/logo.svg" alt="">FavMoney <small>Admin</small></div>
+    <section class="panel">
+        <h1 id="title">Two-factor login</h1>
+        <p class="sub" id="sub">Loading...</p>
+        <div id="setup" hidden>
+            <ol class="steps">
+                <li>Open <b>Google Authenticator</b> on your phone.</li>
+                <li>Tap <b>+</b>, then <b>Scan a QR code</b>.</li>
+                <li>Enter the 6-digit code it shows below.</li>
+            </ol>
+            <div class="qr"><img id="qr" alt="QR code for Google Authenticator" width="220" height="220"></div>
+            <div class="hint">Cannot scan? Choose <b>Enter a setup key</b> and type this key (time based):</div>
+            <div class="secret"><code id="secret"></code><button type="button" id="copy">Copy</button></div>
+        </div>
+        <form id="form" novalidate hidden>
+            <label for="code">6-digit code</label>
+            <input id="code" class="code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" required>
+            <p class="err" id="err" role="alert"></p>
+            <button class="btn" id="go" type="submit">Verify</button>
+        </form>
+        <p class="note" id="note" hidden></p>
+    </section>
+</main>
+<script src="/vendor/qrcode.js"></script>
+<script src="/js/admin-auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+:root {
+  /* Surfaces */
+  --bg:        #0a0d14;
+  --bg-elev:   #111621;
+  --card:      #151b28;
+  --card-2:    #1b2333;
+  --border:    #263046;
+
+  /* Text */
+  --text:      #e8ecf4;
+  --text-dim:  #9aa5bb;
+  --text-mute: #8591aa;   /* 4.97:1 on --card-2 (was #6b7691, 3.5:1) */
+
+  /* Brand */
+  --accent:     #f59e0b;
+  --accent-2:   #f97316;
+  --accent-glow: rgba(245, 158, 11, .35);
+
+  /* Status */
+  --success: #22c55e;
+  --danger:  #f87171;
+  --warn:    #eab308;
+  --info:    #38bdf8;
+
+  /* Shape + rhythm */
+  --radius-sm: 10px;
+  --radius:    16px;
+  --radius-lg: 22px;
+  --gap:       16px;
+
+  /* Layout sizes */
+  --topbar-h: 56px;
+  --bottomnav-h: 72px;
+  --drawer-w: 280px;
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

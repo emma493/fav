@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Page not found | FavMoney</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0B0E13">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" rel="stylesheet">
+    <!-- This page is served for ANY missing URL (even nested ones), so it is fully self-contained and uses absolute paths -->
+    <style>
+        :root{--ink:#0B0E13;--ink-2:#11161f;--gold:#F7A600;--gold-2:#FFC24D;--mint:#35D0BA;--txt:#E8ECF2;--mut:#93A0B2;--bd:rgba(255,255,255,.09)}
+        *,*::before,*::after{box-sizing:border-box}
+        html,body{height:100%}
+        body{margin:0;background:var(--ink);color:var(--txt);font:16px/1.55 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;position:relative}
+        a{color:inherit;text-decoration:none}
+
+        /* Glow backdrop + grid */
+        .bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+            background:
+              radial-gradient(600px 400px at 12% 8%,rgba(247,166,0,.16),transparent 70%),
+              radial-gradient(560px 420px at 88% 92%,rgba(53,208,186,.13),transparent 70%),
+              var(--ink)}
+        .bg::after{content:"";position:absolute;inset:0;
+            background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+            background-size:44px 44px;
+            -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+
+        /* Floating coins */
+        .coin{position:fixed;z-index:0;width:var(--s);height:var(--s);border-radius:50%;left:var(--x);top:-80px;opacity:.0;
+            background:radial-gradient(circle at 32% 28%,#FFE29A,var(--gold) 55%,#B87400);
+            box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),0 8px 24px -8px rgba(247,166,0,.6);
+            animation:fall var(--d) linear var(--delay) infinite}
+        .coin::after{content:"$";position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--s)*.5)/1 'Space Grotesk',sans-serif;color:rgba(26,18,0,.55)}
+        @keyframes fall{0%{transform:translateY(0) rotate(0) scaleX(1);opacity:0}8%{opacity:.5}50%{transform:translateY(55vh) rotate(180deg) scaleX(.35)}92%{opacity:.5}100%{transform:translateY(115vh) rotate(360deg) scaleX(1);opacity:0}}
+
+        /* Top bar (same look as site navbar) */
+        .nav{position:relative;z-index:2;background:var(--ink);border-bottom:1px solid rgba(247,166,0,.28);box-shadow:0 6px 26px rgba(0,0,0,.45)}
+        .nav-in{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .brand{display:inline-flex;align-items:center;gap:10px;font:700 1.15rem 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:#fff}
+        .brand img{height:34px;width:auto}
+        .nav-links{display:flex;align-items:center;gap:6px}
+        .nav-links a{color:#c7cfdb;font-weight:500;border-radius:9px;padding:.5rem .8rem;transition:background .15s,color .15s}
+        .nav-links a:hover{background:rgba(255,255,255,.07);color:#fff}
+        .nav-links .signup{background:linear-gradient(100deg,var(--gold-2),var(--gold));color:#1A1200;font-weight:700;border-radius:10px;box-shadow:0 8px 22px -8px rgba(247,166,0,.6)}
+        .nav-links .signup:hover{color:#1A1200;background:linear-gradient(100deg,var(--gold-2),var(--gold));transform:translateY(-1px)}
+        @media(max-width:520px){.nav-links .hide-sm{display:none}}
+
+        /* Content */
+        main{position:relative;z-index:1;flex:1;display:grid;place-items:center;padding:36px 18px}
+        .card{width:100%;max-width:620px;text-align:center;padding:44px 28px 30px;border-radius:22px;border:1px solid var(--bd);
+            background:linear-gradient(165deg,rgba(28,34,45,.82),rgba(16,20,28,.82));
+            -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+            box-shadow:0 30px 70px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02) inset;animation:rise .5s ease both}
+        @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+        .code{display:inline-flex;align-items:center;justify-content:center;gap:clamp(4px,1.5vw,12px);font:700 clamp(4.4rem,18vw,8rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0}
+        .code span{background:linear-gradient(100deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 30px rgba(247,166,0,.3))}
+        .code .zero{display:inline-block;width:.78em;height:.78em;border-radius:50%;background:radial-gradient(circle at 32% 28%,#FFE29A,var(--gold) 55%,#B87400);box-shadow:inset 0 0 0 .06em rgba(255,255,255,.2),0 14px 40px -10px rgba(247,166,0,.65);position:relative;animation:spin 4.5s ease-in-out infinite}
+        .code .zero::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-size:.5em;color:rgba(26,18,0,.6)}
+        @keyframes spin{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}
+
+        h1{font:700 clamp(1.5rem,4.4vw,2rem)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:18px 0 10px;color:#fff}
+        .lead{color:var(--mut);margin:0 auto 6px;max-width:44ch}
+        .path{display:inline-block;max-width:100%;margin:10px 0 0;padding:6px 12px;border-radius:9px;border:1px solid var(--bd);background:rgba(255,255,255,.04);color:#c7cfdb;font:.82rem ui-monospace,Menlo,Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+
+        .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0 8px}
+        .btn{position:relative;display:inline-flex;align-items:center;gap:10px;font:600 1rem 'Space Grotesk',sans-serif;padding:14px 24px;border-radius:13px;border:1px solid transparent;transition:.18s ease}
+        .btn:hover{transform:translateY(-2px)}
+        .btn-primary{color:#1A1200;background:linear-gradient(100deg,var(--gold-2),var(--gold));box-shadow:0 10px 30px -10px rgba(247,166,0,.55)}
+        .btn-ghost{color:var(--txt);background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
+        .btn-ghost:hover{background:rgba(255,255,255,.09)}
+
+        .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:26px 0 0;padding-top:24px;border-top:1px solid var(--bd)}
+        .links a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.03);color:#c7cfdb;font-size:.9rem;font-weight:500;transition:.18s ease}
+        .links a:hover{transform:translateY(-3px);border-color:rgba(247,166,0,.4);background:rgba(247,166,0,.07);color:#fff}
+        .links i{font-size:1.15rem;color:var(--mint)}
+        .links a:nth-child(2) i{color:var(--gold-2)}
+
+        footer{position:relative;z-index:1;text-align:center;color:var(--mut);font-size:.82rem;padding:0 16px 22px}
+        footer i{color:var(--mint);margin-right:6px}
+
+        :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
+        @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.coin{display:none}}
+    </style>
+</head>
+<body>
+    <div class="bg" aria-hidden="true"></div>
+    <i class="coin" style="--x:8%;--s:26px;--d:11s;--delay:0s" aria-hidden="true"></i>
+    <i class="coin" style="--x:24%;--s:18px;--d:14s;--delay:-6s" aria-hidden="true"></i>
+    <i class="coin" style="--x:46%;--s:30px;--d:12s;--delay:-3s" aria-hidden="true"></i>
+    <i class="coin" style="--x:67%;--s:20px;--d:15s;--delay:-9s" aria-hidden="true"></i>
+    <i class="coin" style="--x:83%;--s:28px;--d:10s;--delay:-5s" aria-hidden="true"></i>
+    <i class="coin" style="--x:94%;--s:16px;--d:13s;--delay:-1s" aria-hidden="true"></i>
+
+    <header class="nav">
+        <div class="nav-in">
+            <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">FavMoney</a>
+            <nav class="nav-links" aria-label="Main">
+                <a class="hide-sm" href="/login.html">Login</a>
+                <a class="signup" href="/signup.html"><i class="fas fa-gift"></i> Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="card">
+            <p class="code" aria-label="Error 404"><span>4</span><span class="zero" aria-hidden="true"></span><span>4</span></p>
+            <h1>This page took a coin flip and vanished</h1>
+            <p class="lead">The page you are looking for does not exist, was moved, or the link has a typo.</p>
+            <span class="path" id="path" hidden></span>
+
+            <div class="actions">
+                <a class="btn btn-primary" href="/dashboard.html"><i class="fas fa-th-large"></i>Go to Dashboard</a>
+                <a class="btn btn-ghost" href="/"><i class="fas fa-home"></i>Home page</a>
+            </div>
+
+            <nav class="links" aria-label="Quick links">
+                <a href="/ptp.html"><i class="fas fa-link"></i>Direct Link</a>
+                <a href="/invite.html"><i class="fas fa-user-plus"></i>Invite</a>
+                <a href="/cashout.html"><i class="fas fa-wallet"></i>Cash out</a>
+                <a href="/profile.html"><i class="fas fa-user"></i>Profile</a>
+            </nav>
+        </section>
+    </main>
+
+    <footer><i class="fas fa-shield-alt"></i>FavMoney &middot; Share your link and get paid</footer>
+
+    <script>
+        // Show the address that was not found (text only, never HTML)
+        (function () {
+            var el = document.getElementById('path');
+            if (!el || !location.pathname || location.pathname === '/') return;
+            el.textContent = location.pathname;
+            el.hidden = false;
+        })();
+    </script>
+</body>
+</html>
