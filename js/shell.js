@@ -53,11 +53,17 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
   }
 
+  // Keep the coin on screen long enough to finish drawing, even when the page is ready sooner.
+  // Counted from the start of navigation. Lower it for a quicker loader, raise it to show more of the animation.
+  const LOADER_MIN_MS = 1700;
   const hideLoader = () => {
     const l = document.getElementById("page-loader");
     if (!l) return;
-    l.classList.add("is-done");
-    setTimeout(() => l.remove(), 400);
+    const wait = Math.max(0, LOADER_MIN_MS - performance.now());
+    setTimeout(() => {
+      l.classList.add("is-done");
+      setTimeout(() => l.remove(), 400);
+    }, wait);
   };
 
   window.FMShell = { ready: inject().then(() => { markActive(); wireDrawer(); }).finally(hideLoader) };
