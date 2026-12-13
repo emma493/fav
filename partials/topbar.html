@@ -16,8 +16,18 @@
 
   <div class="topbar__right">
     <a class="balance-pill" href="cashout.html" title="Available balance">
-      <span data-bind="balance">0.00</span> USD
-    </a>
+  <span class="balance-pill__coin" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M14.8 9a2 2 0 0 0-1.8-1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/>
+      <path d="M12 6.5V8m0 8v1.5"/>
+    </svg>
+  </span>
+  <span class="balance-pill__amount">
+    <span class="balance-pill__num" data-bind="balance">0.00</span>
+    <span class="balance-pill__cur">USD</span>
+  </span>
+</a>
     <a class="avatar" href="profile.html" aria-label="Profile">
       <svg width="20" height="20"><use href="assets/icons.svg#user"/></svg>
     </a>
