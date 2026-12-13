@@ -2,7 +2,7 @@ import { verifyIdToken, firestore } from "./google.js";
 import { handleAdmin } from "./admin.js";
 import { handleHit, stat, parseUA, countryOf } from "./analytics.js";
 import { HttpError, fail, json, usd, dayOf, id, isCode, shortCode, linkPiece, body, NETWORKS, withdrawalRow } from "./lib.js";
-import { syncAdsterra, loadCpm, userCpm, userSeries, destinationOf, viewSlot, COMMISSION_RATE, USER_SHARE, LINKS } from "./adsterra.js";
+import { syncAdsterra, loadCpm, userCpm, userSeries, destinationOf, viewSlot, COMMISSION_RATE, LINKS } from "./adsterra.js";
 
 /* ---- Money rules (all money is stored in whole cents) ---- */
 const SIGNUP_BONUS = 100;          // $1.00
@@ -170,7 +170,6 @@ async function api(request, env, ctx, url) {
       const selected = user.link === "adult" ? "adult" : "mainstream";
       return json({
         url: view(selected).url, code: user.code, link: selected, cpm: view(selected).cpm,
-        share: USER_SHARE,
         links: { mainstream: view("mainstream"), adult: view("adult") },
         updatedAt: status?.ok ? status.at : null,
       });

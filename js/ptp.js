@@ -11,27 +11,28 @@ FM.run(async function () {
     },
     adult: {
       name: "Adult (18+)",
-      points: ["Ads may be adult-oriented", "Switch back to Mainstream anytime"],
-      warn: [0],
+      points: ["High Earnings", "Ads may be adult-oriented", "Switch back to Mainstream anytime"],
+      star: [0],
+      warn: [1],
     },
   };
-  const pct = Math.round((link.share || 0.6) * 100);
 
   /* ---- The two cards ---- */
   const cards = document.getElementById("link-cards");
   function drawCards() {
     cards.innerHTML = ["mainstream", "adult"].map((k) => {
-      const kind = KINDS[k], on = link.link === k, info = link.links[k];
+      const kind = KINDS[k], on = link.link === k;
       return `
         <article class="card link-opt ${on ? "is-selected" : ""}" data-kind="${k}">
           <div class="link-opt__head">
             <h3 class="link-opt__name">${kind.name}</h3>
-            ${on ? '<span class="pill pill--paid">Selected</span>' : ""}
+            ${on ? '<span class="pill pill--paid">Selected</span>' : (kind.badge ? `<span class="pill pill--hot">★ ${kind.badge}</span>` : "")}
           </div>
           <ul>
-            ${kind.points.map((t, i) => `<li class="${(kind.warn || []).includes(i) ? "warn" : ""}">${t}</li>`).join("")}
-            <li>You earn ${pct}% of the link's revenue</li>
-            <li>${info.cpm ? `Recent average: $${info.cpm.toFixed(2)} per 1,000 views` : "Average CPM appears after the first reports"}</li>
+            ${kind.points.map((t, i) => {
+              const cls = (kind.star || []).includes(i) ? "star" : (kind.warn || []).includes(i) ? "warn" : "";
+              return `<li class="${cls}">${t}</li>`;
+            }).join("")}
           </ul>
           <button class="btn ${on ? "" : "btn--primary"}" data-pick="${k}" ${on ? "disabled" : ""}>${on ? "Selected" : "Select " + kind.name}</button>
         </article>`;
@@ -114,7 +115,7 @@ FM.run(async function () {
     if (!isNaN(t)) {
       const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
       document.getElementById("freshness").textContent =
-        `You earn ${pct}% of what the link makes. Stats updated ${mins < 1 ? "just now" : mins + " min ago"}, following our ad partner's reports.`;
+        `Stats updated ${mins < 1 ? "just now" : mins + " min ago"}, following our ad partner's reports.`;
     }
   }
 });

@@ -99,6 +99,9 @@
 .link-opt li { padding: 6px 0 6px 22px; position: relative; font-size: 13px; color: var(--text-dim); }
 .link-opt li::before { content: "✓"; color: var(--success); position: absolute; left: 2px; }
 .link-opt li.warn::before { content: "!"; color: var(--warn); font-weight: 700; left: 6px; }
+.link-opt li.star { color: var(--accent); font-weight: 600; }
+.link-opt li.star::before { content: "★"; color: var(--accent); }
+.pill--hot { background: rgba(245,158,11,.14); color: var(--accent); }
 .link-opt .btn { width: 100%; }
 .pill--kind { margin-left: 6px; background: rgba(245,158,11,.14); color: var(--accent); text-transform: none; letter-spacing: 0; }
 
