@@ -89,20 +89,61 @@
 .danger-zone { border-color: rgba(248,113,113,.4); }
 .danger-zone .btn { color: var(--danger); border-color: rgba(248,113,113,.5); }
 
-/* PTP: link type cards */
+/* PTP: link type cards (mobile first: stacked, equal width) */
 .link-choice { margin-bottom: 4px; }
-.link-opt { display: flex; flex-direction: column; gap: 10px; text-align: left; cursor: default; }
-.link-opt.is-selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 18px var(--accent-glow); }
-.link-opt__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.link-opts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 700px) {
+  .link-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+}
+
+.link-opt {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center;
+  padding: 14px; min-height: 76px; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .15s ease, background .15s ease;
+}
+.link-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.link-opt.is-selected {
+  border-color: var(--accent);
+  background: rgba(245, 158, 11, .07);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.link-opt[aria-busy="true"] { opacity: .65; pointer-events: none; }
+
+.link-opt__head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 6px; }
 .link-opt__name { font-size: 16px; font-weight: 700; margin: 0; }
-.link-opt ul { list-style: none; margin: 0; padding: 0; flex: 1; }
-.link-opt li { padding: 6px 0 6px 22px; position: relative; font-size: 13px; color: var(--text-dim); }
-.link-opt li::before { content: "✓"; color: var(--success); position: absolute; left: 2px; }
-.link-opt li.warn::before { content: "!"; color: var(--warn); font-weight: 700; left: 6px; }
-.link-opt li.star { color: var(--accent); font-weight: 600; }
-.link-opt li.star::before { content: "★"; color: var(--accent); }
-.pill--hot { background: rgba(245,158,11,.14); color: var(--accent); }
-.link-opt .btn { width: 100%; }
+
+.link-opt__radio {
+  width: 24px; height: 24px; border-radius: 50%; border: 2px solid #3a4558;
+  display: grid; place-items: center; color: #1a1204; flex: none;
+}
+.link-opt__radio svg { width: 14px; height: 14px; opacity: 0; }
+.link-opt.is-selected .link-opt__radio { background: var(--accent); border-color: var(--accent); }
+.link-opt.is-selected .link-opt__radio svg { opacity: 1; }
+
+.link-opt ul { list-style: none; margin: 0; padding: 0; }
+.link-opt li { position: relative; padding: 3px 0 3px 22px; font-size: 13px; line-height: 1.45; color: var(--text-dim); }
+.link-opt li::before {
+  content: ""; position: absolute; left: 0; top: 5px; width: 14px; height: 14px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322c55e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-9'/%3E%3C/svg%3E");
+}
+.link-opt li.warn { color: var(--warn); }
+.link-opt li.warn::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eab308' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l10 18H2z'/%3E%3Cpath d='M12 10v4M12 17.5v.01'/%3E%3C/svg%3E");
+}
+
+.link-opt__meta {
+  grid-column: 1 / -1; margin: 10px 0 0; padding-top: 10px;
+  border-top: 1px solid var(--border); font-size: 12px; color: var(--text-mute);
+}
+.link-choice__note { margin: 10px 2px 0; font-size: 12px; color: var(--text-mute); }
+.link-opts .link-choice__note { grid-column: 1 / -1; }
+
+.pill--soft { background: rgba(245, 158, 11, .14); color: var(--accent); }
+.pill--hi   { background: var(--accent); color: #1a1204; }
+
+/* keep this rule unchanged */
 .pill--kind { margin-left: 6px; background: rgba(245,158,11,.14); color: var(--accent); text-transform: none; letter-spacing: 0; }
 
 /* Extra skeletons (Cashout, Settings) */

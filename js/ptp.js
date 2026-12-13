@@ -7,36 +7,42 @@ FM.run(async function () {
   const KINDS = {
     mainstream: {
       name: "Mainstream",
-      points: ["For all audiences, no age limit", "Safe to share on any platform or group", "Selected by default"],
+      badge: ["Default", "pill--soft"],
+      points: ["For all audiences, no age limit", "Safe to share on any platform or group"],
     },
     adult: {
       name: "Adult (18+)",
-      points: ["High Earnings", "Ads may be adult-oriented", "Switch back to Mainstream anytime"],
-      star: [0],
-      warn: [1],
+      badge: ["High earnings", "pill--hi"],
+      points: ["Ads may be adult-oriented"],
+      warn: [0],
     },
   };
 
+  const pct = Math.round((link.share || 0.6) * 100);
+
   /* ---- The two cards ---- */
   const cards = document.getElementById("link-cards");
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-9"/></svg>';
+
   function drawCards() {
     cards.innerHTML = ["mainstream", "adult"].map((k) => {
-      const kind = KINDS[k], on = link.link === k;
+      const kind = KINDS[k], on = link.link === k, info = link.links[k];
       return `
-        <article class="card link-opt ${on ? "is-selected" : ""}" data-kind="${k}">
-          <div class="link-opt__head">
-            <h3 class="link-opt__name">${kind.name}</h3>
-            ${on ? '<span class="pill pill--paid">Selected</span>' : (kind.badge ? `<span class="pill pill--hot">★ ${kind.badge}</span>` : "")}
+        <article class="card link-opt ${on ? "is-selected" : ""}" role="radio" tabindex="0"
+                 aria-checked="${on}" data-pick="${k}">
+          <div class="link-opt__body">
+            <div class="link-opt__head">
+              <h3 class="link-opt__name">${kind.name}</h3>
+              <span class="pill ${kind.badge[1]}">${kind.badge[0]}</span>
+            </div>
+            <ul>
+              ${kind.points.map((t, i) => `<li class="${(kind.warn || []).includes(i) ? "warn" : ""}">${t}</li>`).join("")}
+            </ul>
           </div>
-          <ul>
-            ${kind.points.map((t, i) => {
-              const cls = (kind.star || []).includes(i) ? "star" : (kind.warn || []).includes(i) ? "warn" : "";
-              return `<li class="${cls}">${t}</li>`;
-            }).join("")}
-          </ul>
-          <button class="btn ${on ? "" : "btn--primary"}" data-pick="${k}" ${on ? "disabled" : ""}>${on ? "Selected" : "Select " + kind.name}</button>
+          <span class="link-opt__radio" aria-hidden="true">${CHECK}</span>
+          <p class="link-opt__meta">You earn ${pct}% of the link's revenue · ${info.cpm ? `Recent average: $${info.cpm.toFixed(2)} per 1,000 views` : "Average CPM appears after the first reports"}</p>
         </article>`;
-    }).join("");
+    }).join("") + '<p class="link-choice__note">You can switch back to Mainstream anytime.</p>';
   }
 
   /* ---- The link box, share buttons and QR follow the selected card ---- */
@@ -74,20 +80,31 @@ FM.run(async function () {
   }
 
   /* ---- Picking a card ---- */
-  cards.addEventListener("click", async (e) => {
-    const btn = e.target.closest("[data-pick]");
-    if (!btn) return;
-    const kind = btn.dataset.pick;
-    btn.disabled = true;
+  async function pick(card) {
+    const kind = card.dataset.pick;
+    if (!kind || kind === link.link || card.getAttribute("aria-busy") === "true") return;
+    card.setAttribute("aria-busy", "true");
     try {
       await FM.api.setLinkType({ link: kind });
       link.link = kind;
       drawCards(); drawLink();
       FM.toast(kind === "adult" ? "Adult link selected" : "Mainstream link selected", "success");
     } catch (err) {
-      btn.disabled = false;
-      throw err;
+      card.removeAttribute("aria-busy");
+      throw err;   // js/data.js shows the error toast
     }
+  }
+
+  cards.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-pick]");
+    if (card) pick(card);
+  });
+  cards.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest("[data-pick]");
+    if (!card) return;
+    e.preventDefault();
+    pick(card);
   });
 
   drawCards();
