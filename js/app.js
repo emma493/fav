@@ -86,11 +86,15 @@ const CASHOUT = {
 
 /* Run a page's init. If anything throws, show a toast and a Retry card
    instead of leaving a blank page. */
-FM.run = async function (init) {
+FM.run = async function (init, attempt = 0) {
   document.getElementById("load-error")?.remove();
   try { await init(); }
   catch (e) {
     console.error(e);
+    if (attempt < 2) {                       // two silent retries before showing the card
+      await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+      return FM.run(init, attempt + 1);
+    }
     FM.toast("Something went wrong", "danger");
     const box = document.createElement("section");
     box.id = "load-error"; box.className = "card empty";

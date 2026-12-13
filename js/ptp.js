@@ -95,17 +95,17 @@ FM.run(async function () {
     }
   }
 
-  cards.addEventListener("click", (e) => {
+  cards.onclick = (e) => {
     const card = e.target.closest("[data-pick]");
     if (card) pick(card);
-  });
-  cards.addEventListener("keydown", (e) => {
+  };
+  cards.onkeydown = (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
     const card = e.target.closest("[data-pick]");
     if (!card) return;
     e.preventDefault();
     pick(card);
-  });
+  };
 
   drawCards();
   drawLink();
@@ -127,12 +127,13 @@ FM.run(async function () {
     : `<tbody><tr><td><div class="empty">CPM rates will appear here.</div></td></tr></tbody>`;
 
   // Show how fresh Adsterra's numbers are (we follow their reports)
-  if (link.updatedAt) {
+  const fresh = document.getElementById("freshness");
+  if (fresh && link.updatedAt) {
     const t = new Date(link.updatedAt);
     if (!isNaN(t)) {
       const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
-      document.getElementById("freshness").textContent =
-        `Stats updated ${mins < 1 ? "just now" : mins + " min ago"}, following our ad partner's reports.`;
+      fresh.textContent =
+        `You earn ${pct}% of what the link makes. Stats updated ${mins < 1 ? "just now" : mins + " min ago"}, following our ad partner's reports.`;
     }
   }
 });
