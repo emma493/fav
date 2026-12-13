@@ -18,7 +18,8 @@ FM.run(async function () {
     },
   };
 
-  const pct = Math.round((link.share || 0.6) * 100);
+
+  // Do not show revenue share or CPM text on the cards (private).
 
   /* ---- The two cards ---- */
   const cards = document.getElementById("link-cards");
@@ -26,7 +27,7 @@ FM.run(async function () {
 
   function drawCards() {
     cards.innerHTML = ["mainstream", "adult"].map((k) => {
-      const kind = KINDS[k], on = link.link === k, info = link.links[k];
+      const kind = KINDS[k], on = link.link === k;
       return `
         <article class="card link-opt ${on ? "is-selected" : ""}" role="radio" tabindex="0"
                  aria-checked="${on}" data-pick="${k}">
@@ -40,7 +41,6 @@ FM.run(async function () {
             </ul>
           </div>
           <span class="link-opt__radio" aria-hidden="true">${CHECK}</span>
-          <p class="link-opt__meta">You earn ${pct}% of the link's revenue · ${info.cpm ? `Recent average: $${info.cpm.toFixed(2)} per 1,000 views` : "Average CPM appears after the first reports"}</p>
         </article>`;
     }).join("") + '<p class="link-choice__note">You can switch back to Mainstream anytime.</p>';
   }
@@ -133,7 +133,7 @@ FM.run(async function () {
     if (!isNaN(t)) {
       const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
       fresh.textContent =
-        `You earn ${pct}% of what the link makes. Stats updated ${mins < 1 ? "just now" : mins + " min ago"}, following our ad partner's reports.`;
+        `Stats updated ${mins < 1 ? "just now" : mins + " min ago"}.`;
     }
   }
 });

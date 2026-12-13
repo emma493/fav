@@ -1,5 +1,5 @@
 // Network-first: users always get fresh pages after a deploy; the cache is only the offline fallback.
-const CACHE = "favmoney-v15"; // bump on every structural change
+const CACHE = "favmoney-v16"; // bump on every structural change
 const ASSETS = [
   "dashboard.html", "ptp.html", "invite.html", "cashout.html", "profile.html", "settings.html",
   "css/base.css", "css/layout.css", "css/components.css", "css/pages.css",
