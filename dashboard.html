@@ -6,6 +6,11 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Dashboard · FavMoney</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0B0E13">
+  <link rel="apple-touch-icon" href="/icons/coin-180.png">
+  <meta name="apple-mobile-web-app-title" content="FavMoney">
+  <script src="/js/install.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
@@ -224,7 +229,7 @@
     </section>
 
     <section class="card">
-      <h2 class="card__title">Top countries</h2>
+      <h2 class="card__title card__title--live">Top countries <span class="live"><i class="live__dot"></i>Live · updates every minute</span></h2>
       <div class="table-wrap"><table class="table" id="countries"><tbody><tr><td><div class="skeleton sk-rows"></div></td></tr></tbody></table></div>
     </section>
 

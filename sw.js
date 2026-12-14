@@ -1,5 +1,5 @@
 // Network-first: users always get fresh pages after a deploy; the cache is only the offline fallback.
-const CACHE = "favmoney-v16"; // bump on every structural change
+const CACHE = "favmoney-v18"; // bump on every structural change
 const ASSETS = [
   "dashboard.html", "ptp.html", "invite.html", "cashout.html", "profile.html", "settings.html",
   "css/base.css", "css/layout.css", "css/components.css", "css/pages.css",
@@ -8,6 +8,7 @@ const ASSETS = [
   "partials/topbar.html", "partials/bottom-nav.html", "partials/drawer.html",
   "assets/logo.svg", "assets/icons.svg", "assets/loader-coin.svg",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "favicon.svg",
+  "js/install.js", "icons/coin-192.png", "icons/coin-512.png",
 ];
 
 self.addEventListener("install", (e) => {

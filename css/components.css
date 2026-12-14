@@ -153,6 +153,14 @@ table.table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .empty { text-align: center; padding: 20px 8px; color: var(--text-dim); }
 .empty .btn { margin-top: 12px; }
 
+/* Install App */
+.drawer__list button[data-install] { padding: 12px 14px; border: 0; border-radius: 12px; background: none; color: var(--accent); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.drawer__list button[data-install]:hover { background: var(--card-2); }
+.is-installed [data-install], .is-installed .install-card { display: none; }
+.install-card { position: fixed; left: 12px; right: 12px; bottom: calc(var(--bottomnav-h) + 12px + env(safe-area-inset-bottom, 0px)); z-index: 55; max-width: 440px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+.install-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.install-card__text span { color: var(--text-dim); font-size: 13px; }
+.install-card__close { border: 0; background: none; color: var(--text-mute); font-size: 20px; cursor: pointer; }
 /* Full-page loader: animated gold coin (drawn by assets/loader-coin.svg) */
 #page-loader {
   position: fixed; inset: 0; z-index: 9999;
