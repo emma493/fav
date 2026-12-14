@@ -19,7 +19,7 @@
 .bottom-nav {
   position: fixed; inset: auto 0 0 0; z-index: 50;
   height: var(--bottomnav-h);
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(6, 1fr);
   background: var(--bg-elev);
   border-top: 1px solid var(--border);
   padding-bottom: env(safe-area-inset-bottom);

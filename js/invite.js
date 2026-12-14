@@ -10,14 +10,20 @@ FM.run(async function () {
 
   const u = encodeURIComponent(link);
   const t = encodeURIComponent("Earn money by sharing a link on FavMoney");
+  const icons = {
+    Telegram: "fa-brands fa-telegram",
+    WhatsApp: "fa-brands fa-whatsapp",
+    X: "fa-brands fa-x-twitter",
+  };
   document.getElementById("invite-share").innerHTML = [
     ["Telegram", `https://t.me/share/url?url=${u}&text=${t}`],
     ["WhatsApp", `https://wa.me/?text=${t}%20${u}`],
     ["X",        `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
-  ].map(([n, h]) => `<a class="btn" target="_blank" rel="noopener" href="${h}">${n}</a>`).join("");
+  ].map(([n, h]) => `<a class="btn" target="_blank" rel="noopener" href="${h}"><i class="${icons[n]}" aria-hidden="true"></i>${n}</a>`).join("");
   if (navigator.share) {
     const b = document.createElement("button");
-    b.className = "btn"; b.textContent = "Share…";
+    b.className = "btn"; b.type = "button";
+    b.innerHTML = '<i class="fa-solid fa-share-nodes" aria-hidden="true"></i>Share…';
     b.onclick = () => navigator.share({ title: "FavMoney", url: link }).catch(() => {});
     document.getElementById("invite-share").prepend(b);
   }

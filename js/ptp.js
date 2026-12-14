@@ -64,11 +64,18 @@ FM.run(async function () {
       ["X",        `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
       ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${u}`],
     ];
+    const icons = {
+      Telegram: "fa-brands fa-telegram",
+      WhatsApp: "fa-brands fa-whatsapp",
+      X: "fa-brands fa-x-twitter",
+      Facebook: "fa-brands fa-facebook",
+    };
     row.innerHTML = targets.map(([n, h]) =>
-      `<a class="btn" target="_blank" rel="noopener" href="${h}">${n}</a>`).join("");
+      `<a class="btn" target="_blank" rel="noopener" href="${h}"><i class="${icons[n]}" aria-hidden="true"></i>${n}</a>`).join("");
     if (navigator.share) {
       const b = document.createElement("button");
-      b.className = "btn"; b.textContent = "Share…";
+      b.className = "btn"; b.type = "button";
+      b.innerHTML = '<i class="fa-solid fa-share-nodes" aria-hidden="true"></i>Share…';
       b.onclick = () => navigator.share({ title: "FavMoney", url: currentUrl }).catch(() => {});
       row.prepend(b);
     }
