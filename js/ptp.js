@@ -121,11 +121,6 @@ FM.run(async function () {
     ["Countries",         countries.length],
   ].map(([l, v]) => `<div class="card stat"><span class="stat__label">${l}</span><span class="stat__value">${v}</span></div>`).join("");
 
-  document.getElementById("cpm-table").innerHTML = countries.length ? `
-    <thead><tr><th>Country</th><th class="num">Your CPM (per 1,000)</th></tr></thead>
-    <tbody>${countries.map(c => `<tr><td>${FM.esc(c.name)}</td><td class="num">$${c.cpm.toFixed(2)}</td></tr>`).join("")}</tbody>`
-    : `<tbody><tr><td><div class="empty">CPM rates will appear here.</div></td></tr></tbody>`;
-
   // Show how fresh Adsterra's numbers are (we follow their reports)
   const fresh = document.getElementById("freshness");
   if (fresh && link.updatedAt) {

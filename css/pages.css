@@ -142,6 +142,14 @@
 /* keep this rule unchanged */
 .pill--kind { margin-left: 6px; background: rgba(245,158,11,.14); color: var(--accent); text-transform: none; letter-spacing: 0; }
 
+/* Dashboard: Top countries (Est. colour and the Live label) */
+.card__title--live { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #9fe3b8; }
+.live__dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: live-pulse 2s ease-in-out infinite; }
+@keyframes live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .live__dot { animation: none; } }
+.table td.est { color: #f5c46b; font-weight: 500; }
+
 /* Extra skeletons (Cashout, Settings) */
 .sk-inline { display: inline-block; width: 90px; height: .8em; vertical-align: middle; }
 .sk-line   { height: 18px; margin: 10px 0; }

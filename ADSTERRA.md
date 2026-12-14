@@ -11,7 +11,7 @@ Users get two links on the PTP page. Mainstream is selected by default; Adult si
 Links people already shared keep sending visitors where they were created for.
 
 ## View limit
-Each visitor IP counts at most **2 times per 24 hours** for one user (both link types share the limit).
+Each visitor IP counts at most **once per 24 hours** for one user (both link types share the limit).
 Visits after that are still sent on, but **without** the user's tag, so Adsterra's revenue for them is not credited to that user.
 Visitors who share one IP (some mobile networks) share the limit. Raw IPs are never stored, only a keyed hash.
 The limit decides who is credited; it does not change what Adsterra itself counts or pays.
@@ -57,3 +57,10 @@ Faster: change `*/5` to `*/2`. It costs more Firestore reads, roughly in proport
 
 ## Codes
 New users get a 4-character code (letters without vowels, plus digits 2-9), so a code can never spell a word. About 450,000 are possible; if a code is taken a new one is drawn, and after 8 misses a 5-character code is used. Older 8-character codes keep working. Users made before this change get their `EXT` the first time they open the PTP page.
+
+## Per-country earnings (dashboard "Top countries")
+- Each sync run also asks Adsterra for rows grouped by user code AND country, and checks that the rows add up to the day's total impressions. Adsterra has no paging, so a short answer is otherwise invisible.
+- If the answer is short, the Worker asks again one country at a time (Adsterra's `country` filter). If that is still short, `GET /api/admin/adsterra` shows a text in `warnings`. An empty `warnings` means every check passed.
+- The user's real earnings for the day (`earnedMicro`) are shared out over the countries by impressions x CPM, so the country amounts always add up to what was credited. Stored in `adstats/{code}_{date}_{link}` as `countries: { GH: { i: impressions, m: micro-dollars } }`.
+- A day whose split is missing (older than 7 days, or not computable yet) is shown under "Unknown" until the next run fixes it. The hourly sweep fills in the last 7 days.
+- `GET /api/stats/countries` returns `{ code, name, views, est }`. No CPM per country is sent to the browser.

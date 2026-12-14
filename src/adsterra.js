@@ -22,7 +22,7 @@ export const placementOf = (env, link) => (link === "adult" ? env.ADSTERRA_PLACE
 export const destinationOf = (env, link) => (link === "adult" ? env.LINK_ADULT : env.LINK_MAINSTREAM);
 
 /* ---- Visit limit: a visitor IP counts at most VIEW_LIMIT times per link owner in any 24 hours ---- */
-export const VIEW_LIMIT = 2;
+export const VIEW_LIMIT = 1;
 export const VIEW_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 // docs = what we read for this visit: the code's owner document and the visitor's two marker slots.
@@ -36,11 +36,12 @@ export function viewSlot(docs, code, now = Date.now()) {
 }
 
 /* ---- Adsterra Publisher API ---- */
-async function pull(env, link, start, finish, groupBy) {
+async function pull(env, link, start, finish, groupBy, extra = {}) {
   const q = new URLSearchParams({
     domain: env.ADSTERRA_DOMAIN, placement: placementOf(env, link), start_date: start, finish_date: finish,
   });
   for (const g of groupBy) q.append("group_by[]", g);
+  for (const [k, v] of Object.entries(extra)) q.append(k, v);      // for example { country: "GH" }
   const res = await fetch(`${API}?${q}`, { headers: { "X-API-Key": env.ADSTERRA_API_KEY, Accept: "application/json" } });
   if (!res.ok) throw new Error(`Adsterra ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const data = await res.json();
@@ -54,7 +55,82 @@ async function pull(env, link, start, finish, groupBy) {
 const days = (n) => Array.from({ length: n }, (_, i) => dayOf(new Date(Date.now() - i * 864e5)));
 const chunks = (list, n) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, (i + 1) * n));
 
-// Country names -> 2-letter codes (in case Adsterra sends names instead of codes)
+/* ---- Completeness check and per-country split ----
+   Adsterra has no paging, so a long answer could be cut short with no sign. The day's total row is our check:
+   the rows we receive must add up to it. A small allowance covers two requests made a moment apart. */
+const MAX_COUNTRY_CALLS = 80;
+const imps = (items) => items.reduce((a, r) => a + (Math.round(Number(r.impression)) || 0), 0);
+const addsUp = (items, expected) => imps(items) >= expected - Math.max(2, Math.ceil(expected * 0.01));
+
+// Splits `total` (whole micro-dollars) over `weights` so the parts add up EXACTLY to `total` (largest remainder)
+export function allocate(total, weights) {
+  const sum = weights.reduce((a, w) => a + w, 0);
+  if (!(total > 0) || !(sum > 0)) return weights.map(() => 0);
+  const raw = weights.map((w) => (total * w) / sum);
+  const parts = raw.map(Math.floor);
+  let left = total - parts.reduce((a, p) => a + p, 0);
+  raw.map((r, i) => [r - parts[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1])
+    .forEach(([, i]) => { if (left > 0) { parts[i]++; left--; } });
+  return parts;
+}
+
+// One user's day split by country: { GH: { i: impressions, m: micro-dollars earned } }.
+// Returns undefined when the country rows do not add up to the user's own impressions, so a wrong split is never
+// stored (the next run tries again). The money is the user's real earnedMicro, shared out by impressions x CPM.
+export function splitCountries(impressions, earnedMicro, list) {
+  if (!list || !list.length) return undefined;
+  const imp = list.map((x) => Math.round(Number(x.impression)) || 0);
+  if (imp.reduce((a, n) => a + n, 0) !== impressions) return undefined;
+  let weights = list.map((x, i) => imp[i] * (Number(x.cpm) || 0));
+  if (!weights.some((w) => w > 0)) weights = imp;
+  const micro = allocate(earnedMicro, weights);
+  const out = {};
+  list.forEach((x, i) => {
+    const c = countryCode(x.country);
+    out[c] = out[c] || { i: 0, m: 0 };
+    out[c].i += imp[i];
+    out[c].m += micro[i];
+  });
+  return out;
+}
+
+// Order does not matter (Firestore returns map fields in its own order)
+const sameCountries = (a, b) => {
+  const ka = Object.keys(a || {}).sort(), kb = Object.keys(b || {}).sort();
+  return ka.length === kb.length && ka.every((k, i) => k === kb[i] && a[k].i === b[k].i && a[k].m === b[k].m);
+};
+
+// All rows of (user code, country) for one link and one day. Normally ONE request. If the answer does not add up to
+// the day total, ask again one country at a time (Adsterra's `country` filter) so no single answer is long.
+async function pullUserCountry(env, link, date, expected, warn) {
+  const first = await pull(env, link, date, date, ["placement_sub_id", "country"]);
+  if (addsUp(first.items, expected)) return first.items;
+  const list = await pull(env, link, date, date, ["country"]);
+  const codes = [...new Set(list.items.map((r) => r.country).filter((c) => typeof c === "string" && c))].slice(0, MAX_COUNTRY_CALLS);
+  const rows = [];
+  for (const part of chunks(codes, 5)) {
+    const got = await Promise.all(part.map((c) => pull(env, link, date, date, ["placement_sub_id", "country"], { country: c })));
+    for (const g of got) rows.push(...g.items);
+  }
+  if (addsUp(rows, expected)) { warn(`${link} ${date}: first answer short (${imps(first.items)} of ${expected}), fixed by asking per country`); return rows; }
+  warn(`${link} ${date}: still short after asking per country (${imps(rows)} of ${expected})`);
+  return imps(rows) > imps(first.items) ? rows : first.items;
+}
+
+// Builds the per-user rows of a day from (user code, country) rows, in the same shape as the normal per-user rows
+function dayFromCountryRows(items, date, link) {
+  const by = new Map();
+  for (const x of items) {
+    const imp = Math.round(Number(x.impression)) || 0;
+    if (!isCode(x.placement_sub_id) || imp <= 0) continue;
+    const a = by.get(x.placement_sub_id) || { code: x.placement_sub_id, date, link, impressions: 0, clicks: 0, gross: 0 };
+    a.impressions += imp;
+    a.clicks += Math.round(Number(x.clicks) || 0);
+    a.gross += imp * (Number(x.cpm) || 0) / 1000;
+    by.set(x.placement_sub_id, a);
+  }
+  return [...by.values()].map((a) => ({ ...a, cpm: a.impressions ? +(a.gross / a.impressions * 1000).toFixed(3) : 0 }));
+}
 let nameToCode;
 function countryCode(v) {
   if (typeof v !== "string") return "ZZ";
@@ -86,13 +162,15 @@ export async function syncAdsterra(env, db, { sweep = false } = {}) {
   if (!env.ADSTERRA_API_KEY) return { skipped: "ADSTERRA_API_KEY is not set" };
   if (!(await takeLock(db))) return { skipped: "another run is in progress" };
 
-  const status = { at: new Date(), ok: false, rows: 0, credited: 0 };
+  const status = { at: new Date(), ok: false, rows: 0, credited: 0, warnings: "" };
+  // Kept as ONE text (the database helper does not store lists). Shown by GET /api/admin/adsterra
+  const warn = (msg) => { console.error("Adsterra check:", msg); if (status.warnings.length < 900) status.warnings += (status.warnings ? " | " : "") + msg; };
   try {
     const now = new Date();
     const range = sweep ? days(7) : now.getUTCHours() < 2 ? days(2) : days(1);
 
-    // 1. Pull Adsterra: per-user rows and the day total (used as a safety cap)
-    const rows = [];                                    // { code, date, link, impressions, clicks, cpm, earnedMicro }
+    // 1. Pull Adsterra: per-user rows, per-user-per-country rows and the day total (safety cap and completeness check)
+    const rows = [];                                    // { code, date, link, impressions, clicks, cpm, earnedMicro, countries }
     for (const link of LINKS) {
       for (const date of range) {
         const [bySub, total] = await Promise.all([
@@ -100,19 +178,41 @@ export async function syncAdsterra(env, db, { sweep = false } = {}) {
           pull(env, link, date, date, ["date"]),
         ]);
         if (bySub.updatedAt) status.adsterraUpdatedAt = bySub.updatedAt;
-        const day = bySub.items
+        const expected = Math.round(Number(total.items[0]?.impression) || 0);          // what Adsterra says the day had
+        const byCountry = expected ? await pullUserCountry(env, link, date, expected, warn) : [];
+
+        let day = bySub.items
           .filter((r) => isCode(r.placement_sub_id) && Number(r.impression) > 0)
           .map((r) => {
             const impressions = Math.round(Number(r.impression));
             const cpm = Number(r.cpm) || 0;
             return { code: r.placement_sub_id, date, link, impressions, clicks: Math.round(Number(r.clicks) || 0), cpm, gross: impressions * cpm / 1000 };
           });
+        if (!addsUp(bySub.items, expected)) {
+          // The per-user answer was cut short. Rebuild the day from the per-country rows when those are complete.
+          if (addsUp(byCountry, expected)) {
+            day = dayFromCountryRows(byCountry, date, link);
+            warn(`${link} ${date}: per-user rows were short (${imps(bySub.items)} of ${expected}), rebuilt from per-country rows`);
+          } else {
+            warn(`${link} ${date}: per-user rows ${imps(bySub.items)} of ${expected} impressions, some users may be missing`);
+          }
+        }
         // Never credit more than Adsterra says it paid for the day (small allowance for its rounding)
         const sum = day.reduce((a, r) => a + r.gross, 0);
         const paid = Number(total.items[0]?.revenue) || 0;
         const cap = paid * 1.01 + 0.002;
         const scale = sum > cap && sum > 0 ? cap / sum : 1;
-        for (const r of day) rows.push({ ...r, earnedMicro: Math.round(r.gross * scale * USER_SHARE * MICRO) });
+
+        const byCode = new Map();                       // user code -> its (country) rows
+        for (const x of byCountry) {
+          if (!isCode(x.placement_sub_id)) continue;
+          if (!byCode.has(x.placement_sub_id)) byCode.set(x.placement_sub_id, []);
+          byCode.get(x.placement_sub_id).push(x);
+        }
+        for (const r of day) {
+          const earnedMicro = Math.round(r.gross * scale * USER_SHARE * MICRO);
+          rows.push({ ...r, earnedMicro, countries: splitCountries(r.impressions, earnedMicro, byCode.get(r.code)) });
+        }
       }
     }
     status.rows = rows.length;
@@ -125,7 +225,7 @@ export async function syncAdsterra(env, db, { sweep = false } = {}) {
     }
     const changed = rows.filter((r) => {
       const p = prev.get(key(r));
-      return !p || p.earnedMicro !== r.earnedMicro || p.impressions !== r.impressions;
+      return !p || p.earnedMicro !== r.earnedMicro || p.impressions !== r.impressions || !sameCountries(p.countries, r.countries);
     });
 
     // 3. Find the owner of each code
@@ -180,6 +280,7 @@ export async function syncAdsterra(env, db, { sweep = false } = {}) {
       const writes = list.map((r) => db.set(key(r), {
         uid, code: r.code, date: r.date, link: r.link, impressions: r.impressions, clicks: r.clicks,
         cpm: r.cpm, earnedMicro: r.earnedMicro, updatedAt: now,
+        ...(r.countries ? { countries: r.countries } : {}),
       }));
       writes.push(db.inc("users/" + uid, { adCarryMicro: carry, commCarryMicro: commCarry },
         { ...(cents ? { balanceCents: cents, totalEarnedCents: cents } : {}), ...(commCents ? { commissionPaidCents: commCents } : {}) },

@@ -40,12 +40,15 @@ FM.run(async function () {
   const usd = (n) => "$" + FM.fmt.usd(n);
 
   // 2. Stat tiles
-  document.getElementById("tiles").innerHTML = [
-    ["Today",        usd(sum(series.slice(-1)))],
-    ["Yesterday",    usd(sum(series.slice(-2, -1)))],
-    ["Last 7 days",  usd(sum(series.slice(-7)))],
-    ["Last 30 days", usd(sum(series))],
-  ].map(([l, v]) => tile(l, v)).join("");
+  const drawTiles = (series) => {
+    document.getElementById("tiles").innerHTML = [
+      ["Today",        usd(sum(series.slice(-1)))],
+      ["Yesterday",    usd(sum(series.slice(-2, -1)))],
+      ["Last 7 days",  usd(sum(series.slice(-7)))],
+      ["Last 30 days", usd(sum(series))],
+    ].map(([l, v]) => tile(l, v)).join("");
+  };
+  drawTiles(series);
 
   // 3. Chart (or empty state for a user with no data)
   const chartEl = document.getElementById("chart");
@@ -69,22 +72,39 @@ FM.run(async function () {
 
   // 4. Quick stats
   const inviteEarned = refs.list.reduce((a, r) => a + r.earnedYou, 0);
-  const views30 = sum(series, "views");
-  document.getElementById("quick").innerHTML = [
-    ["Valid views (30d)", FM.fmt.int(views30)],
-    ["Avg CPM",           usd(views30 ? sum(series) / views30 * 1000 : link.cpm)],
-    ["Invite earnings",   usd(inviteEarned)],
-    ["Total withdrawn",   usd(user.totalWithdrawn)],
-  ].map(([l, v]) => tile(l, v)).join("");
+  const drawQuick = (series) => {
+    const views30 = sum(series, "views");
+    document.getElementById("quick").innerHTML = [
+      ["Valid views (30d)", FM.fmt.int(views30)],
+      ["Avg CPM",           usd(views30 ? sum(series) / views30 * 1000 : link.cpm)],
+      ["Invite earnings",   usd(inviteEarned)],
+      ["Total withdrawn",   usd(user.totalWithdrawn)],
+    ].map(([l, v]) => tile(l, v)).join("");
+  };
+  drawQuick(series);
 
-  // 5. Top countries
-  document.getElementById("countries").innerHTML = countries.length ? `
-    <thead><tr><th>Country</th><th class="num">Views</th><th class="num">CPM</th><th class="num">Est.</th></tr></thead>
-    <tbody>${countries.map(c => `
-      <tr><td>${FM.esc(c.name)}</td><td class="num">${FM.fmt.int(c.views)}</td>
-          <td class="num">$${c.cpm.toFixed(2)}</td>
-          <td class="num">$${FM.fmt.usd(c.views * c.cpm / 1000)}</td></tr>`).join("")}</tbody>`
-    : `<tbody><tr><td><div class="empty">No traffic yet.</div></td></tr></tbody>`;
+  // 5. Top countries: real earnings from Adsterra's reports. Refreshes by itself every minute.
+  const estText = (n) => n >= 0.01 ? "$" + n.toFixed(2) : n >= 0.0001 ? "$" + n.toFixed(4) : n > 0 ? "<$0.0001" : "$0.00";
+  const drawCountries = (list) => {
+    document.getElementById("countries").innerHTML = list.length ? `
+      <thead><tr><th>Country</th><th class="num">Views</th><th class="num">Est.</th></tr></thead>
+      <tbody>${list.map(c => `
+        <tr><td>${FM.esc(c.name)}</td><td class="num">${FM.fmt.int(c.views)}</td>
+            <td class="num est">${estText(c.est)}</td></tr>`).join("")}</tbody>`
+      : `<tbody><tr><td><div class="empty">No traffic yet.</div></td></tr></tbody>`;
+  };
+  drawCountries(countries);
+
+  // Live refresh: only while the tab is visible, only one timer even if FM.run retries
+  if (!window.__dashTimer) {
+    window.__dashTimer = setInterval(async () => {
+      if (document.hidden) return;
+      try {
+        const [c, s] = await Promise.all([FM.api.getCountries(), FM.api.getSeries(30)]);
+        drawCountries(c); drawTiles(s); drawQuick(s);
+      } catch { /* try again next minute */ }
+    }, 60000);
+  }
 
   // 6. Recent activity
   document.getElementById("activity").innerHTML = activity.length ? activity.map(a => `

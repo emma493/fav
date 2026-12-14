@@ -78,7 +78,7 @@ async function dailyStats(db, uid, days) {
    EXT is a short random string that belongs to one user, so the path never says what the link is:
    people post the raw link, so it must read well. The visitor is sent to our Adsterra Smartlink with
    ?psid=CODE, so Adsterra can report the views per user.
-   Each visitor IP counts at most 2 times per 24 hours per link owner. Further visits are still sent on,
+   Each visitor IP counts at most once per 24 hours per link owner. Further visits are still sent on,
    but without the tag, so they earn the owner nothing. */
 async function visit(request, env, ctx, code, ext) {
   const main = env.LINK_MAINSTREAM;
@@ -104,7 +104,7 @@ async function visit(request, env, ctx, code, ext) {
     const { owner, slot } = viewSlot(docs, code);
     // The second link only works with the owner's own EXT; anything else goes to the first link
     const link = owner && ext && owner.ext === ext ? "adult" : "mainstream";
-    if (!owner || !slot) return untagged(link);          // unknown code, or this visitor already counted twice today
+    if (!owner || !slot) return untagged(link);          // unknown code, or this visitor already counted today
 
     const now = new Date(), day = dayOf(now);
     const country = /^[A-Z]{2}$/.test(request.cf?.country || "") ? request.cf.country : "ZZ";
@@ -189,18 +189,26 @@ async function api(request, env, ctx, url) {
     }
 
     case "GET /api/stats/countries": {
-      const [rows, cpm] = await Promise.all([dailyStats(db, auth.uid, 30), loadCpm(db)]);
-      const rates = cpm[user.link === "adult" ? "adult" : "mainstream"];
+      // Real impressions and real money per country, from the day documents the Adsterra sync stores.
+      // No CPM is sent to the browser.
+      const dates = Array.from({ length: 30 }, (_, i) => dayOf(new Date(Date.now() - (29 - i) * 864e5)));
+      const docs = await db.getMany(dates.flatMap((d) => LINKS.map((l) => `adstats/${user.code}_${d}_${l}`)));
       const totals = {};
-      for (const day of rows) {
-        for (const [code, n] of Object.entries(day.countries)) totals[code] = (totals[code] || 0) + n;
+      const add = (c, views, micro) => {
+        const t = (totals[c] = totals[c] || { views: 0, micro: 0 });
+        t.views += views; t.micro += micro;
+      };
+      for (const d of docs) {
+        if (d.countries) for (const [c, v] of Object.entries(d.countries)) add(c, v.i || 0, v.m || 0);
+        else add("ZZ", d.impressions || 0, d.earnedMicro || 0);        // a day that is not split by country yet
       }
       const names = new Intl.DisplayNames(["en"], { type: "region" });
-      return json(Object.entries(totals).sort((a, b) => b[1] - a[1]).slice(0, 10)
-        .map(([code, views]) => ({
-          code, name: code === "ZZ" ? "Unknown" : names.of(code), views,
-          cpm: userCpm(rates.countries[code]?.cpm ?? rates.avg),
-        })));
+      const nameOf = (c) => { if (c === "ZZ") return "Unknown"; try { return names.of(c); } catch { return c; } };
+      return json(Object.entries(totals)
+        .filter(([, t]) => t.views > 0)
+        .sort((a, b) => b[1].views - a[1].views || b[1].micro - a[1].micro)
+        .slice(0, 10)
+        .map(([code, t]) => ({ code, name: nameOf(code), views: t.views, est: t.micro / 1e6 })));
     }
 
     case "GET /api/activity": {
