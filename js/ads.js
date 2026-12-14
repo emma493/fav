@@ -1,5 +1,5 @@
 /**
- * ads.js - Auto-refresh management for Exoclick and Juicy Ads
+ * ads.js - Auto-refresh management for Exoclick ads
  * 
  * Refresh logic: only stops when internet is unavailable (not when tab is hidden)
  * - Counts visible time continuously (even if tab is hidden/backgrounded)
@@ -75,11 +75,9 @@
       });
     });
 
-    // Re-initialize Juicy Ads
-    reinitJuicyAdsSlots();
   }
 
-  // Re-initialize an ad slot (both Exoclick and Juicy Ads)
+  // Re-initialize an Exoclick ad slot
   function reinitAdSlot(slotElement) {
     // For Exoclick: remove and re-add the script + ins elements
     const existingScript = slotElement.querySelector('script[src="https://a.magsrv.com/ad-provider.js"]');
@@ -102,21 +100,6 @@
       newIns.setAttribute('data-zoneid', '6134074'); // Default zone, will be overridden by the page's existing ins
       slotElement.appendChild(newIns);
     }
-  }
-
-  // Re-initialize Juicy Ads slots
-  function reinitJuicyAdsSlots() {
-    // Find all Juicy Ad ins elements and re-trigger them
-    const juicyIns = document.querySelectorAll('ins[id^="11296"]');
-    juicyIns.forEach(ins => {
-      // Re-trigger ad delivery by simulating a push to adsbyjuicy
-      if (window.adsbyjuicy) {
-        window.adsbyjuicy = window.adsbyjuicy || [];
-        // Extract zone ID from the ins element's id (e.g., "1129614" -> 11296)
-        const zoneId = parseInt(ins.id.replace('11296', ''), 10);
-        window.adsbyjuicy.push({ adzone: zoneId });
-      }
-    });
   }
 
   // Cleanup on page unload
