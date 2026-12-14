@@ -79,6 +79,20 @@
     // While registering, wait for the account record before leaving the page
     var registering = false;
 
+    // Referral: a code in the address wins, otherwise use the one saved in the last 30 days
+    var REF_KEY = 'fm_ref';
+    function validRef(c) { return /^[a-z0-9]{2,8}$/.test(c || ''); }
+    var inviteCode = new URLSearchParams(location.search).get('ref');
+    if (validRef(inviteCode)) {
+        try { localStorage.setItem(REF_KEY, JSON.stringify({ code: inviteCode, until: Date.now() + 30 * 864e5 })); } catch (e) {}
+    } else {
+        inviteCode = null;
+        try {
+            var saved = JSON.parse(localStorage.getItem(REF_KEY));
+            if (saved && validRef(saved.code) && saved.until > Date.now()) inviteCode = saved.code;
+        } catch (e) {}
+    }
+
     function registerAjax() {
         var email = document.getElementById('kpbw6u95t7j').value.trim();
         var password = document.getElementById('xi4ucfsntsv6t').value;
@@ -97,13 +111,15 @@
 
         firebase.auth().createUserWithEmailAndPassword(email, password)
             .then(function (cred) {
-                var ref = new URLSearchParams(location.search).get('ref');
+
                 cred.user.sendEmailVerification().catch(function () {});
                 return cred.user.getIdToken().then(function (token) {
                     return fetch('/api/signup', {
                         method: 'POST',
                         headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ ref: ref })
+                        body: JSON.stringify({ ref: inviteCode })
+                    }).then(function (res) {
+                        if (res.ok) { try { localStorage.removeItem(REF_KEY); } catch (e) {} }
                     });
                 }).catch(function () {
                     // the Dashboard creates the account record if this request was lost

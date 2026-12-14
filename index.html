@@ -615,6 +615,31 @@ html,body{max-width:100%;}
 }
     /* Direct Link preview: let the sample link wrap on narrow screens */
     .cx-sv-pay{word-break:break-all;}
+    /* Right column: compact Direct Link card + live Estimated Earnings card */
+    .cx-sv-col{display:flex;flex-direction:column;gap:16px;min-width:0;}
+    .cx-sv-col .cx-sv{padding:12px 18px;}
+    .cx-sv-col .cx-sv-head{margin-bottom:8px;}
+    .cx-sv-col .cx-sv-row{padding:7px 10px;}
+    .cx-sv-col .cx-sv-ic{width:30px;height:30px;}
+    .cx-sv-col .cx-sv-foot{margin-top:8px;padding-top:8px;}
+    .cx-ee{background:#fcfcfc;color:#0f1115;border-radius:26px;padding:24px 24px 18px;font-family:var(--cx-font-body);max-width:552px;width:100%;margin:0 auto;box-shadow:0 20px 50px -24px rgba(0,0,0,.6);}
+    .cx-ee-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;}
+    .cx-ee-title{font-weight:700;font-size:clamp(1.1rem,4.4vw,1.45rem);letter-spacing:-.01em;line-height:1.1;}
+    .cx-ee-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 13px 5px 9px;border:1px solid #e6e6e6;border-radius:999px;background:#fff;font-weight:600;font-size:.9rem;white-space:nowrap;}
+    .cx-ee-flag{display:inline-block;width:26px;height:18px;line-height:0;}
+    .cx-ee-flag svg{width:26px;height:18px;display:block;}
+    .cx-ee-stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:9px;}
+    .cx-ee-stat{border:1px solid #e6e6e6;border-radius:18px;padding:11px 14px;background:#fff;min-width:0;}
+    .cx-ee-stat span{display:block;font-size:.8rem;color:#6b7280;margin-bottom:2px;}
+    .cx-ee-stat b{display:block;font-weight:700;font-size:clamp(1.15rem,4.6vw,1.75rem);letter-spacing:-.01em;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums;}
+    .cx-ee-hot{border-color:transparent;background:linear-gradient(135deg,#fbab1d,#f97316);}
+    .cx-ee-hot span{color:rgba(40,20,0,.75);}
+    .cx-ee-chart{height:clamp(96px,22vw,150px);display:flex;align-items:flex-end;gap:10px;padding-top:10px;}
+    .cx-ee-chart i{flex:1;display:block;height:0;background:#ffd9a8;border-radius:7px 7px 0 0;transition:height .9s cubic-bezier(.2,.7,.2,1);}
+    .cx-ee-chart i:last-child{background:#f97316;}
+    .cx-ee-axis{display:flex;justify-content:space-between;border-top:1px solid #e6e6e6;margin-top:0;padding-top:8px;font-size:.8rem;color:#6b7280;font-weight:500;}
+    .cx-ee-note{margin:12px 0 0;font-size:.75rem;color:#6b7280;}
+    @media (prefers-reduced-motion:reduce){.cx-ee-chart i{transition:none;}}
     </style>
 
     <!-- JSON-LD Structured Data -->
@@ -670,51 +695,35 @@ html,body{max-width:100%;}
       }]
     }
     </script>
-  </head>
+    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
+  <style>
+    /* Exoclick ad spots: every spot starts hidden; the script at the bottom of this page shows only the ones that fit this device */
+    .ad-spot { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px; max-width: 100%; overflow: hidden; }
+    .ad-spot.is-on { display: flex; }
+    .ad-spot.is-empty { display: none; }
+    .ad-spot__tag { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-mute, #8591aa); }
+    .ad-spot__box { display: flex; align-items: center; justify-content: center; max-width: 100%; }
+    .ad-band { gap: 8px; padding: 12px; background: var(--card, #151b28); border: 1px solid var(--border, #263046); border-radius: var(--radius, 16px); }
+    .ad-728x90 .ad-spot__box { width: 728px; height: 90px; }
+    .ad-300x250 .ad-spot__box { width: 300px; height: 250px; }
+    .ad-300x100 .ad-spot__box { width: 300px; height: 100px; }
+    .ad-300x50 .ad-spot__box { width: 300px; height: 50px; }
+    .ad-160x600 .ad-spot__box { width: 160px; height: 600px; }
+    .ad-300x500 .ad-spot__box { width: 300px; height: 500px; }
+    .ad-900x250 { max-width: none; margin-inline: -2px; padding: 0; background: none; border: 0; }
+    .ad-900x250 .ad-spot__box { width: 900px; max-width: none; height: 250px; }
+    .ad-gutter { position: fixed; top: var(--ad-top, calc(var(--topbar-h, 56px) + 16px)); z-index: 2; }
+    .ad-sky { left: calc(50% + var(--ad-half, 496px)); }
+    .ad-left { right: calc(50% + var(--ad-half, 496px)); }
+    @media (max-width: 899.98px) {
+      .ad-band { margin-inline: calc(var(--ad-bleed, 16px) * -1); padding: 10px 0; border-inline: 0; border-radius: 0; }
+    }
+    :root { --ad-half: 596px; --ad-top: 96px; --ad-bleed: 12px; }
+    .cx-wrap > .ad-band { margin-top: 28px; margin-bottom: 28px; }
+    .cx-wrap > .ad-900x250 { margin-inline: auto; }
+  </style>
+</head>
   <body class="bg-dark" data-page="index">
-    <div class="ads" style="position:fixed;top:2000px;left:0;" aria-hidden="true">
-      <span data-ad-slot>
-        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-         <ins class="eas6a97888e2" data-zoneid="6134074"></ins> 
-        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-      </span>
-      <span data-ad-slot>
-        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-         <ins class="eas6a97888e2" data-zoneid="6134082"></ins> 
-        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-      </span>
-      <span data-ad-slot>
-        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-         <ins class="eas6a97888e2" data-zoneid="6134088"></ins> 
-        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-      </span>
-      <span data-ad-slot>
-        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-         <ins class="eas6a97888e2" data-zoneid="6134092"></ins> 
-        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-      </span>
-      <span data-ad-slot>
-        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-         <ins class="eas6a97888e2" data-zoneid="6134094"></ins> 
-        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-      </span>
-      <span data-ad-slot>
-        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-         <ins class="eas6a97888e10" data-zoneid="6134262"></ins> 
-        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-      </span>
-      <span data-ad-slot>
-        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-         <ins class="eas6a97888e10" data-zoneid="6134264"></ins> 
-        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-      </span>
-      <span data-ad-slot>
-        <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-         <ins class="eas6a97888e10" data-zoneid="6134270"></ins> 
-        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-      </span>
-    </div>
-</div>
     <!-- Skip link for accessibility -->
     <a href="#main-content" class="sr-only sr-only-focusable">Skip to main content</a>
 
@@ -758,6 +767,7 @@ html,body{max-width:100%;}
                     </div>
                 </div>
 
+                <div class="cx-sv-col">
                 <!-- Signature: Direct Link preview -->
                 <div class="cx-sv" aria-hidden="true">
                     <div class="cx-sv-head">
@@ -772,14 +782,38 @@ html,body{max-width:100%;}
                     </div>
                     <div class="cx-sv-foot"><i class="fas fa-coins"></i> Earn from every valid view of your link.</div>
                 </div>
+                <!-- Live Estimated Earnings card -->
+                <div class="cx-ee" id="cxEE" aria-hidden="true">
+                    <div class="cx-ee-top">
+                        <div class="cx-ee-title">Estimated Earnings</div>
+                        <span class="cx-ee-pill"><span class="cx-ee-flag" id="cxEEFlag"></span><span id="cxEECountry">USA</span></span>
+                    </div>
+                    <div class="cx-ee-stats">
+                        <div class="cx-ee-stat cx-ee-hot"><span>Earnings</span><b id="cxEEEarn">$0.00</b></div>
+                        <div class="cx-ee-stat"><span>Views</span><b id="cxEEViews">0</b></div>
+                        <div class="cx-ee-stat"><span>CPM</span><b id="cxEECpm">$0.00</b></div>
+                    </div>
+                    <div class="cx-ee-chart" id="cxEEBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="cx-ee-axis"><span id="cxEED1"></span><span id="cxEED2"></span><span id="cxEED3"></span></div>
+                    <p class="cx-ee-note">Sample figures for illustration. Actual CPM varies by country and day.</p>
+                </div>
+                </div>
             </section>
 
             <!-- BLOCK 1: HOW YOU EARN -->
+    <aside class="ad-spot ad-band ad-728x90" data-ad="d" aria-label="Advertisement">
+      <span class="ad-spot__tag">Advertisement</span>
+      <div class="ad-spot__box"><ins class="eas6a97888e2" data-zoneid="6134092"></ins></div>
+    </aside>
+    <aside class="ad-spot ad-band ad-300x100" data-ad="m" aria-label="Advertisement">
+      <span class="ad-spot__tag">Advertisement</span>
+      <div class="ad-spot__box"><ins class="eas6a97888e10" data-zoneid="6134262"></ins></div>
+    </aside>
             <section class="cx-sec" id="cx-earn" aria-label="How to earn on FavMoney">
                 <div class="cx-sec-head">
                     <span class="cx-eyebrow">How you earn</span>
                     <h2>One link. Clear earnings.</h2>
-                    <p>Share your Direct Link and follow your views and earnings on your dashboard. Earnings from link views start when our ad partner is connected.</p>
+                    <p>Share your Direct Link and follow your views and earnings on your dashboard.</p>
                 </div>
 
                 <div class="cx-more">
@@ -828,6 +862,14 @@ html,body{max-width:100%;}
             </section>
 
             <!-- BLOCK 3: PROMOTION RULES -->
+    <aside class="ad-spot ad-band ad-900x250" data-ad="d" data-min-w="964" aria-label="Advertisement">
+      <span class="ad-spot__tag">Advertisement</span>
+      <div class="ad-spot__box"><ins class="eas6a97888e2" data-zoneid="6134094"></ins></div>
+    </aside>
+    <aside class="ad-spot ad-band ad-300x250" data-ad="m" aria-label="Advertisement">
+      <span class="ad-spot__tag">Advertisement</span>
+      <div class="ad-spot__box"><ins class="eas6a97888e10" data-zoneid="6134264"></ins></div>
+    </aside>
             <section class="cx-sec" aria-label="Promotion rules">
                 <div class="cx-sec-head">
                     <span class="cx-eyebrow">Promotion rules</span>
@@ -867,6 +909,14 @@ html,body{max-width:100%;}
             </section>
 
             <!-- FINAL CTA -->
+    <aside class="ad-spot ad-band ad-300x250" data-ad="d" aria-label="Advertisement">
+      <span class="ad-spot__tag">Advertisement</span>
+      <div class="ad-spot__box"><ins class="eas6a97888e2" data-zoneid="6134074"></ins></div>
+    </aside>
+    <aside class="ad-spot ad-band ad-300x50" data-ad="m" aria-label="Advertisement">
+      <span class="ad-spot__tag">Advertisement</span>
+      <div class="ad-spot__box"><ins class="eas6a97888e10" data-zoneid="6134270"></ins></div>
+    </aside>
             <section class="cx-final" aria-label="Final call to action">
                 <h2>Your Direct Link is one sign up away.</h2>
                 <p>Join free. Your $1 bonus is credited after sign up.</p>
@@ -895,6 +945,147 @@ html,body{max-width:100%;}
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+</script>
+
+    <aside class="ad-spot ad-gutter ad-sky ad-160x600" data-ad="d" data-min-w="1530" data-min-h="700" aria-label="Advertisement">
+      <span class="ad-spot__tag">Advertisement</span>
+      <div class="ad-spot__box"><ins class="eas6a97888e2" data-zoneid="6134082"></ins></div>
+    </aside>
+  <script>
+    /* Exoclick ads: a spot is shown only if its device type and screen size fit; hidden spots never request an ad */
+    (function () {
+      var spots = [].slice.call(document.querySelectorAll(".ad-spot"));
+      if (!spots.length) return;
+      function fits(s) {
+        var w = window.innerWidth, h = window.innerHeight;
+        if (s.getAttribute("data-ad") === "m") return w < 900;
+        return w >= (+s.getAttribute("data-min-w") || 900) && h >= (+s.getAttribute("data-min-h") || 0);
+      }
+      function filled(s) {
+        var ins = s.querySelector("ins");
+        return !!(ins && (ins.querySelector("iframe,img,a,div,video,canvas") || ins.offsetHeight > 20));
+      }
+      function serve(s) {
+        if (!s.classList.contains("is-on") || s.getAttribute("data-served")) return;
+        s.setAttribute("data-served", "1");
+        try { (window.AdProvider = window.AdProvider || []).push({ "serve": {} }); } catch (e) {}
+        setTimeout(function () { if (!filled(s)) s.classList.add("is-empty"); }, 10000);
+      }
+      function sync() {
+        spots.forEach(function (s) { s.classList.toggle("is-on", fits(s)); });
+        if (document.readyState === "complete") spots.forEach(serve);
+      }
+      var timer;
+      sync();
+      window.addEventListener("load", sync);
+      window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(sync, 200); });
+    })();
+  </script>
+<script>
+(function(){
+  var card=document.getElementById('cxEE'); if(!card) return;
+  var $=function(id){return document.getElementById(id);};
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var D='<defs><clipPath id="cxEEc"><rect width="30" height="20" rx="3.5"/></clipPath></defs>';
+  function wrap(inner){return '<svg viewBox="0 0 30 20" aria-hidden="true">'+D+'<g clip-path="url(#cxEEc)">'+inner+'</g><rect width="30" height="20" rx="3.5" fill="none" stroke="rgba(0,0,0,.14)"/></svg>';}
+  function bands(h,cols){var n=cols.length,o='';for(var i=0;i<n;i++){o+=h?'<rect y="'+(20/n*i)+'" width="30" height="'+(20/n+.1)+'" fill="'+cols[i]+'"/>':'<rect x="'+(30/n*i)+'" width="'+(30/n+.1)+'" height="20" fill="'+cols[i]+'"/>';}return o;}
+  function jack(t){return '<g'+(t?' transform="'+t+'"':'')+'><rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6.4"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3.6"/></g>';}
+  var usa='<rect width="30" height="20" fill="#fff"/>';for(var k=0;k<13;k+=2){usa+='<rect y="'+(k*20/13)+'" width="30" height="'+(20/13+.05)+'" fill="#B22234"/>';}usa+='<rect width="13" height="10.8" fill="#3C3B6E"/>';
+  var FLAGS={
+    'USA':usa,
+    'Nigeria':bands(false,['#008751','#fff','#008751']),
+    'UK':jack(),
+    'Indonesia':bands(true,['#CE1126','#fff']),
+    'Germany':bands(true,['#000','#DD0000','#FFCE00']),
+    'Canada':'<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#D80621"/><rect x="22.5" width="7.5" height="20" fill="#D80621"/><polygon fill="#D80621" points="15,3.5 16.6,7 19.2,6.2 18.2,10.2 20.6,9.6 19.6,12 15.8,12.6 15.8,16.5 14.2,16.5 14.2,12.6 10.4,12 9.4,9.6 11.8,10.2 10.8,6.2 13.4,7"/>',
+    'South Africa':'<rect width="30" height="10" fill="#E03C31"/><rect y="10" width="30" height="10" fill="#001489"/><path d="M0 0H6L13 7H30V13H13L6 20H0Z" fill="#fff"/><path d="M0 1.7H5.3L12.6 8.3H30V11.7H12.6L5.3 18.3H0Z" fill="#007749"/><path d="M0 2.4L10 10L0 17.6Z" fill="#FFB612"/><path d="M0 4.6L7.4 10L0 15.4Z" fill="#000"/>',
+    'Australia':'<rect width="30" height="20" fill="#012169"/>'+jack('scale(.5)')+'<circle cx="7.5" cy="15" r="1.7" fill="#fff"/><circle cx="22" cy="4" r="1.1" fill="#fff"/><circle cx="25.5" cy="9" r="1.1" fill="#fff"/><circle cx="19.5" cy="10" r="1.1" fill="#fff"/><circle cx="22" cy="16" r="1.1" fill="#fff"/><circle cx="24" cy="12.5" r=".6" fill="#fff"/>',
+    'Singapore':'<rect width="30" height="10" fill="#EF3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="6.5" cy="5" r="3.2" fill="#fff"/><circle cx="8" cy="5" r="2.8" fill="#EF3340"/><circle cx="11" cy="2.6" r=".55" fill="#fff"/><circle cx="13.2" cy="4.2" r=".55" fill="#fff"/><circle cx="12.4" cy="6.7" r=".55" fill="#fff"/><circle cx="9.6" cy="6.7" r=".55" fill="#fff"/><circle cx="8.8" cy="4.2" r=".55" fill="#fff"/>',
+    'Netherlands':bands(true,['#AE1C28','#fff','#21468B'])
+  };
+  // [country, min CPM, max CPM]
+  var LIST=[['USA',2.8,3.6],['Nigeria',1.3,2.3],['UK',2.5,3.3],['Indonesia',0.8,1.6],['Germany',2.4,3.2],['Canada',2.4,3.2],['South Africa',1.3,2.3],['Australia',2.6,3.4],['Singapore',2.2,3.0],['Netherlands',2.4,3.1]];
+  var seen={};
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function newStats(c){
+    var v,cp,key,tries=0;
+    do{v=Math.round(rnd(2500,7800));cp=Math.round(rnd(c[1],c[2])*100)/100;key=v+'|'+cp;tries++;}
+    while((seen[key]||seen['v'+v])&&tries<500);
+    seen[key]=1;seen['v'+v]=1;
+    return {views:v,cpm:cp};
+  }
+  function fmtDay(d){return d.getDate()+' '+MONTHS[d.getMonth()];}
+  function setDates(){
+    var t=new Date();
+    function back(n){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-n);return fmtDay(d);}
+    $('cxEED1').textContent=back(6);$('cxEED2').textContent=back(3);$('cxEED3').textContent=back(0);
+  }
+  function money(n){return '$'+n.toFixed(2);}
+  function show(views,cpm){
+    $('cxEEViews').textContent=Math.floor(views).toLocaleString('en-US');
+    $('cxEECpm').textContent=money(cpm);
+    $('cxEEEarn').textContent=money(Math.floor(views)*cpm/1000);
+  }
+  var bars=$('cxEEBars').children;
+  function barHeights(){
+    var h=[],base=rnd(26,40);
+    for(var i=0;i<6;i++){h.push(Math.max(18,Math.min(88,base+i*rnd(5,9)+rnd(-9,9))));}
+    h.push(rnd(90,100));
+    return h;
+  }
+  var idx=0;
+  function cycle(){
+    var c=LIST[idx%LIST.length];idx++;
+    var st=newStats(c),hs=barHeights();
+    setDates();
+    $('cxEECountry').textContent=c[0];
+    $('cxEEFlag').innerHTML=wrap(FLAGS[c[0]]);
+    var i;
+    if(reduce){
+      show(st.views,st.cpm);
+      for(i=0;i<bars.length;i++){bars[i].style.height=hs[i]+'%';}
+      setTimeout(cycle,7000);return;
+    }
+    show(0,0);
+    for(i=0;i<bars.length;i++){bars[i].style.transitionDelay='0s';bars[i].style.height='0%';}
+    setTimeout(function(){
+      for(var j=0;j<bars.length;j++){bars[j].style.transitionDelay=(j*0.07)+'s';bars[j].style.height=hs[j]+'%';}
+      var t0=null,dur=2400;
+      function step(ts){
+        if(t0===null)t0=ts;
+        var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);
+        show(st.views*e,st.cpm*e);
+        if(p<1){requestAnimationFrame(step);}
+        else{show(st.views,st.cpm);setTimeout(cycle,4300);}
+      }
+      requestAnimationFrame(step);
+    },450);
+  }
+  cycle();
+})();
+</script>
+<script>
+/* Referral: remember the invite code for 30 days and add it to every sign up link. The last link clicked wins. */
+(function () {
+  var KEY = 'fm_ref', DAYS = 30, code = null;
+  var valid = function (c) { return /^[a-z0-9]{2,8}$/.test(c || ''); };
+  var fromUrl = new URLSearchParams(location.search).get('ref');
+  if (valid(fromUrl)) {
+    code = fromUrl;
+    try { localStorage.setItem(KEY, JSON.stringify({ code: code, until: Date.now() + DAYS * 864e5 })); } catch (e) {}
+  } else {
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY));
+      if (saved && valid(saved.code) && saved.until > Date.now()) code = saved.code;
+      else localStorage.removeItem(KEY);
+    } catch (e) {}
+  }
+  if (!code) return;
+  document.querySelectorAll('a[href="signup.html"]').forEach(function (a) {
+    a.setAttribute('href', 'signup.html?ref=' + code);
+  });
+})();
 </script>
 
 </body>

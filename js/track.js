@@ -35,7 +35,7 @@
       if (kind === "view") {
         payload.ref = document.referrer || "";
         payload.utm = params.get("utm_source") || "";
-        payload.inv = /^[a-z0-9]{8}$/.test(params.get("ref") || "") ? 1 : 0;      // arrived through an invite link
+        payload.inv = /^[a-z0-9]{2,8}$/.test(params.get("ref") || "") ? 1 : 0;      // arrived through an invite link
         payload.pwa = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone ? 1 : 0;
       }
       return fetch("/api/hit", { method: "POST", keepalive: true, credentials: "same-origin", headers: headers, body: JSON.stringify(payload) });

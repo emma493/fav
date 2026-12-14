@@ -293,7 +293,7 @@ export default {
 
     const invite = url.pathname.match(/^\/r\/([^/]+)$/);
     if (invite) {
-      const to = new URL("/signup.html", url);
+      const to = new URL("/", url);
       if (isCode(invite[1])) to.searchParams.set("ref", invite[1]);
       return Response.redirect(to.toString(), 302);
     }
