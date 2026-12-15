@@ -1,0 +1,51 @@
+/* ===== FavMoney ad slots: fixed sizes so nothing jumps ===== */
+[data-ad-slot][hidden] { display: none !important; }
+
+.ad { margin: 16px auto; text-align: center; clear: both; }
+
+/* The box gets its exact width/height from js/ads.js, before the ad loads.
+   It is invisible: no border, no background, no label. Only the ad itself shows. */
+.ad__box {
+  box-sizing: content-box;
+  margin: 0 auto; max-width: 100%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.ad__box ins { display: block; max-width: 100%; }
+
+/* Debug view only (?adsdebug=1): makes the reserved spaces visible so you can check them */
+.ad--debug .ad__box {
+  background: var(--card, #151b28);
+  border: 1px dashed var(--border, #263046);
+  border-radius: 12px;
+}
+.ad__debug { font: 600 12px/1.4 var(--font, system-ui, sans-serif); color: var(--accent, #f59e0b); padding: 8px; }
+
+/* ----- App pages (dashboard, ptp, invite, profile, cashout, settings) -----
+   These pages keep their normal 960px width. Slots between sections are normal blocks;
+   side ads sit in the empty margins and only exist on screens wide enough for them. */
+
+/* phones and small tablets: the slot is as wide as the screen (the page has 16px side padding) */
+@media (max-width: 899px) { .page > .ad { margin-left: -16px; margin-right: -16px; } }
+/* desktop: the 900x250 ad is 4px wider than the 896px content column, so give it 2px each side */
+@media (min-width: 1200px) { .page > .ad { margin-left: -4px; margin-right: -4px; } }
+
+/* Side ads: fixed beside the 960px page, so the page layout never changes */
+.ad--rail, .ad--aside {
+  position: fixed; z-index: 5; margin: 0;
+  top: calc(var(--topbar-h, 56px) + 16px);
+}
+.ad--rail  { left: calc(50% - 480px - 16px - 160px); }   /* 160x600, left margin */
+.ad--aside { left: calc(50% + 480px + 16px); }            /* 300x500 or 300x250, right margin */
+
+/* ----- Landing page (index.html): its container has side padding,
+         so on small screens the slot uses the full screen width ----- */
+@media (max-width: 480px) { .cx-wrap .ad { margin-left: -12px; margin-right: -12px; } }
+@media (min-width: 481px) and (max-width: 799px) { .cx-wrap .ad { margin-left: -22px; margin-right: -22px; } }
+
+/* ----- Login and Signup: the page <body> is a side-by-side flex row, so the
+         card and the ad must sit inside ONE column wrapper ----- */
+.auth-wrap {
+  position: relative; z-index: 1;
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px;
+}
+.auth-wrap .ad { align-self: stretch; margin: 0 -16px; }

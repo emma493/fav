@@ -17,51 +17,10 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/ads.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body data-page="ptp">
-<div class="ads" style="position:fixed;top:2000px;left:0;" aria-hidden="true">
-  <span data-ad-slot>
-    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-     <ins class="eas6a97888e2" data-zoneid="6134074"></ins> 
-    <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-  </span>
-  <span data-ad-slot>
-    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-     <ins class="eas6a97888e2" data-zoneid="6134082"></ins> 
-    <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-  </span>
-  <span data-ad-slot>
-    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-     <ins class="eas6a97888e2" data-zoneid="6134088"></ins> 
-    <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-  </span>
-  <span data-ad-slot>
-    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-     <ins class="eas6a97888e2" data-zoneid="6134092"></ins> 
-    <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-  </span>
-  <span data-ad-slot>
-    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-     <ins class="eas6a97888e2" data-zoneid="6134094"></ins> 
-    <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-  </span>
-  <span data-ad-slot>
-    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-     <ins class="eas6a97888e10" data-zoneid="6134262"></ins> 
-    <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-  </span>
-  <span data-ad-slot>
-    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-     <ins class="eas6a97888e10" data-zoneid="6134264"></ins> 
-    <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-  </span>
-  <span data-ad-slot>
-    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
-     <ins class="eas6a97888e10" data-zoneid="6134270"></ins> 
-    <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script> 
-  </span>
-</div>
   <div id="page-loader" role="status" aria-label="Loading"><div class="pl-ring"><img src="favicon.svg" alt=""></div></div>
   <div id="topbar-mount"></div>
   <div id="drawer-mount"></div>
@@ -88,6 +47,10 @@
       <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
       <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
     </section>
+    <!-- AD SLOT: banner -->
+    <div class="ad" data-ad-slot="banner" hidden>
+        <div class="ad__box"></div>
+    </div>
 
     <section class="card rules">
       <h2 class="card__title">Promotion rules</h2>
@@ -99,6 +62,10 @@
         <li class="no">No self-clicking</li>
       </ul>
     </section>
+    <!-- AD SLOT: mid -->
+    <div class="ad" data-ad-slot="mid" hidden>
+        <div class="ad__box"></div>
+    </div>
 
     <section class="card tips">
       <h2 class="card__title">Tips</h2>
@@ -110,6 +77,15 @@
       </ul>
     </section>
   </main>
+
+  <!-- AD SLOT: rail -->
+  <div class="ad ad--rail" data-ad-slot="rail" hidden>
+      <div class="ad__box"></div>
+  </div>
+  <!-- AD SLOT: aside-s -->
+  <div class="ad ad--aside" data-ad-slot="aside-s" hidden>
+      <div class="ad__box"></div>
+  </div>
 
   <p class="stat__sub" id="freshness" style="text-align:center;padding:0 16px 96px">Numbers follow our ad partner's reports.</p>
   <div id="bottomnav-mount"></div>
@@ -124,6 +100,6 @@
   <script defer src="js/shell.js"></script>
   <script defer src="js/app.js"></script>
   <script defer src="js/ptp.js"></script>
+  <script src="js/ads.js"></script>
 </body>
-
 </html>

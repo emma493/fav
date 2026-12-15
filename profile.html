@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/ads.css">
 </head>
 <body data-page="profile">
 
@@ -38,6 +39,10 @@
       <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
       <div class="skeleton sk-tile"></div><div class="skeleton sk-tile"></div>
     </section>
+    <!-- AD SLOT: banner -->
+    <div class="ad" data-ad-slot="banner" hidden>
+        <div class="ad__box"></div>
+    </div>
 
     <section class="card list-links">
       <a href="settings.html">Account settings <span>›</span></a>
@@ -46,6 +51,15 @@
       <a href="#" data-logout class="danger">Logout <span>›</span></a>
     </section>
   </main>
+
+  <!-- AD SLOT: rail -->
+  <div class="ad ad--rail" data-ad-slot="rail" hidden>
+      <div class="ad__box"></div>
+  </div>
+  <!-- AD SLOT: aside-s -->
+  <div class="ad ad--aside" data-ad-slot="aside-s" hidden>
+      <div class="ad__box"></div>
+  </div>
 
   <div id="bottomnav-mount"></div>
 
@@ -58,6 +72,6 @@
   <script defer src="js/shell.js"></script>
   <script defer src="js/app.js"></script>
   <script defer src="js/profile.js"></script>
+  <script src="js/ads.js"></script>
 </body>
-
 </html>

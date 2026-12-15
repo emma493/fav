@@ -12,6 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" rel="stylesheet">
     <link href="css/auth.css" rel="stylesheet">
+    <link href="css/ads.css" rel="stylesheet">
     <script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
@@ -19,6 +20,7 @@
 <body data-page="login">
     <canvas id="coinBg" aria-hidden="true"></canvas>
 
+    <div class="auth-wrap">
     <main class="auth-card">
         <div class="auth-head">
             <span class="auth-ico mint"><i class="fas fa-sign-in-alt"></i></span>
@@ -42,6 +44,12 @@
         <div class="auth-foot" ><a href="#" id="forgot">Forgotten password?</a></div>
         <div class="auth-foot"><a href="signup.html">Don't have an account? Create one!</a></div>
     </main>
+
+        <!-- AD SLOT: banner -->
+        <div class="ad" data-ad-slot="banner" hidden>
+            <div class="ad__box"></div>
+        </div>
+    </div>
 
     <script src="vendor/three.min.js"></script>
     <script src="auth-bg.js"></script>
@@ -95,6 +103,7 @@
         });
     }
     </script>
+    <script src="js/ads.js"></script>
 </body>
 
 </html>

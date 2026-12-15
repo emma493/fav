@@ -8,6 +8,7 @@
     <meta name="description" content="Get your FavMoney Direct Link, share it and earn from valid views. Invite friends, cash out in USDT (TRC20) or Solana. $1 sign up bonus.">
     <link href="css/favmoney.css" rel="stylesheet">
     <link href="css/index.css" rel="stylesheet">
+    <link href="css/ads.css" rel="stylesheet">
     <meta name="robots" content="index, follow">
     <meta name="author" content="FavMoney">
     <meta name="language" content="English">
@@ -702,33 +703,7 @@ html,body{max-width:100%;}
       }]
     }
     </script>
-    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
-  <style>
-    /* Exoclick ad spots: every spot starts hidden; the script at the bottom of this page shows only the ones that fit this device */
-    .ad-spot { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px; max-width: 100%; overflow: hidden; }
-    .ad-spot.is-on { display: flex; }
-    .ad-spot.is-empty { display: none; }
-    .ad-spot__tag { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-mute, #8591aa); }
-    .ad-spot__box { display: flex; align-items: center; justify-content: center; max-width: 100%; }
-    .ad-band { gap: 8px; padding: 12px; background: var(--card, #151b28); border: 1px solid var(--border, #263046); border-radius: var(--radius, 16px); }
-    .ad-728x90 .ad-spot__box { width: 728px; height: 90px; }
-    .ad-300x250 .ad-spot__box { width: 300px; height: 250px; }
-    .ad-300x100 .ad-spot__box { width: 300px; height: 100px; }
-    .ad-300x50 .ad-spot__box { width: 300px; height: 50px; }
-    .ad-160x600 .ad-spot__box { width: 160px; height: 600px; }
-    .ad-300x500 .ad-spot__box { width: 300px; height: 500px; }
-    .ad-900x250 { max-width: none; margin-inline: -2px; padding: 0; background: none; border: 0; }
-    .ad-900x250 .ad-spot__box { width: 900px; max-width: none; height: 250px; }
-    .ad-gutter { position: fixed; top: var(--ad-top, calc(var(--topbar-h, 56px) + 16px)); z-index: 2; }
-    .ad-sky { left: calc(50% + var(--ad-half, 496px)); }
-    .ad-left { right: calc(50% + var(--ad-half, 496px)); }
-    @media (max-width: 899.98px) {
-      .ad-band { margin-inline: calc(var(--ad-bleed, 16px) * -1); padding: 10px 0; border-inline: 0; border-radius: 0; }
-    }
-    :root { --ad-half: 596px; --ad-top: 96px; --ad-bleed: 12px; }
-    .cx-wrap > .ad-band { margin-top: 28px; margin-bottom: 28px; }
-    .cx-wrap > .ad-900x250 { margin-inline: auto; }
-  </style>
+
 </head>
   <body class="bg-dark" data-page="index">
     <!-- Skip link for accessibility -->
@@ -808,14 +783,10 @@ html,body{max-width:100%;}
             </section>
 
             <!-- BLOCK 1: HOW YOU EARN -->
-    <aside class="ad-spot ad-band ad-728x90" data-ad="d" aria-label="Advertisement">
-      <span class="ad-spot__tag">Advertisement</span>
-      <div class="ad-spot__box"><ins class="eas6a97888e2" data-zoneid="6134092"></ins></div>
-    </aside>
-    <aside class="ad-spot ad-band ad-300x100" data-ad="m" aria-label="Advertisement">
-      <span class="ad-spot__tag">Advertisement</span>
-      <div class="ad-spot__box"><ins class="eas6a97888e10" data-zoneid="6134262"></ins></div>
-    </aside>
+            <!-- AD SLOT: banner -->
+            <div class="ad" data-ad-slot="banner" hidden>
+                <div class="ad__box"></div>
+            </div>
             <section class="cx-sec" id="cx-earn" aria-label="How to earn on FavMoney">
                 <div class="cx-sec-head">
                     <span class="cx-eyebrow">How you earn</span>
@@ -869,14 +840,10 @@ html,body{max-width:100%;}
             </section>
 
             <!-- BLOCK 3: PROMOTION RULES -->
-    <aside class="ad-spot ad-band ad-900x250" data-ad="d" data-min-w="964" aria-label="Advertisement">
-      <span class="ad-spot__tag">Advertisement</span>
-      <div class="ad-spot__box"><ins class="eas6a97888e2" data-zoneid="6134094"></ins></div>
-    </aside>
-    <aside class="ad-spot ad-band ad-300x250" data-ad="m" aria-label="Advertisement">
-      <span class="ad-spot__tag">Advertisement</span>
-      <div class="ad-spot__box"><ins class="eas6a97888e10" data-zoneid="6134264"></ins></div>
-    </aside>
+            <!-- AD SLOT: mid -->
+            <div class="ad" data-ad-slot="mid" hidden>
+                <div class="ad__box"></div>
+            </div>
             <section class="cx-sec" aria-label="Promotion rules">
                 <div class="cx-sec-head">
                     <span class="cx-eyebrow">Promotion rules</span>
@@ -916,14 +883,10 @@ html,body{max-width:100%;}
             </section>
 
             <!-- FINAL CTA -->
-    <aside class="ad-spot ad-band ad-300x250" data-ad="d" aria-label="Advertisement">
-      <span class="ad-spot__tag">Advertisement</span>
-      <div class="ad-spot__box"><ins class="eas6a97888e2" data-zoneid="6134074"></ins></div>
-    </aside>
-    <aside class="ad-spot ad-band ad-300x50" data-ad="m" aria-label="Advertisement">
-      <span class="ad-spot__tag">Advertisement</span>
-      <div class="ad-spot__box"><ins class="eas6a97888e10" data-zoneid="6134270"></ins></div>
-    </aside>
+            <!-- AD SLOT: end -->
+            <div class="ad" data-ad-slot="end" hidden>
+                <div class="ad__box"></div>
+            </div>
             <section class="cx-final" aria-label="Final call to action">
                 <h2>Your Direct Link is one sign up away.</h2>
                 <p>Join free. Your $1 bonus is credited after sign up.</p>
@@ -954,40 +917,7 @@ html,body{max-width:100%;}
   gtag('js', new Date());
 </script>
 
-    <aside class="ad-spot ad-gutter ad-sky ad-160x600" data-ad="d" data-min-w="1530" data-min-h="700" aria-label="Advertisement">
-      <span class="ad-spot__tag">Advertisement</span>
-      <div class="ad-spot__box"><ins class="eas6a97888e2" data-zoneid="6134082"></ins></div>
-    </aside>
-  <script>
-    /* Exoclick ads: a spot is shown only if its device type and screen size fit; hidden spots never request an ad */
-    (function () {
-      var spots = [].slice.call(document.querySelectorAll(".ad-spot"));
-      if (!spots.length) return;
-      function fits(s) {
-        var w = window.innerWidth, h = window.innerHeight;
-        if (s.getAttribute("data-ad") === "m") return w < 900;
-        return w >= (+s.getAttribute("data-min-w") || 900) && h >= (+s.getAttribute("data-min-h") || 0);
-      }
-      function filled(s) {
-        var ins = s.querySelector("ins");
-        return !!(ins && (ins.querySelector("iframe,img,a,div,video,canvas") || ins.offsetHeight > 20));
-      }
-      function serve(s) {
-        if (!s.classList.contains("is-on") || s.getAttribute("data-served")) return;
-        s.setAttribute("data-served", "1");
-        try { (window.AdProvider = window.AdProvider || []).push({ "serve": {} }); } catch (e) {}
-        setTimeout(function () { if (!filled(s)) s.classList.add("is-empty"); }, 10000);
-      }
-      function sync() {
-        spots.forEach(function (s) { s.classList.toggle("is-on", fits(s)); });
-        if (document.readyState === "complete") spots.forEach(serve);
-      }
-      var timer;
-      sync();
-      window.addEventListener("load", sync);
-      window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(sync, 200); });
-    })();
-  </script>
+
 <script>
 (function(){
   var card=document.getElementById('cxEE'); if(!card) return;
@@ -1095,6 +1025,7 @@ html,body{max-width:100%;}
 })();
 </script>
 
+    <script src="js/ads.js"></script>
 </body>
 </html>
 
