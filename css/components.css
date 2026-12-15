@@ -23,9 +23,15 @@
   .balance-pill__num { font-size: 15px; }
   .balance-pill__cur { display: none; }
 }
-@media (max-width: 380px) {
-  .topbar .brand span { display: none; }   /* very narrow phones: keep the logo, hide the "FavMoney" word */
+/* FavMoney wordmark: "Fav" in white, "Money" in a gold to orange gradient */
+.wordmark { font-weight: 800; font-size: 22px; letter-spacing: -.01em; color: #fff; line-height: 1; }
+.wordmark b {
+  font-weight: 800;
+  background: linear-gradient(90deg, #FCCC47, #FA861A);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
 }
+.drawer__head .wordmark { font-size: 20px; }
 .avatar {
   width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
   background: var(--card-2); border: 1px solid var(--border); color: var(--text-dim);
