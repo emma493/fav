@@ -1,0 +1,118 @@
+FavMoney - Unavailable Ads per Page
+====================================
+This file lists, for each page, the ExoClick ad codes (from ads.txt) that do NOT appear on that page.
+
+All 8 ad codes are defined in ads.txt:
+  6134074  Rectangle 300x250        (eas6a97888e2)
+  6134082  Vertical Skyscraper 160x600  (eas6a97888e2)
+  6134088  Banner 300x500           (eas6a97888e2)
+  6134092  Leaderboard 728x90       (eas6a97888e2)
+  6134094  Banner 900x250           (eas6a97888e2)
+  6134262  mobile Rectangle 300x100 (eas6a97888e10)
+  6134264  Rectangle 300x250        (eas6a97888e10)
+  6134270  Rectangle 300x50         (eas6a97888e10)
+
+------------------------------------------------------------
+index.html
+------------------------------------------------------------
+Status: 6 of 8 ads used
+
+Unavailable ad codes:
+  6134082  Vertical Skyscraper 160x600  (eas6a97888e2)
+  6134088  Banner 300x500              (eas6a97888e2)
+
+------------------------------------------------------------
+login.html
+------------------------------------------------------------
+Status: 2 of 8 ads used
+
+Unavailable ad codes:
+  6134074  Rectangle 300x250           (eas6a97888e2)
+  6134082  Vertical Skyscraper 160x600  (eas6a97888e2)
+  6134088  Banner 300x500              (eas6a97888e2)
+  6134094  Banner 900x250              (eas6a97888e2)
+  6134264  Rectangle 300x250           (eas6a97888e10)
+  6134270  Rectangle 300x50            (eas6a97888e10)
+
+------------------------------------------------------------
+signup.html
+------------------------------------------------------------
+Status: 2 of 8 ads used
+
+Unavailable ad codes:
+  6134074  Rectangle 300x250           (eas6a97888e2)
+  6134082  Vertical Skyscraper 160x600  (eas6a97888e2)
+  6134088  Banner 300x500              (eas6a97888e2)
+  6134094  Banner 900x250              (eas6a97888e2)
+  6134264  Rectangle 300x250           (eas6a97888e10)
+  6134270  Rectangle 300x50            (eas6a97888e10)
+
+------------------------------------------------------------
+dashboard.html
+------------------------------------------------------------
+Status: 8 of 8 ads used (all ads available)
+
+Unavailable ad codes: none
+
+------------------------------------------------------------
+ptp.html
+------------------------------------------------------------
+Status: 5 of 8 ads used
+
+Unavailable ad codes:
+  6134088  Banner 300x500              (eas6a97888e2)
+  6134094  Banner 900x250              (eas6a97888e2)
+  6134270  Rectangle 300x50            (eas6a97888e10)
+
+------------------------------------------------------------
+invite.html
+------------------------------------------------------------
+Status: 5 of 8 ads used
+
+Unavailable ad codes:
+  6134088  Banner 300x500              (eas6a97888e2)
+  6134094  Banner 900x250              (eas6a97888e2)
+  6134270  Rectangle 300x50            (eas6a97888e10)
+
+------------------------------------------------------------
+profile.html
+------------------------------------------------------------
+Status: 4 of 8 ads used
+
+Unavailable ad codes:
+  6134088  Banner 300x500              (eas6a97888e2)
+  6134094  Banner 900x250              (eas6a97888e2)
+  6134264  Rectangle 300x250           (eas6a97888e10)
+  6134270  Rectangle 300x50            (eas6a97888e10)
+
+------------------------------------------------------------
+cashout.html
+------------------------------------------------------------
+Status: 2 of 8 ads used
+
+Unavailable ad codes:
+  6134074  Rectangle 300x250           (eas6a97888e2)
+  6134082  Vertical Skyscraper 160x600  (eas6a97888e2)
+  6134088  Banner 300x500              (eas6a97888e2)
+  6134094  Banner 900x250              (eas6a97888e2)
+  6134264  Rectangle 300x250           (eas6a97888e10)
+  6134270  Rectangle 300x50            (eas6a97888e10)
+
+------------------------------------------------------------
+settings.html
+------------------------------------------------------------
+Status: 2 of 8 ads used
+
+Unavailable ad codes:
+  6134074  Rectangle 300x250           (eas6a97888e2)
+  6134082  Vertical Skyscraper 160x600  (eas6a97888e2)
+  6134088  Banner 300x500              (eas6a97888e2)
+  6134094  Banner 900x250              (eas6a97888e2)
+  6134264  Rectangle 300x250           (eas6a97888e10)
+  6134270  Rectangle 300x50            (eas6a97888e10)
+
+------------------------------------------------------------
+Pages with NO ads (per spec R17):
+------------------------------------------------------------
+  404.html, earn.html, offers.html, apps.html,
+  favadmins.html, favadmins/*, partials/*
