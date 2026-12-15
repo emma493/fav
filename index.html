@@ -92,7 +92,14 @@
   font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;letter-spacing:-.01em;
   color:#fff !important;display:inline-flex;align-items:center;gap:10px;
 }
-.navbar.fixed-top .navbar-brand img{height:34px;width:auto;}
+/* FavMoney wordmark: "Fav" white, "Money" gold gradient (real text, Space Grotesk) */
+.navbar.fixed-top .navbar-brand--word{min-height:34px;padding-top:0;padding-bottom:0;}
+.navbar.fixed-top .fm-word{font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;font-size:28px;letter-spacing:-.025em;line-height:1;color:#fff;white-space:nowrap;}
+.navbar.fixed-top .fm-word__money{color:#fbbf24;}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .navbar.fixed-top .fm-word__money{background:linear-gradient(90deg,#fde68a,#fbbf24 45%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent;}
+}
+@media (max-width:575.98px){ .navbar.fixed-top .fm-word{font-size:24px;} }
 .navbar.fixed-top .nav-link{
   color:#c7cfdb !important;font-family:'Inter',sans-serif;font-weight:500;
   border-radius:9px;padding:.5rem .8rem;margin:0 2px;transition:background .15s,color .15s;
@@ -729,8 +736,8 @@ html,body{max-width:100%;}
 
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top bottom-border">
       <div class="container">
-        <a href="/" class="navbar-brand" style="font-size:25px" title="FavMoney - Share Your Link and Get Paid">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='50' viewBox='0 0 200 50'%3E%3Crect width='200' height='50' fill='%230B0E13'/%3E%3Ctext x='10' y='34' font-family='Arial' font-size='24' fill='%23FFC24D' font-weight='bold'%3EFavMoney%3C/text%3E%3C/svg%3E" height="50px" alt="FavMoney" title="FavMoney - Share Your Link and Get Paid" />
+        <a href="/" class="navbar-brand navbar-brand--word" title="FavMoney - Share Your Link and Get Paid" aria-label="FavMoney">
+          <span class="fm-word">Fav<span class="fm-word__money">Money</span></span>
         </a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
         <div class="navbar-collapse collapse" id="navbar">

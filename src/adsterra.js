@@ -8,7 +8,7 @@
 //  - Money moves in whole cents; the leftover fraction is carried in micro-dollars so tiny earners still add up.
 import { id, isCode, dayOf } from "./lib.js";
 
-export const USER_SHARE = 0.60;          // the user keeps 60% of what Adsterra pays us
+export const USER_SHARE = 0.20;          // the user keeps 20% of what Adsterra pays us
 export const COMMISSION_RATE = 0.05;     // the inviter gets 5% on top (it does not reduce the invited user)
 export const LINKS = ["mainstream", "adult"];
 

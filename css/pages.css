@@ -167,17 +167,3 @@
   background: linear-gradient(90deg, var(--card) 25%, var(--card-2) 37%, var(--card) 63%);
   background-size: 400% 100%; animation: sk 1.2s infinite;
 }
-
-/* ---------- Earn ---------- */
-.earn-head h1{margin:0 0 4px;font-size:24px}.earn-head p{margin:0;color:var(--text-dim);font-size:14px}
-.earn-grid{display:grid;gap:var(--gap)}
-.earn-card{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin:0}
-.earn-ic{grid-row:span 2;align-self:start;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
-.earn-ic svg{width:28px;height:28px}
-.earn-txt h2{margin:0 0 4px;font-size:16}.earn-txt p{margin:0;font-size:13;color:var(--text-dim)}
-.soon{justify-self:start;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600;color:var(--accent);background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35)}
-.earn-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.earn-cta p{margin:0;font-size:14;color:var(--text-dim)}.earn-cta b{color:var(--text)}
-@media(min-width:900px){.earn-grid{grid-template-columns:repeat(4,1fr)}
-.earn-card{grid-template-columns:1fr;justify-items:start;gap:16px;padding-top:26px;padding-bottom:26px}
-.earn-ic{grid-row:auto}.earn-txt{min-height:78px}}

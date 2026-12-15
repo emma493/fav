@@ -12,9 +12,6 @@ LINK_MAINSTREAM = "https://asiafilm.org/4/67f89525ef4b0e3bacc87a65a588f9bd"
 LINK_ADULT = "https://auctionr.org/4/bcdb25a89886658b7cb53fba2f1d0fc8"
 # Analytics: "on" sets a first-party cookie (fm_vid) so returning visitors can be counted. "off" = no cookie at all.
 ANALYTICS_COOKIE = "on"
-# OGAds offers: emails that can see them (comma separated). "*" = everyone, only after crediting works.
-OFFERS_TESTERS = "peprahe8933@gmail.com"
-# Secret, set with: npx wrangler secret put OGADS_API_KEY
 
 # Secrets (never write them here), set with `npx wrangler secret put NAME`:
 #   ADSTERRA_API_KEY, FIREBASE_SERVICE_ACCOUNT, IP_SALT, ADMIN_KEY, ADMIN_SECRET (32+ random characters),
